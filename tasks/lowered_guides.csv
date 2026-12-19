@@ -1,0 +1,15 @@
+task,backend,arm,n,objects,conditions,distinct_commands,contact,gentle,success,measured,median,unit,contact_pct,gentle_pct,success_pct
+bag,act,concat,24,2,8,8,12,6,6,6,2.7753355940571094,peak_shortening_pct,50.0,25.0,25.0
+bag,act,decoder,24,2,8,9,12,12,9,12,1.671825976364098,peak_shortening_pct,50.0,50.0,37.5
+bag,act,full,24,2,8,8,12,6,6,6,2.7753355940571094,peak_shortening_pct,50.0,25.0,25.0
+bag,act,hint_nearest,24,2,8,8,12,6,6,6,2.7753355940571094,peak_shortening_pct,50.0,25.0,25.0
+bag,act,raw,24,2,8,8,12,6,6,6,2.7753355940571094,peak_shortening_pct,50.0,25.0,25.0
+bag,act,swapped_scores,24,2,8,8,12,6,6,6,2.7753355940571094,peak_shortening_pct,50.0,25.0,25.0
+bag,act,xyz,24,2,8,8,12,6,6,6,2.7753355940571094,peak_shortening_pct,50.0,25.0,25.0
+bag,dp3,concat,24,2,8,10,14,7,7,7,2.8686831333663023,peak_shortening_pct,58.333333333333336,29.166666666666668,29.166666666666668
+bag,dp3,decoder,24,2,8,9,12,12,9,12,1.671825976364098,peak_shortening_pct,50.0,50.0,37.5
+bag,dp3,full,24,2,8,12,14,7,6,7,2.681988054747916,peak_shortening_pct,58.333333333333336,29.166666666666668,25.0
+bag,dp3,hint_nearest,24,2,8,12,14,7,6,7,2.681988054747916,peak_shortening_pct,58.333333333333336,29.166666666666668,25.0
+bag,dp3,raw,24,2,8,12,14,7,6,7,2.681988054747916,peak_shortening_pct,58.333333333333336,29.166666666666668,25.0
+bag,dp3,swapped_scores,24,2,8,12,14,7,6,7,2.681988054747916,peak_shortening_pct,58.333333333333336,29.166666666666668,25.0
+bag,dp3,xyz,24,2,8,14,14,7,6,7,2.681988054747916,peak_shortening_pct,58.333333333333336,29.166666666666668,25.0

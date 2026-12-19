@@ -8,6 +8,10 @@ Field2Contact scores five pairs of opposing surface patches. The top site condit
 
 The current evaluation uses 30 produce scans, two simulated stiffness layouts, two material contrasts, five commands and two release controllers. The 1,200 motions are distinct from the much larger number of model decisions that reuse them. All figures are simulated. The region comparisons use A2A and Afford-VLA as visual inputs to a shared selection system.
 
+## Three contact tasks
+
+[Banana turning, handbag delivery and brush tracing](tasks/README.md) use new task-specific fits of the same contact interface. The [recordings](tasks/films.csv) distinguish paired policy outcomes, shared actions and prescribed contacts. Run `python tasks/report.py` to check the published summaries and video hashes. The three tasks are reported separately from the 30-scan material benchmark.
+
 ## Reproduce the measurements
 
 Use Python 3.11. The first three analysis commands use the numerical records shipped here. They need no external models or GPU.

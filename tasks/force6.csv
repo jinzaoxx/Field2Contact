@@ -1,0 +1,5 @@
+task,backend,arm,n,objects,conditions,distinct_commands,contact,gentle,success,measured,median,unit,contact_pct,gentle_pct,success_pct
+bag,act,full,24,2,8,8,0,0,0,0,,peak_shortening_pct,0.0,0.0,0.0
+bag,act,raw,24,2,8,8,0,0,0,0,,peak_shortening_pct,0.0,0.0,0.0
+bag,dp3,full,24,2,8,12,2,1,0,1,5.455198388330017,peak_shortening_pct,8.333333333333334,4.166666666666667,0.0
+bag,dp3,raw,24,2,8,12,2,1,0,1,5.455198388330017,peak_shortening_pct,8.333333333333334,4.166666666666667,0.0
