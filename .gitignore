@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+*.pyc
+*.so
+.ruff_cache/
+/media/
+/images/

@@ -1,0 +1,41 @@
+k,category,layout,pose,demo_j
+apricot-1,apricot,L,603,1
+apricot-1,apricot,R,603,2
+apricot-2,apricot,L,637,2
+apricot-2,apricot,R,637,2
+carrot-1,carrot,L,603,-1
+carrot-1,carrot,R,603,2
+carrot-2,carrot,L,637,-1
+carrot-2,carrot,R,637,-1
+cucumber-1,cucumber,L,603,-1
+cucumber-1,cucumber,R,603,-1
+cucumber-2,cucumber,L,637,2
+cucumber-2,cucumber,R,637,2
+fig-1,fig,L,603,0
+fig-1,fig,R,603,3
+fig-2,fig,L,637,1
+fig-2,fig,R,637,1
+kiwi-1,kiwi,L,603,0
+kiwi-1,kiwi,R,603,2
+kiwi-2,kiwi,L,637,0
+kiwi-2,kiwi,R,637,2
+lemon-1,lemon,L,603,-1
+lemon-1,lemon,R,603,2
+lemon-2,lemon,L,637,2
+lemon-2,lemon,R,637,3
+lime-1,lime,L,603,1
+lime-1,lime,R,603,2
+lime-2,lime,L,637,2
+lime-2,lime,R,637,-1
+mexican-guava-1,mexican guava,L,603,2
+mexican-guava-1,mexican guava,R,603,-1
+mexican-guava-2,mexican guava,L,637,1
+mexican-guava-2,mexican guava,R,637,3
+plum-1,plum,L,603,2
+plum-1,plum,R,603,3
+plum-2,plum,L,637,1
+plum-2,plum,R,637,3
+radish-1,radish,L,603,2
+radish-1,radish,R,603,3
+radish-2,radish,L,637,2
+radish-2,radish,R,637,2

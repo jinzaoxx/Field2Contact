@@ -1,0 +1,5 @@
+__pycache__/
+libscreen.so
+*.npz
+*.glb
+*.png

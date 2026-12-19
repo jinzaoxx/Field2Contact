@@ -1,0 +1,17 @@
+-r requirements.txt
+torch==2.7.1
+torchvision==0.22.1
+diffusers==0.34.0
+einops==0.8.2
+omegaconf==2.3.1
+termcolor==3.3.0
+zarr==3.1.5
+huggingface-hub==0.36.2
+safetensors==0.8.0
+# The next packages support LeRobot's configuration and dataset imports.
+draccus==0.10.0
+datasets==2.19.1
+imageio==2.37.4
+jsonlines==4.0.0
+pyserial==3.5
+deepdiff==9.1.0

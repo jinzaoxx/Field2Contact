@@ -1,0 +1,241 @@
+k,layout,pose,alt,ratio,category
+endive-1,L,603,0,10,endive
+endive-1,R,603,0,10,endive
+endive-2,L,637,0,10,endive
+endive-2,R,637,0,10,endive
+endive-3,L,603,0,10,endive
+endive-3,R,603,0,10,endive
+endive-4,L,637,0,10,endive
+endive-4,R,637,0,10,endive
+endive-5,L,603,0,10,endive
+endive-5,R,603,0,10,endive
+shallot-1,L,603,0,10,shallot
+shallot-1,R,603,0,10,shallot
+shallot-2,L,637,0,10,shallot
+shallot-2,R,637,0,10,shallot
+shallot-3,L,603,0,10,shallot
+shallot-3,R,603,0,10,shallot
+shallot-4,L,637,0,10,shallot
+shallot-4,R,637,0,10,shallot
+shallot-5,L,603,0,10,shallot
+shallot-5,R,603,0,10,shallot
+nectarine-1,L,603,0,10,nectarine
+nectarine-1,R,603,0,10,nectarine
+nectarine-2,L,637,0,10,nectarine
+nectarine-2,R,637,0,10,nectarine
+nectarine-3,L,603,0,10,nectarine
+nectarine-3,R,603,0,10,nectarine
+nectarine-4,L,637,0,10,nectarine
+nectarine-4,R,637,0,10,nectarine
+nectarine-5,L,603,0,10,nectarine
+nectarine-5,R,603,0,10,nectarine
+poblano-1,L,603,0,10,poblano
+poblano-1,R,603,0,10,poblano
+poblano-2,L,637,0,10,poblano
+poblano-2,R,637,0,10,poblano
+poblano-3,L,603,0,10,poblano
+poblano-3,R,603,0,10,poblano
+poblano-4,L,637,0,10,poblano
+poblano-4,R,637,0,10,poblano
+tomatillo-1,L,603,0,10,tomatillo
+tomatillo-1,R,603,0,10,tomatillo
+tomatillo-2,L,637,0,10,tomatillo
+tomatillo-2,R,637,0,10,tomatillo
+tomatillo-3,L,603,0,10,tomatillo
+tomatillo-3,R,603,0,10,tomatillo
+tomatillo-4,L,637,0,10,tomatillo
+tomatillo-4,R,637,0,10,tomatillo
+tomatillo-5,L,603,0,10,tomatillo
+tomatillo-5,R,603,0,10,tomatillo
+star-fruit-1,L,603,0,10,star fruit
+star-fruit-1,R,603,0,10,star fruit
+star-fruit-2,L,637,0,10,star fruit
+star-fruit-2,R,637,0,10,star fruit
+star-fruit-3,L,603,0,10,star fruit
+star-fruit-3,R,603,0,10,star fruit
+star-fruit-4,L,637,0,10,star fruit
+star-fruit-4,R,637,0,10,star fruit
+star-fruit-5,L,603,0,10,star fruit
+star-fruit-5,R,603,0,10,star fruit
+star-fruit-6,L,637,0,10,star fruit
+star-fruit-6,R,637,0,10,star fruit
+endive-1,L,637,1,10,endive
+endive-1,R,637,1,10,endive
+endive-2,L,603,1,10,endive
+endive-2,R,603,1,10,endive
+endive-3,L,637,1,10,endive
+endive-3,R,637,1,10,endive
+endive-4,L,603,1,10,endive
+endive-4,R,603,1,10,endive
+endive-5,L,637,1,10,endive
+endive-5,R,637,1,10,endive
+shallot-1,L,637,1,10,shallot
+shallot-1,R,637,1,10,shallot
+shallot-2,L,603,1,10,shallot
+shallot-2,R,603,1,10,shallot
+shallot-3,L,637,1,10,shallot
+shallot-3,R,637,1,10,shallot
+shallot-4,L,603,1,10,shallot
+shallot-4,R,603,1,10,shallot
+shallot-5,L,637,1,10,shallot
+shallot-5,R,637,1,10,shallot
+nectarine-1,L,637,1,10,nectarine
+nectarine-1,R,637,1,10,nectarine
+nectarine-2,L,603,1,10,nectarine
+nectarine-2,R,603,1,10,nectarine
+nectarine-3,L,637,1,10,nectarine
+nectarine-3,R,637,1,10,nectarine
+nectarine-4,L,603,1,10,nectarine
+nectarine-4,R,603,1,10,nectarine
+nectarine-5,L,637,1,10,nectarine
+nectarine-5,R,637,1,10,nectarine
+poblano-1,L,637,1,10,poblano
+poblano-1,R,637,1,10,poblano
+poblano-2,L,603,1,10,poblano
+poblano-2,R,603,1,10,poblano
+poblano-3,L,637,1,10,poblano
+poblano-3,R,637,1,10,poblano
+poblano-4,L,603,1,10,poblano
+poblano-4,R,603,1,10,poblano
+tomatillo-1,L,637,1,10,tomatillo
+tomatillo-1,R,637,1,10,tomatillo
+tomatillo-2,L,603,1,10,tomatillo
+tomatillo-2,R,603,1,10,tomatillo
+tomatillo-3,L,637,1,10,tomatillo
+tomatillo-3,R,637,1,10,tomatillo
+tomatillo-4,L,603,1,10,tomatillo
+tomatillo-4,R,603,1,10,tomatillo
+tomatillo-5,L,637,1,10,tomatillo
+tomatillo-5,R,637,1,10,tomatillo
+star-fruit-1,L,637,1,10,star fruit
+star-fruit-1,R,637,1,10,star fruit
+star-fruit-2,L,603,1,10,star fruit
+star-fruit-2,R,603,1,10,star fruit
+star-fruit-3,L,637,1,10,star fruit
+star-fruit-3,R,637,1,10,star fruit
+star-fruit-4,L,603,1,10,star fruit
+star-fruit-4,R,603,1,10,star fruit
+star-fruit-5,L,637,1,10,star fruit
+star-fruit-5,R,637,1,10,star fruit
+star-fruit-6,L,603,1,10,star fruit
+star-fruit-6,R,603,1,10,star fruit
+endive-1,L,603,0,4,endive
+endive-1,R,603,0,4,endive
+endive-2,L,637,0,4,endive
+endive-2,R,637,0,4,endive
+endive-3,L,603,0,4,endive
+endive-3,R,603,0,4,endive
+endive-4,L,637,0,4,endive
+endive-4,R,637,0,4,endive
+endive-5,L,603,0,4,endive
+endive-5,R,603,0,4,endive
+shallot-1,L,603,0,4,shallot
+shallot-1,R,603,0,4,shallot
+shallot-2,L,637,0,4,shallot
+shallot-2,R,637,0,4,shallot
+shallot-3,L,603,0,4,shallot
+shallot-3,R,603,0,4,shallot
+shallot-4,L,637,0,4,shallot
+shallot-4,R,637,0,4,shallot
+shallot-5,L,603,0,4,shallot
+shallot-5,R,603,0,4,shallot
+nectarine-1,L,603,0,4,nectarine
+nectarine-1,R,603,0,4,nectarine
+nectarine-2,L,637,0,4,nectarine
+nectarine-2,R,637,0,4,nectarine
+nectarine-3,L,603,0,4,nectarine
+nectarine-3,R,603,0,4,nectarine
+nectarine-4,L,637,0,4,nectarine
+nectarine-4,R,637,0,4,nectarine
+nectarine-5,L,603,0,4,nectarine
+nectarine-5,R,603,0,4,nectarine
+poblano-1,L,603,0,4,poblano
+poblano-1,R,603,0,4,poblano
+poblano-2,L,637,0,4,poblano
+poblano-2,R,637,0,4,poblano
+poblano-3,L,603,0,4,poblano
+poblano-3,R,603,0,4,poblano
+poblano-4,L,637,0,4,poblano
+poblano-4,R,637,0,4,poblano
+tomatillo-1,L,603,0,4,tomatillo
+tomatillo-1,R,603,0,4,tomatillo
+tomatillo-2,L,637,0,4,tomatillo
+tomatillo-2,R,637,0,4,tomatillo
+tomatillo-3,L,603,0,4,tomatillo
+tomatillo-3,R,603,0,4,tomatillo
+tomatillo-4,L,637,0,4,tomatillo
+tomatillo-4,R,637,0,4,tomatillo
+tomatillo-5,L,603,0,4,tomatillo
+tomatillo-5,R,603,0,4,tomatillo
+star-fruit-1,L,603,0,4,star fruit
+star-fruit-1,R,603,0,4,star fruit
+star-fruit-2,L,637,0,4,star fruit
+star-fruit-2,R,637,0,4,star fruit
+star-fruit-3,L,603,0,4,star fruit
+star-fruit-3,R,603,0,4,star fruit
+star-fruit-4,L,637,0,4,star fruit
+star-fruit-4,R,637,0,4,star fruit
+star-fruit-5,L,603,0,4,star fruit
+star-fruit-5,R,603,0,4,star fruit
+star-fruit-6,L,637,0,4,star fruit
+star-fruit-6,R,637,0,4,star fruit
+endive-1,L,637,1,4,endive
+endive-1,R,637,1,4,endive
+endive-2,L,603,1,4,endive
+endive-2,R,603,1,4,endive
+endive-3,L,637,1,4,endive
+endive-3,R,637,1,4,endive
+endive-4,L,603,1,4,endive
+endive-4,R,603,1,4,endive
+endive-5,L,637,1,4,endive
+endive-5,R,637,1,4,endive
+shallot-1,L,637,1,4,shallot
+shallot-1,R,637,1,4,shallot
+shallot-2,L,603,1,4,shallot
+shallot-2,R,603,1,4,shallot
+shallot-3,L,637,1,4,shallot
+shallot-3,R,637,1,4,shallot
+shallot-4,L,603,1,4,shallot
+shallot-4,R,603,1,4,shallot
+shallot-5,L,637,1,4,shallot
+shallot-5,R,637,1,4,shallot
+nectarine-1,L,637,1,4,nectarine
+nectarine-1,R,637,1,4,nectarine
+nectarine-2,L,603,1,4,nectarine
+nectarine-2,R,603,1,4,nectarine
+nectarine-3,L,637,1,4,nectarine
+nectarine-3,R,637,1,4,nectarine
+nectarine-4,L,603,1,4,nectarine
+nectarine-4,R,603,1,4,nectarine
+nectarine-5,L,637,1,4,nectarine
+nectarine-5,R,637,1,4,nectarine
+poblano-1,L,637,1,4,poblano
+poblano-1,R,637,1,4,poblano
+poblano-2,L,603,1,4,poblano
+poblano-2,R,603,1,4,poblano
+poblano-3,L,637,1,4,poblano
+poblano-3,R,637,1,4,poblano
+poblano-4,L,603,1,4,poblano
+poblano-4,R,603,1,4,poblano
+tomatillo-1,L,637,1,4,tomatillo
+tomatillo-1,R,637,1,4,tomatillo
+tomatillo-2,L,603,1,4,tomatillo
+tomatillo-2,R,603,1,4,tomatillo
+tomatillo-3,L,637,1,4,tomatillo
+tomatillo-3,R,637,1,4,tomatillo
+tomatillo-4,L,603,1,4,tomatillo
+tomatillo-4,R,603,1,4,tomatillo
+tomatillo-5,L,637,1,4,tomatillo
+tomatillo-5,R,637,1,4,tomatillo
+star-fruit-1,L,637,1,4,star fruit
+star-fruit-1,R,637,1,4,star fruit
+star-fruit-2,L,603,1,4,star fruit
+star-fruit-2,R,603,1,4,star fruit
+star-fruit-3,L,637,1,4,star fruit
+star-fruit-3,R,637,1,4,star fruit
+star-fruit-4,L,603,1,4,star fruit
+star-fruit-4,R,603,1,4,star fruit
+star-fruit-5,L,637,1,4,star fruit
+star-fruit-5,R,637,1,4,star fruit
+star-fruit-6,L,603,1,4,star fruit
+star-fruit-6,R,603,1,4,star fruit

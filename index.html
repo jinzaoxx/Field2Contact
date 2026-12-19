@@ -1,476 +1,70 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f8f7f2">
-  <meta name="description" content="Field2Contact research project. Watch matched robot manipulation replays and inspect the difference between a proposed contact, a realized grasp, and gentle delivery.">
-  <meta property="og:title" content="Field2Contact — Which Part, Which Point?">
-  <meta property="og:description" content="Learning where to grasp with calibrated elastic skinning fields. Matched simulation replays from the main paper and appendix.">
-  <meta property="og:image" content="https://jinzaoxx.github.io/Field2Contact/images/bag.jpg">
-  <title>Field2Contact · Which Part, Which Point?</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23263c36'/%3E%3Cpath d='M8 9h8v3h-5v9H8zm16 14h-8v-3h5v-9h3z' fill='%23fffdf5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23e6a46b'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css">
-  <script src="site.js" defer></script>
-</head>
-<body>
-<a class="skip-link" href="#main-content">Skip to content</a>
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="#top" aria-label="Field2Contact home"><span class="brand-mark" aria-hidden="true"><i></i></span>Field<span class="brand-2">2</span>Contact</a>
-    <nav aria-label="Project sections">
-      <a href="#method">Method</a><a href="#main-demos">Main paper</a><a href="#appendix">Appendix</a><a href="#controls">Controls</a>
-    </nav>
-    <a class="repo" href="https://github.com/jinzaoxx/Field2Contact">GitHub <span aria-hidden="true">↗</span></a>
-  </div>
-</header>
-<main id="main-content">
-  <div id="top" class="wrap">
-    <section class="intro" aria-labelledby="paper-title">
-      <div class="intro-copy">
-        <h1 id="paper-title">Which Part,<br><em>Which Point?</em></h1>
-        <p class="subtitle">Learning Where to Grasp with Calibrated Elastic Skinning Fields</p>
-        <p class="lede">Field2Contact combines visual part cues with measured clamp responses to choose where a robot should grasp a deformable object.</p>
-        <div class="actions"><a class="button" href="#main-demos"><span aria-hidden="true">▶</span> &nbsp; Watch demonstrations</a><a class="text-link" href="#results">See results <span aria-hidden="true">↓</span></a></div>
-      </div>
-      <figure class="lead-figure">
-        <a href="#gucci-release" class="cover-link" aria-label="Watch the matched Gucci Purse grasp and release">
-          <img class="cover" src="images/bag.jpg" width="960" height="600" fetchpriority="high" alt="A Panda gripper closing around the handle of a pink handbag inside a green support.">
-          <span class="cover-play" aria-hidden="true">▶</span>
-        </a>
-        <figcaption><span><strong>Handle grasp and release</strong><small>Gucci Purse · matched policy replay</small></span><a href="#gucci-release">Figs. 1, 3 <span aria-hidden="true">↘</span></a></figcaption>
-      </figure>
-    </section>
-    <div class="task-strip" aria-label="Jump to example footage">
-      <a href="#banana-forward-ours"><img width="96" height="60" src="images/fruit.jpg" alt=""><span><small>Fig. 5</small>Turn a banana by its stem</span><b aria-hidden="true">↘</b></a>
-      <a href="#brush-stroke"><img width="96" height="60" src="images/brush.jpg" alt=""><span><small>Fig. 13</small>Draw a continuous brush stroke</span><b aria-hidden="true">↘</b></a>
-    </div>
-    <section class="overview" id="method" aria-labelledby="method-title">
-      <div class="overview-heading"><span class="label">Method · Figs. 1 &amp; 18</span><h2 id="method-title">From surface features to a grasp</h2></div>
-      <ol class="steps">
-        <li><h3>Find a part</h3><p>Frozen DINOv2 features and mesh geometry give each visible point a score. A demonstration-trained decoder selects a candidate region.</p></li>
-        <li><h3>Choose a point</h3><p>Six simulated clamp probes per support layout calibrate the elastic field. Within the region, predicted compliance helps rank contact points.</p></li>
-        <li><h3>Test the grasp</h3><p>DP3 refines the anchor by up to 4 mm before projection. A shared controller grasps and moves the object; both fingers and the final release are measured.</p></li>
-      </ol>
-    </section>
-    <section class="results" id="results" aria-labelledby="results-title">
-      <div><span class="label">Results · Fig. 4 &amp; Tables 1–5</span><h2 id="results-title">Gentle delivery</h2><p>A bag must stay held through transport and settle after release, within the position and deformation limits.</p></div>
-      <div><div class="table-scroll"><table><caption class="sr-only">Gentle delivery by policy and test cohort</caption><thead><tr><th scope="col">Test cohort</th><th scope="col">DP3</th><th scope="col">DINO + interpolation</th><th scope="col">Field2Contact</th></tr></thead><tbody>
-        <tr><th scope="row">8 procedural shapes<small>Initial pointwise decoder</small></th><td>39/192</td><td>83/192</td><td><strong>86/192</strong></td></tr>
-        <tr><th scope="row">3 independent-author bags<small>Final component-gated decoder</small></th><td>0/72</td><td>0/72</td><td><strong>5/72</strong></td></tr></tbody></table></div>
-        <p class="table-note">On the three author meshes, swapping the field gave 7/72 deliveries. The tests do not establish a consistent delivery advantage over equal-budget interpolation.</p></div>
-    </section>
-    <details class="figure-index" id="figure-index"><summary>Browse by paper figure</summary><div class="index-links" aria-label="Figure index">
-      <a href="#gucci-release">1 · Gucci contact</a><a href="#sac-left">2 · Support swap</a><a href="#gucci-release">3 · Gucci release</a><a href="#results">4 · Outcomes</a><a href="#banana-forward-ours">5 · Forward turn</a><a href="#stylized-matching">6 · Field swap</a><a href="#baked-soft">7 · Softer side</a><a href="#baked-swapped">8 · Swapped field</a><a href="#atom-carry">9 · ATOM carry</a><a href="#wooden-orientation">10 · Closure angle</a><a href="#brush-lift">11 · Lift and press</a><a href="#banana-reverse">12 · Reverse turn</a><a href="#brush-stroke">13 · Stroke</a><a href="#sponge-wipe">14 · Wipe and press</a><a href="#sac-left">15 · Four-cell control</a><a href="#sac-left">16 · Controls recap</a><a href="#banana-forward-ours">17 · Task recap</a><a href="#method">18 · Decoder</a>
-      </div><p>Figures 4 and 18 summarize results or architecture. Figures 16 and 17 illustrate controls and tasks shown earlier.</p></details>
-
-<section class="gallery-section" id="main-demos" aria-labelledby="main-demos-title">
-  <header class="section-heading">
-    <h2 id="main-demos-title">Main paper demonstrations</h2>
-    <p>Follow a grasp through release, switch the support inside a handle, or compare two policies on the same fruit turn. Figure 2b reports a separate frozen-policy intervention on procedural bags. Figure 4 pools contact and delivery outcomes across held-out bags.</p>
-  </header>
-  <div class="demo-grid">
-    <article class="demo-card" id="gucci-release" aria-labelledby="gucci-release-title">
-      <div class="demo-media">
-        <video controls playsinline preload="none" poster="media/gucci-release.jpg" aria-labelledby="gucci-release-title" aria-describedby="gucci-release-desc">
-          <source src="media/gucci-release.mp4" type="video/mp4">
-          <a href="media/gucci-release.mp4">Play Gucci Purse · release after transport as an MP4.</a>
-        </video>
-      </div>
-      <div class="demo-body">
-        <span class="figure-ref">Figs. 1 and 3</span>
-        <h3 id="gucci-release-title">Gucci Purse · release after transport</h3>
-        <p class="clip-meta">Left support · pose 842 · seed 303 · 3 N</p>
-        <p id="gucci-release-desc">Both policies carry the bag by the same genuine handle. Field2Contact releases it 16.07 mm from the goal. DINO + interpolation comes within 3.40 mm but remains attached and pulls the bag out of its stability tolerance.</p>
-        <a class="clip-link" href="media/gucci-release.mp4" aria-label="Open Gucci Purse · release after transport as an MP4">Open MP4 <span aria-hidden="true">↗</span></a>
-      </div>
-    </article>
-    <article class="demo-card" id="sac-left" aria-labelledby="sac-left-title">
-      <div class="demo-media">
-        <video controls playsinline preload="none" poster="media/sac-left.jpg" aria-labelledby="sac-left-title" aria-describedby="sac-left-desc">
-          <source src="media/sac-left.mp4" type="video/mp4">
-          <a href="media/sac-left.mp4">Play Sac à Anses · left support as an MP4.</a>
-        </video>
-      </div>
-      <div class="demo-body">
-        <span class="figure-ref">Fig. 2a · Figs. 15 and 16a</span>
-        <h3 id="sac-left-title">Sac à Anses · left support</h3>
-        <p class="clip-meta">Prescribed left and right contacts</p>
-        <p id="sac-left-desc">Grasp sites lie on opposite halves of one handle. With support on the left, the left grip completes 4 of 4 deliveries and the right grip completes 1 of 4 across poses and forces.</p>
-        <a class="clip-link" href="media/sac-left.mp4" aria-label="Open Sac à Anses · left support as an MP4">Open MP4 <span aria-hidden="true">↗</span></a>
-      </div>
-    </article>
-    <article class="demo-card" id="sac-right" aria-labelledby="sac-right-title">
-      <div class="demo-media">
-        <video controls playsinline preload="none" poster="media/sac-right.jpg" aria-labelledby="sac-right-title" aria-describedby="sac-right-desc">
-          <source src="media/sac-right.mp4" type="video/mp4">
-          <a href="media/sac-right.mp4">Play Sac à Anses · right support as an MP4.</a>
-        </video>
-      </div>
-      <div class="demo-body">
-        <span class="figure-ref">Fig. 2a · Figs. 15 and 16a</span>
-        <h3 id="sac-right-title">Sac à Anses · right support</h3>
-        <p class="clip-meta">Prescribed left and right contacts</p>
-        <p id="sac-right-desc">Moving the support to the right reverses the advantage. The same left grip completes 0 of 4 deliveries and the right grip completes 4 of 4.</p>
-        <a class="clip-link" href="media/sac-right.mp4" aria-label="Open Sac à Anses · right support as an MP4">Open MP4 <span aria-hidden="true">↗</span></a>
-      </div>
-    </article>
-    <article class="demo-card" id="banana-forward-ours" aria-labelledby="banana-forward-ours-title">
-      <div class="demo-media">
-        <video controls playsinline preload="none" poster="media/banana-forward-ours.jpg" aria-labelledby="banana-forward-ours-title" aria-describedby="banana-forward-ours-desc">
-          <source src="media/banana-forward-ours.mp4" type="video/mp4">
-          <a href="media/banana-forward-ours.mp4">Play Forward turn · Field2Contact as an MP4.</a>
-        </video>
-      </div>
-      <div class="demo-body">
-        <span class="figure-ref">Fig. 5 · Fig. 17a</span>
-        <h3 id="banana-forward-ours-title">Forward turn · Field2Contact</h3>
-        <p class="clip-meta">Scanned banana · pose 801 · seed 101 · 6 N</p>
-        <p id="banana-forward-ours-desc">The fingers close on the stem. The gripper lifts the fruit 102.0 mm and turns it 32.2°, meeting the +30° target and the prescribed contact requirement.</p>
-        <a class="clip-link" href="media/banana-forward-ours.mp4" aria-label="Open Forward turn · Field2Contact as an MP4">Open MP4 <span aria-hidden="true">↗</span></a>
-      </div>
-    </article>
-    <article class="demo-card" id="banana-forward-dp3" aria-labelledby="banana-forward-dp3-title">
-      <div class="demo-media">
-        <video controls playsinline preload="none" poster="media/banana-forward-dp3.jpg" aria-labelledby="banana-forward-dp3-title" aria-describedby="banana-forward-dp3-desc">
-          <source src="media/banana-forward-dp3.mp4" type="video/mp4">
-          <a href="media/banana-forward-dp3.mp4">Play Forward turn · DP3 as an MP4.</a>
-        </video>
-      </div>
-      <div class="demo-body">
-        <span class="figure-ref">Fig. 5 · Fig. 17a</span>
-        <h3 id="banana-forward-dp3-title">Forward turn · DP3</h3>
-        <p class="clip-meta">Scanned banana · pose 801 · seed 101 · 6 N</p>
-        <p id="banana-forward-dp3-desc">In the matched trial, DP3 lifts the fruit 161.3 mm and turns it 35.2°. Its fingers close on the fruit body, so the trial fails the stem-contact criterion.</p>
-        <a class="clip-link" href="media/banana-forward-dp3.mp4" aria-label="Open Forward turn · DP3 as an MP4">Open MP4 <span aria-hidden="true">↗</span></a>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section class="gallery-section" id="appendix" aria-labelledby="appendix-title">
-  <header class="section-heading">
-    <h2 id="appendix-title">Appendix demonstrations</h2>
-    <p>Matched replays show when contact selection helps, where the fingers actually land, and how a grasp can fail during motion or release. Figures 16 and 17 illustrate episodes and controls indexed here. Figure 18 diagrams the decoder.</p>
-  </header>
-  <div class="demo-grid">
-    <article class="demo-card" id="stylized-matching" aria-labelledby="stylized-matching-title">
-      <div class="demo-media">
-        <video controls playsinline preload="none" poster="media/stylized-matching.jpg" aria-labelledby="stylized-matching-title" aria-describedby="stylized-matching-desc">
-          <source src="media/stylized-matching.mp4" type="video/mp4">
-          <a href="media/stylized-matching.mp4">Play Stylized bag · matching field succeeds as an MP4.</a>
-        </video>
-      </div>
-      <div class="demo-body">
-        <span class="figure-ref">Fig. 6a</span>
-        <h3 id="stylized-matching-title">Stylized bag · matching field succeeds</h3>
-        <p class="clip-meta">Left support · pose 841 · seed 101 · 6 N</p>
-        <p id="stylized-matching-desc">With matching W, the bag comes to rest 12.82 mm from the goal. Feeding the frozen policy the other support layout’s field increases the error to 92.59 mm.</p>
-        <a class="clip-link" href="media/stylized-matching.mp4" aria-label="Open Stylized bag · matching field succeeds as an MP4">Open MP4 <span aria-hidden="true">↗</span></a>
-      </div>
-    </article>
-    <article class="demo-card" id="stylized-swapped" aria-labelledby="stylized-swapped-title">
-      <div class="demo-media">
-        <video controls playsinline preload="none" poster="media/stylized-swapped.jpg" aria-labelledby="stylized-swapped-title" aria-describedby="stylized-swapped-desc">
-          <source src="media/stylized-swapped.mp4" type="video/mp4">
-          <a href="media/stylized-swapped.mp4">Play Stylized bag · swapped field succeeds as an MP4.</a>
-        </video>
-      </div>
-      <div class="demo-body">
-        <span class="figure-ref">Fig. 6b</span>
-        <h3 id="stylized-swapped-title">Stylized bag · swapped field succeeds</h3>
-        <p class="clip-meta">Right support · pose 841 · seed 303 · 6 N</p>
-        <p id="stylized-swapped-desc">The outcome reverses in this condition. With matching W, the bag ends 91.04 mm from the goal. The swapped-field run places it within 8.75 mm.</p>
-        <a class="clip-link" href="media/stylized-swapped.mp4" aria-label="Open Stylized bag · swapped field succeeds as an MP4">Open MP4 <span aria-hidden="true">↗</span></a>
-      </div>
-    </article>
-    <article class="demo-card" id="baked-soft" aria-labelledby="baked-soft-title">
-      <div class="demo-media">
-        <video controls playsinline preload="none" poster="media/baked-soft.jpg" aria-labelledby="baked-soft-title" aria-describedby="baked-soft-desc">
-          <source src="media/baked-soft.mp4" type="video/mp4">
-          <a href="media/baked-soft.mp4">Play Baked bag · delivery from the softer side as an MP4.</a>
-        </video>
-      </div>
-      <div class="demo-body">
-        <span class="figure-ref">Fig. 7</span>
-        <h3 id="baked-soft-title">Baked bag · delivery from the softer side</h3>
-        <p class="clip-meta">Right support · pose 842 · seed 202 · 3 N</p>
-        <p id="baked-soft-desc">Field2Contact grasps the softer left half and releases the bag 9.05 mm from the goal. Interpolation grasps the right half favored by vertical loading but loses sustained hold.</p>
-        <a class="clip-link" href="media/baked-soft.mp4" aria-label="Open Baked bag · delivery from the softer side as an MP4">Open MP4 <span aria-hidden="true">↗</span></a>
-      </div>
-    </article>
-    <article class="demo-card" id="baked-swapped" aria-labelledby="baked-swapped-title">
-      <div class="demo-media">
-        <video controls playsinline preload="none" poster="media/baked-swapped.jpg" aria-labelledby="baked-swapped-title" aria-describedby="baked-swapped-desc">
-          <source src="media/baked-swapped.mp4" type="video/mp4">
-          <a href="media/baked-swapped.mp4">Play Baked bag · a field-swap counterexample as an MP4.</a>
-        </video>
-      </div>
-      <div class="demo-body">
-        <span class="figure-ref">Fig. 8</span>
-        <h3 id="baked-swapped-title">Baked bag · a field-swap counterexample</h3>
-        <p class="clip-meta">Left support · pose 841 · seed 101 · 3 N</p>
-        <p id="baked-swapped-desc">With matching W, the fingers fail to engage one ring together. The same checkpoint with swapped W acquires the favored half and delivers the bag with 11.50 mm of placement error.</p>
-        <a class="clip-link" href="media/baked-swapped.mp4" aria-label="Open Baked bag · a field-swap counterexample as an MP4">Open MP4 <span aria-hidden="true">↗</span></a>
-      </div>
-    </article>
-    <article class="demo-card" id="atom-carry" aria-labelledby="atom-carry-title">
-      <div class="demo-media">
-        <video controls playsinline preload="none" poster="media/atom-carry.jpg" aria-labelledby="atom-carry-title" aria-describedby="atom-carry-desc">
-          <source src="media/atom-carry.mp4" type="video/mp4">
-          <a href="media/atom-carry.mp4">Play ATOM bag · grasp acquired, delivery missed as an MP4.</a>
-        </video>
-      </div>
-      <div class="demo-body">
-        <span class="figure-ref">Fig. 9</span>
-        <h3 id="atom-carry-title">ATOM bag · grasp acquired, delivery missed</h3>
-        <p class="clip-meta">Right support · pose 842 · seed 303 · 6 N</p>
-        <p id="atom-carry-desc">Field2Contact grasps the favored half and briefly lifts the bag. The grasp fails the sustained-carry check and the bag finishes 47.52 mm from the goal. The interpolation trial also fails delivery.</p>
-        <a class="clip-link" href="media/atom-carry.mp4" aria-label="Open ATOM bag · grasp acquired, delivery missed as an MP4">Open MP4 <span aria-hidden="true">↗</span></a>
-      </div>
-    </article>
-    <article class="demo-card" id="wooden-orientation" aria-labelledby="wooden-orientation-title">
-      <div class="demo-media">
-        <video controls playsinline preload="none" poster="media/wooden-orientation.jpg" aria-labelledby="wooden-orientation-title" aria-describedby="wooden-orientation-desc">
-          <source src="media/wooden-orientation.mp4" type="video/mp4">
-          <a href="media/wooden-orientation.mp4">Play Wooden bag · closing across the strap as an MP4.</a>
-        </video>
-      </div>
-      <div class="demo-body">
-        <span class="figure-ref">Fig. 10</span>
-        <h3 id="wooden-orientation-title">Wooden bag · closing across the strap</h3>
-        <p class="clip-meta">Left support · pose 841 · seed 101 · 3 N</p>
-        <p id="wooden-orientation-desc">The requested point stays fixed. Rotating the jaws across the strap establishes a sustained hold and raises the bag 77.49 mm. Placement still misses the goal by 51.01 mm.</p>
-        <a class="clip-link" href="media/wooden-orientation.mp4" aria-label="Open Wooden bag · closing across the strap as an MP4">Open MP4 <span aria-hidden="true">↗</span></a>
-      </div>
-    </article>
-    <article class="demo-card" id="brush-lift" aria-labelledby="brush-lift-title">
-      <div class="demo-media">
-        <video controls playsinline preload="none" poster="media/brush-lift.jpg" aria-labelledby="brush-lift-title" aria-describedby="brush-lift-desc">
-          <source src="media/brush-lift.mp4" type="video/mp4">
-          <a href="media/brush-lift.mp4">Play Brush inspection · lift by the shaft as an MP4.</a>
-        </video>
-      </div>
-      <div class="demo-body">
-        <span class="figure-ref">Fig. 11</span>
-        <h3 id="brush-lift-title">Brush inspection · lift by the shaft</h3>
-        <p class="clip-meta">Shaft-lift instruction · Field2Contact and DINO only</p>
-        <p id="brush-lift-desc">The tip must rise at least 40 mm. It rises 16.4 mm with Field2Contact and 77.8 mm with DINO only. Only the DINO trial completes the lift.</p>
-        <a class="clip-link" href="media/brush-lift.mp4" aria-label="Open Brush inspection · lift by the shaft as an MP4">Open MP4 <span aria-hidden="true">↗</span></a>
-      </div>
-    </article>
-    <article class="demo-card" id="brush-press" aria-labelledby="brush-press-title">
-      <div class="demo-media">
-        <video controls playsinline preload="none" poster="media/brush-press.jpg" aria-labelledby="brush-press-title" aria-describedby="brush-press-desc">
-          <source src="media/brush-press.mp4" type="video/mp4">
-          <a href="media/brush-press.mp4">Play Brush inspection · press the tip as an MP4.</a>
-        </video>
-      </div>
-      <div class="demo-body">
-        <span class="figure-ref">Fig. 11</span>
-        <h3 id="brush-press-title">Brush inspection · press the tip</h3>
-        <p class="clip-meta">Supported tip-press instruction · Field2Contact and DINO only</p>
-        <p id="brush-press-desc">For this instruction, the tip should deform against the support. Both policies complete the press, with tip strains of 10.0% and 10.3%, respectively.</p>
-        <a class="clip-link" href="media/brush-press.mp4" aria-label="Open Brush inspection · press the tip as an MP4">Open MP4 <span aria-hidden="true">↗</span></a>
-      </div>
-    </article>
-    <article class="demo-card" id="banana-reverse" aria-labelledby="banana-reverse-title">
-      <div class="demo-media">
-        <video controls playsinline preload="none" poster="media/banana-reverse.jpg" aria-labelledby="banana-reverse-title" aria-describedby="banana-reverse-desc">
-          <source src="media/banana-reverse.mp4" type="video/mp4">
-          <a href="media/banana-reverse.mp4">Play Reverse turn · stem and body contact as an MP4.</a>
-        </video>
-      </div>
-      <div class="demo-body">
-        <span class="figure-ref">Fig. 12</span>
-        <h3 id="banana-reverse-title">Reverse turn · stem and body contact</h3>
-        <p class="clip-meta">Scanned banana · pose 801 · seed 101 · 6 N</p>
-        <p id="banana-reverse-desc">Field2Contact turns the fruit −27.31° by the stem. DP3 turns it −25.25° by the body. Both angles fall within tolerance, but only the stem grasp meets the task’s contact requirement.</p>
-        <a class="clip-link" href="media/banana-reverse.mp4" aria-label="Open Reverse turn · stem and body contact as an MP4">Open MP4 <span aria-hidden="true">↗</span></a>
-      </div>
-    </article>
-    <article class="demo-card" id="brush-stroke" aria-labelledby="brush-stroke-title">
-      <div class="demo-media">
-        <video controls playsinline preload="none" poster="media/brush-stroke.jpg" aria-labelledby="brush-stroke-title" aria-describedby="brush-stroke-desc">
-          <source src="media/brush-stroke.mp4" type="video/mp4">
-          <a href="media/brush-stroke.mp4">Play Brush stroke · clearance at the paper as an MP4.</a>
-        </video>
-      </div>
-      <div class="demo-body">
-        <span class="figure-ref">Fig. 13 · Fig. 17b</span>
-        <h3 id="brush-stroke-title">Brush stroke · clearance at the paper</h3>
-        <p class="clip-meta">RoboTwin-OD brush · pose 603 · seed 101</p>
-        <p id="brush-stroke-desc">Field2Contact draws a continuous 71.4 mm stroke. DP3 grasps nearer the tip and traces 30.3 mm before a finger–paper contact triggers withdrawal.</p>
-        <a class="clip-link" href="media/brush-stroke.mp4" aria-label="Open Brush stroke · clearance at the paper as an MP4">Open MP4 <span aria-hidden="true">↗</span></a>
-      </div>
-    </article>
-    <article class="demo-card" id="sponge-wipe" aria-labelledby="sponge-wipe-title">
-      <div class="demo-media">
-        <video controls playsinline preload="none" poster="media/sponge-wipe.jpg" aria-labelledby="sponge-wipe-title" aria-describedby="sponge-wipe-desc">
-          <source src="media/sponge-wipe.mp4" type="video/mp4">
-          <a href="media/sponge-wipe.mp4">Play Sponge wipe · sustained grip as an MP4.</a>
-        </video>
-      </div>
-      <div class="demo-body">
-        <span class="figure-ref">Fig. 14a</span>
-        <h3 id="sponge-wipe-title">Sponge wipe · sustained grip</h3>
-        <p class="clip-meta">YCB 026 sponge · pose 603 · seed 303 · 3 N</p>
-        <p id="sponge-wipe-desc">Field2Contact keeps its grip for a 164.9 mm wipe. The DP3 run loses its grasp after 15.5 mm. The sponge touches the work surface in both trials.</p>
-        <a class="clip-link" href="media/sponge-wipe.mp4" aria-label="Open Sponge wipe · sustained grip as an MP4">Open MP4 <span aria-hidden="true">↗</span></a>
-      </div>
-    </article>
-    <article class="demo-card" id="fruit-palpation" aria-labelledby="fruit-palpation-title">
-      <div class="demo-media">
-        <video controls playsinline preload="none" poster="media/fruit-palpation.jpg" aria-labelledby="fruit-palpation-title" aria-describedby="fruit-palpation-desc">
-          <source src="media/fruit-palpation.mp4" type="video/mp4">
-          <a href="media/fruit-palpation.mp4">Play Fruit palpation · controlled compression as an MP4.</a>
-        </video>
-      </div>
-      <div class="demo-body">
-        <span class="figure-ref">Fig. 14b</span>
-        <h3 id="fruit-palpation-title">Fruit palpation · controlled compression</h3>
-        <p class="clip-meta">Supported banana · pose 801 · seed 101 · 6 N</p>
-        <p id="fruit-palpation-desc">The target is 2–15% compression. Field2Contact compresses the fruit body by 22.87%, exceeding the limit. DP3 reaches 6.55% and completes the task.</p>
-        <a class="clip-link" href="media/fruit-palpation.mp4" aria-label="Open Fruit palpation · controlled compression as an MP4">Open MP4 <span aria-hidden="true">↗</span></a>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section class="gallery-section" id="controls" aria-labelledby="controls-title">
-  <header class="section-heading">
-    <h2 id="controls-title">Appendix E controls</h2>
-    <p>These recordings accompany the appendix text on bottle-cap rotation, pump actuation, and placement drift. Captions identify prescribed contacts, visual selection, and the Field2Contact development trial.</p>
-  </header>
-  <div class="demo-grid">
-    <article class="demo-card" id="cap-loosen" aria-labelledby="cap-loosen-title">
-      <div class="demo-media">
-        <video controls playsinline preload="none" poster="media/cap-loosen.jpg" aria-labelledby="cap-loosen-title" aria-describedby="cap-loosen-desc">
-          <source src="media/cap-loosen.mp4" type="video/mp4">
-          <a href="media/cap-loosen.mp4">Play Bottle cap · partial loosening as an MP4.</a>
-        </video>
-      </div>
-      <div class="demo-body">
-        <span class="figure-ref">Appendix E</span>
-        <h3 id="cap-loosen-title">Bottle cap · partial loosening</h3>
-        <p class="clip-meta">PartNet-Mobility 3822 · prescribed cap and shoulder contacts</p>
-        <p id="cap-loosen-desc">The cap grasp retains 70.28° of rotation and 1.78 mm of axial travel. Both fingers maintain contact with the cap. Grasping the shoulder under the same condition fails the task.</p>
-        <a class="clip-link" href="media/cap-loosen.mp4" aria-label="Open Bottle cap · partial loosening as an MP4">Open MP4 <span aria-hidden="true">↗</span></a>
-      </div>
-    </article>
-    <article class="demo-card" id="cap-tighten" aria-labelledby="cap-tighten-title">
-      <div class="demo-media">
-        <video controls playsinline preload="none" poster="media/cap-tighten.jpg" aria-labelledby="cap-tighten-title" aria-describedby="cap-tighten-desc">
-          <source src="media/cap-tighten.mp4" type="video/mp4">
-          <a href="media/cap-tighten.mp4">Play Bottle cap · partial tightening as an MP4.</a>
-        </video>
-      </div>
-      <div class="demo-body">
-        <span class="figure-ref">Appendix E</span>
-        <h3 id="cap-tighten-title">Bottle cap · partial tightening</h3>
-        <p class="clip-meta">PartNet-Mobility 3822 · prescribed cap and shoulder contacts</p>
-        <p id="cap-tighten-desc">With the reverse command, the cap grasp retains −71.27° of rotation and −1.84 mm of axial travel. The matched shoulder grasp fails.</p>
-        <a class="clip-link" href="media/cap-tighten.mp4" aria-label="Open Bottle cap · partial tightening as an MP4">Open MP4 <span aria-hidden="true">↗</span></a>
-      </div>
-    </article>
-    <article class="demo-card" id="pump-head-shoulder" aria-labelledby="pump-head-shoulder-title">
-      <div class="demo-media">
-        <video controls playsinline preload="none" poster="media/pump-head-shoulder.jpg" aria-labelledby="pump-head-shoulder-title" aria-describedby="pump-head-shoulder-desc">
-          <source src="media/pump-head-shoulder.mp4" type="video/mp4">
-          <a href="media/pump-head-shoulder.mp4">Play Long-stroke pump · head and shoulder as an MP4.</a>
-        </video>
-      </div>
-      <div class="demo-body">
-        <span class="figure-ref">Appendix E</span>
-        <h3 id="pump-head-shoulder-title">Long-stroke pump · head and shoulder</h3>
-        <p class="clip-meta">PartNet-Mobility 101490 · prescribed contact</p>
-        <p id="pump-head-shoulder-desc">A press on the head drives the pump 9.09 mm and the head returns after release. The shoulder press in the matched trial fails to actuate the pump.</p>
-        <a class="clip-link" href="media/pump-head-shoulder.mp4" aria-label="Open Long-stroke pump · head and shoulder as an MP4">Open MP4 <span aria-hidden="true">↗</span></a>
-      </div>
-    </article>
-    <article class="demo-card" id="pump-short" aria-labelledby="pump-short-title">
-      <div class="demo-media">
-        <video controls playsinline preload="none" poster="media/pump-short.jpg" aria-labelledby="pump-short-title" aria-describedby="pump-short-desc">
-          <source src="media/pump-short.mp4" type="video/mp4">
-          <a href="media/pump-short.mp4">Play Short-stroke pump · press and rebound as an MP4.</a>
-        </video>
-      </div>
-      <div class="demo-body">
-        <span class="figure-ref">Appendix E</span>
-        <h3 id="pump-short-title">Short-stroke pump · press and rebound</h3>
-        <p class="clip-meta">PartNet-Mobility 101566 · prescribed pump head</p>
-        <p id="pump-short-desc">The gripper presses the short-stroke head 4.04 mm. The head returns to its starting position and fingertip contact ends.</p>
-        <a class="clip-link" href="media/pump-short.mp4" aria-label="Open Short-stroke pump · press and rebound as an MP4">Open MP4 <span aria-hidden="true">↗</span></a>
-      </div>
-    </article>
-    <article class="demo-card" id="pump-visual" aria-labelledby="pump-visual-title">
-      <div class="demo-media">
-        <video controls playsinline preload="none" poster="media/pump-visual.jpg" aria-labelledby="pump-visual-title" aria-describedby="pump-visual-desc">
-          <source src="media/pump-visual.mp4" type="video/mp4">
-          <a href="media/pump-visual.mp4">Play Pump head · visual selection as an MP4.</a>
-        </video>
-      </div>
-      <div class="demo-body">
-        <span class="figure-ref">Appendix E</span>
-        <h3 id="pump-visual-title">Pump head · visual selection</h3>
-        <p class="clip-meta">PartNet-Mobility 101490 · frozen DINO</p>
-        <p id="pump-visual-desc">DINO selects a point on the pump head. The press travels 9.12 mm and the head returns after release. This trial measures mechanical actuation.</p>
-        <a class="clip-link" href="media/pump-visual.mp4" aria-label="Open Pump head · visual selection as an MP4">Open MP4 <span aria-hidden="true">↗</span></a>
-      </div>
-    </article>
-    <article class="demo-card" id="pump-pad" aria-labelledby="pump-pad-title">
-      <div class="demo-media">
-        <video controls playsinline preload="none" poster="media/pump-pad.jpg" aria-labelledby="pump-pad-title" aria-describedby="pump-pad-desc">
-          <source src="media/pump-pad.mp4" type="video/mp4">
-          <a href="media/pump-pad.mp4">Play Pump pads · compression under load as an MP4.</a>
-        </video>
-      </div>
-      <div class="demo-body">
-        <span class="figure-ref">Appendix E</span>
-        <h3 id="pump-pad-title">Pump pads · compression under load</h3>
-        <p class="clip-meta">Matched geometry · 180 kPa and 540 kPa simulated pads</p>
-        <p id="pump-pad-desc">Under the same press, the softer pad compresses 0.304 mm on average during the hold and the stiffer pad compresses 0.098 mm. Both episodes complete the stroke and rebound.</p>
-        <a class="clip-link" href="media/pump-pad.mp4" aria-label="Open Pump pads · compression under load as an MP4">Open MP4 <span aria-hidden="true">↗</span></a>
-      </div>
-    </article>
-    <article class="demo-card" id="cyform-withdrawal" aria-labelledby="cyform-withdrawal-title">
-      <div class="demo-media">
-        <video controls playsinline preload="none" poster="media/cyform-withdrawal.jpg" aria-labelledby="cyform-withdrawal-title" aria-describedby="cyform-withdrawal-desc">
-          <source src="media/cyform-withdrawal.mp4" type="video/mp4">
-          <a href="media/cyform-withdrawal.mp4">Play CYFORM bag · drift during withdrawal as an MP4.</a>
-        </video>
-      </div>
-      <div class="demo-body">
-        <span class="figure-ref">Appendix E</span>
-        <h3 id="cyform-withdrawal-title">CYFORM bag · drift during withdrawal</h3>
-        <p class="clip-meta">Development bag · left support · pose 842 · seed 101 · 3 N</p>
-        <p id="cyform-withdrawal-desc">With matching W, the gripper sustains the carry. The bag moves during withdrawal and finishes 64.53 mm from the target, beyond the 25 mm placement tolerance.</p>
-        <a class="clip-link" href="media/cyform-withdrawal.mp4" aria-label="Open CYFORM bag · drift during withdrawal as an MP4">Open MP4 <span aria-hidden="true">↗</span></a>
-      </div>
-    </article>
-  </div>
-</section>
-
-
-<details class="sources">
-  <summary>Scene and asset credits</summary>
-  <p>The experiments use the <a href="https://github.com/google-deepmind/mujoco_menagerie/tree/main/franka_emika_panda">Franka Emika Panda</a> from MuJoCo Menagerie in <a href="https://mujoco.org/">MuJoCo</a>, with kitchen scenes built from <a href="https://github.com/robocasa/robocasa">RoboCasa</a> assets by Nasiriany et al. Field2Contact adapts the bag surfaces for simulation and adds the internal supports and material parameters used in the experiments.</p>
-  <p>Bag models are distributed through <a href="https://objaverse.allenai.org/objaverse-1.0/">Objaverse 1.0</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
-  <ul>
-    <li><a href="https://sketchfab.com/3d-models/gucci-purse-1f6ee73edf1b4dbe9ceb40daae3951fc">Gucci Purse</a> by Ziaraallman_3D</li>
-    <li><a href="https://sketchfab.com/3d-models/bag-b-baked-3513ae49853d48609fdf8b26020d3c4f">Bag B_Baked</a> by P.Thomson</li>
-    <li><a href="https://sketchfab.com/3d-models/atom-shopping-handbag-4bedaea868b84e33a8b6b7ddecfbb51d">ATOM Shopping Handbag</a> by ATOM</li>
-    <li><a href="https://sketchfab.com/3d-models/sac-a-anses-50x60-sans-soufflet-000a3d9fa4ff4c888e71e698694eb0b0">Sac à Anses 50x60 sans soufflet</a> by legenny</li>
-    <li><a href="https://sketchfab.com/3d-models/stylized-bag-5f148bfc60f34a22813bc07d1fdcff0c">Stylized Bag</a> by Hao Chun Chao</li>
-    <li><a href="https://sketchfab.com/3d-models/wooden-skin-sling-bag-d57286112de04584b02284724d670f1d">Wooden Skin Sling Bag</a> by eeelabvisual</li>
-    <li><a href="https://sketchfab.com/3d-models/emp-m-19b-44aedfc2a7d8451ea53e3a64693f55db">EMP (M) 19B</a> by CYFORM</li>
-  </ul>
-  <p>The banana-1 scan comes from <a href="https://cave.cs.columbia.edu/repository/Squash">Squash</a> by Matthew Beveridge and Shree K. Nayar. The brush geometry comes from the RoboTwin team’s <a href="https://robotwin-platform.github.io/doc/objects/">RoboTwin-OD</a> object collection, distributed with <a href="https://huggingface.co/datasets/TianxingChen/RoboTwin2.0">RoboTwin 2.0</a>. The 026 sponge is from the <a href="https://ycb-benchmarks.s3.amazonaws.com/index.html">Yale–CMU–Berkeley Object and Model Set</a> by Calli et al., licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
-  <p>The bottle cap (3822) and pump dispensers (101490 and 101566) use <a href="https://sapien.ucsd.edu/browse">PartNet-Mobility</a> assets distributed through the <a href="https://huggingface.co/datasets/SCAI-JHU/PartInstruct/tree/e519e93dc5882cdaadad45bd7c26be6986b0a436">PartInstruct data release</a> accompanying <a href="https://partinstruct.github.io/">PartInstruct</a>.</p>
-</details>
-
-    <footer><a class="footer-name" href="#top">Field2Contact <span aria-hidden="true">↑</span></a><span>Project page design inspired by <a href="https://diaggen.github.io/">DiagGen</a>.</span><a href="https://github.com/jinzaoxx/Field2Contact">GitHub ↗</a></footer>
-  </div>
-</main>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Field2Contact · Learning where to grasp</title>
+<meta name="description" content="Paired simulation videos of a robot grasping, turning and placing deformable objects. Compare visual regions with mechanically calibrated contact scores.">
+<meta name="theme-color" content="#122722"><link rel="stylesheet" href="style.css"><script defer src="site.js"></script></head>
+<body><a class="skip" href="#study">Skip video</a>
+<header id="top">
+<video muted playsinline loop preload="metadata" poster="films/hero.jpg" id="cover" aria-label="A simulated Panda gently turns a nectarine for inspection"><source src="films/hero.mp4" type="video/mp4"></video>
+<nav><a href="#top" class="wordmark"><span class="mark" aria-hidden="true">⟨·⟩</span> Field2Contact</a><div><a href="#method">Method</a><a href="#results">Results</a><a href="#films">Films</a><a href="https://github.com/jinzaoxx/Field2Contact">Code ↗</a></div></nav>
+<div class="title"><div class="eyebrow">Robot learning &nbsp; / &nbsp; Deformable manipulation</div>
+<h1>Field2Contact</h1><p>Learning where to grasp deformable objects<br> from visual features and mechanical probes</p></div>
+<div class="bottom"><a href="#study" class="down" aria-label="Scroll to the study">↓</a><span>In-hand inspection &nbsp; / &nbsp; Simulation</span><button id="play" aria-controls="cover" hidden>Play cover</button></div></header>
+<main id="study">
+<section class="intro"><span class="eyebrow">The question</span><h2>Which grasp will keep its shape?</h2><p>A gripper can lift a fruit at several locations. Some compress the surface. Others leave the fruit tilted when the fingers open. We follow the same two material patches from the first squeeze to release.</p>
+<div class="links"><a href="https://github.com/jinzaoxx/Field2Contact/tree/main/reproduction">Reproduce the tables ↗</a><a href="#films">Browse videos ↓</a><a href="https://github.com/jinzaoxx/Field2Contact/tree/main/holdout">Test set ↗</a></div></section>
+<section class="featured"><article id="transfer"><div class="screen"><video playsinline muted controls preload="none" poster="films/transfer.jpg" aria-label="One fruit, two landing points" aria-describedby="transfer-note"><source src="films/transfer.mp4" type="video/mp4"></video></div>
+ <div class="details"><span>Nectarine 5 · Matched simulation</span><a href="films/transfer.mp4" aria-label="Open One fruit, two landing points as MP4">MP4 ↗</a></div><h3>One fruit, two landing points</h3><p id="transfer-note">Both grasps stay below the 15% shortening limit. The first nectarine rolls 126.2 mm from the target. A different contact leaves it 17.7 mm away. The two visual encoders request the same site, so they share the left replay.</p></article></section>
+<section id="method"><span class="eyebrow">01 &nbsp; / &nbsp; Method</span><h2>Keep every option until the last decision.</h2>
+<div class="steps"><div><b>01</b><h3>Observe</h3><p>Six views describe the surface. Six simulated squeezes measure local compliance. Each candidate pairs two opposing patches.</p></div>
+<div><b>02</b><h3>Score</h3><p>A contact decoder learns from 200 executed grasps. It estimates which of five sites can carry the object without excessive shortening.</p></div>
+<div><b>03</b><h3>Choose</h3><p>A DP3 or ACT adapter proposes a location. We balance proximity to that proposal against each contact score. A shared controller executes the grasp.</p></div></div></section>
+<section id="results"><span class="eyebrow">02 &nbsp; / &nbsp; Measurements</span><h2>From a gentle hold to a stable landing</h2>
+<p class="lead">We keep the image fixed and exchange the stiffness of two halves of a scan. A successful carry requires bilateral support and at most 15% shortening. Delivery also requires release, stable support and a landing within 25 mm.</p>
+<div id="numbers"><div class="scroll" tabindex="0" role="region" aria-label="Contact selection results">
+<table><thead><tr><th>DP3 adapter</th><th>Carry</th><th>Delivery</th><th>Median shortening</th></tr></thead><tbody>
+<tr><td>A2A regions</td><td>74.4%</td><td>57.8%</td><td>8.96%</td></tr>
+<tr><td>Afford-VLA regions</td><td>75.6%</td><td>57.8%</td><td>8.96%</td></tr>
+<tr><td>Hint + nearest</td><td>75.0%</td><td>58.3%</td><td>9.46%</td></tr>
+<tr><td>Field2Contact</td><td>81.7%</td><td>59.4%</td><td>7.32%</td></tr>
+</tbody></table></div>
+<p>With a tenfold stiffness difference, keeping the scores adds 12 gentle carries and two gentle deliveries relative to the nearest site. With a fourfold difference, the same change adds no carries and costs nine deliveries. Predicting the landing directly improves delivery from 61.1% to 73.9% in the latter setting. Visual models trained on that same outcome also reach 73.9–74.4%.</p>
+</div>
+<p class="small">The table uses tenfold contrast, self-contact and the compensated release. Thirty scans × two layouts × three training seeds per row. A shared command reuses one simulated trajectory. The visual comparisons use region outputs in a common decoder. They do not run the original full action systems.</p></section>
+<section id="films"><span class="eyebrow">03 &nbsp; / &nbsp; Paired replays</span><h2>What changed at the fingers?</h2>
+<p class="lead">Each film shows the complete motion and a wider view of the robot. Use the player’s full-screen control for the contact measurements. Successful and unsuccessful grasps are shown side by side.</p>
+<div id="filters" hidden><button data-set="all" aria-pressed="true">All</button><button data-set="transfer" aria-pressed="false">Carry &amp; release</button><button data-set="turn" aria-pressed="false">Inspection</button><button data-set="earlier" aria-pressed="false">Earlier tasks</button></div>
+<div class="group" data-kind="transfer"><h3 class="sub">Carry &amp; release</h3><div class="grid">
+<article id="projection"><div class="screen"><video playsinline muted controls preload="none" poster="films/projection.jpg" aria-label="One proposal, two different grasps" aria-describedby="projection-note"><source src="films/projection.mp4" type="video/mp4"></video></div>
+ <div class="details"><span>Star fruit 5 · Action selection</span><a href="films/projection.mp4" aria-label="Open One proposal, two different grasps as MP4">MP4 ↗</a></div><h3>One proposal, two different grasps</h3><p id="projection-note">The same DP3 proposal gives a 25.13% squeeze at the nearest point. Using all five scores selects a site with 13.01% shortening. Both land within the target.</p></article>
+<article id="repair"><div class="screen"><video playsinline muted controls preload="none" poster="films/repair.jpg" aria-label="Predict the roll before opening" aria-describedby="repair-note"><source src="films/repair.mp4" type="video/mp4"></video></div>
+ <div class="details"><span>Endive 4 · Controller intervention</span><a href="films/repair.mp4" aria-label="Open Predict the roll before opening as MP4">MP4 ↗</a></div><h3>Predict the roll before opening</h3><p id="repair-note">Both runs carry the endive at the same site. Changing only the release controller reduces the final error from 41.7 to 22.2 mm.</p></article>
+<article id="landing"><div class="screen"><video playsinline muted controls preload="none" poster="films/landing.jpg" aria-label="Train for the landing" aria-describedby="landing-note"><source src="films/landing.mp4" type="video/mp4"></video></div>
+ <div class="details"><span>Poblano 2 · Training target</span><a href="films/landing.mp4" aria-label="Open Train for the landing as MP4">MP4 ↗</a></div><h3>Train for the landing</h3><p id="landing-note">The same proposal moves from site 4 to site 3 when we train on delivery outcomes. Error drops from 60.8 to 2.5 mm, while shortening rises from 5.68% to 8.42%.</p></article>
+<article id="tomatillo"><div class="screen"><video playsinline muted controls preload="none" poster="films/tomatillo.jpg" aria-label="Close enough, yet poorly supported" aria-describedby="tomatillo-note"><source src="films/tomatillo.mp4" type="video/mp4"></video></div>
+ <div class="details"><span>Tomatillo 1 · Support check</span><a href="films/tomatillo.mp4" aria-label="Open Close enough, yet poorly supported as MP4">MP4 ↗</a></div><h3>Close enough, yet poorly supported</h3><p id="tomatillo-note">Both objects finish within 25 mm. Table support covers 81.7% of settling on the left and 100% on the right. The criterion requires more than 90%.</p></article>
+<article id="endive"><div class="screen"><video playsinline muted controls preload="none" poster="films/endive.jpg" aria-label="When the left half is stiffer" aria-describedby="endive-note"><source src="films/endive.mp4" type="video/mp4"></video></div>
+ <div class="details"><span>Endive 1 · Original study / left</span><a href="films/endive.mp4" aria-label="Open When the left half is stiffer as MP4">MP4 ↗</a></div><h3>When the left half is stiffer</h3><p id="endive-note">The visual heads use the middle site. Moving one site left reduces peak shortening from 15.19% to 6.30%. This pair uses the original controller.</p></article>
+<article id="release"><div class="screen"><video playsinline muted controls preload="none" poster="films/release.jpg" aria-label="When the right half is stiffer" aria-describedby="release-note"><source src="films/release.mp4" type="video/mp4"></video></div>
+ <div class="details"><span>Endive 1 · Original study / right</span><a href="films/release.mp4" aria-label="Open When the right half is stiffer as MP4">MP4 ↗</a></div><h3>When the right half is stiffer</h3><p id="release-note">The calibrated decoder switches sides and compresses the material less. It misses the target by 33.9 mm. The visual choice succeeds.</p></article>
+</div></div>
+<div class="group" data-kind="turn"><h3 class="sub">Turn, inspect &amp; return</h3><div class="grid">
+<article id="inspection"><div class="screen"><video playsinline muted controls preload="none" poster="films/inspection.jpg" aria-label="Two directions at the same contact" aria-describedby="inspection-note"><source src="films/inspection.mp4" type="video/mp4"></video></div>
+ <div class="details"><span>Nectarine 1 · Direction control</span><a href="films/inspection.mp4" aria-label="Open Two directions at the same contact as MP4">MP4 ↗</a></div><h3>Two directions at the same contact</h3><p id="inspection-note">The wrist turns the nectarine for inspection and returns it to its starting position. Both directions pass. All three methods requested this site.</p></article>
+<article id="inspection-loss"><div class="screen"><video playsinline muted controls preload="none" poster="films/inspection-loss.jpg" aria-label="An off-center turn falls short" aria-describedby="inspection-loss-note"><source src="films/inspection-loss.mp4" type="video/mp4"></video></div>
+ <div class="details"><span>Nectarine 1 · Counterexample</span><a href="films/inspection-loss.mp4" aria-label="Open An off-center turn falls short as MP4">MP4 ↗</a></div><h3>An off-center turn falls short</h3><p id="inspection-loss-note">For a −30° target, the center grasp turns −30.1°. The calibrated choice reaches only −13.9° and fails the orientation test.</p></article>
+<article id="starfruit"><div class="screen"><video playsinline muted controls preload="none" poster="films/starfruit.jpg" aria-label="A different surface profile" aria-describedby="starfruit-note"><source src="films/starfruit.mp4" type="video/mp4"></video></div>
+ <div class="details"><span>Star fruit 1 · Direction control</span><a href="films/starfruit.mp4" aria-label="Open A different surface profile as MP4">MP4 ↗</a></div><h3>A different surface profile</h3><p id="starfruit-note">Watch the ridges during the turn and the return to the counter. The inspection angle is measured from the moving object.</p></article>
+</div></div>
+<div class="group" data-kind="earlier"><h3 class="sub">Earlier task-specific models</h3><p>These examples use separate training and task criteria. They do not contribute to the paired-material tables.</p><div class="grid">
+<article id="banana"><div class="screen"><video playsinline muted controls preload="none" poster="films/banana.jpg" aria-label="The turn succeeds before the return" aria-describedby="banana-note"><source src="films/banana.mp4" type="video/mp4"></video></div>
+ <div class="details"><span>Banana 4 · Earlier direct model</span><a href="films/banana.mp4" aria-label="Open The turn succeeds before the return as MP4">MP4 ↗</a></div><h3>The turn succeeds before the return</h3><p id="banana-note">Both methods grasp the stem and turn the banana. The final offsets are 33.3 and 21.4 mm.</p></article>
+<article id="brush"><div class="screen"><video playsinline muted controls preload="none" poster="films/brush.jpg" aria-label="Follow a curved stroke" aria-describedby="brush-note"><source src="films/brush.mp4" type="video/mp4"></video></div>
+ <div class="details"><span>Brush 3 · Earlier direct model</span><a href="films/brush.mp4" aria-label="Open Follow a curved stroke as MP4">MP4 ↗</a></div><h3>Follow a curved stroke</h3><p id="brush-note">The two contacts produce continuous strokes of 22.2 and 72.2 mm. The tool must stay in contact with the surface.</p></article>
+<article id="brush5"><div class="screen"><video playsinline muted controls preload="none" poster="films/brush5.jpg" aria-label="A second brush geometry" aria-describedby="brush5-note"><source src="films/brush5.mp4" type="video/mp4"></video></div>
+ <div class="details"><span>Brush 5 · Earlier direct model</span><a href="films/brush5.mp4" aria-label="Open A second brush geometry as MP4">MP4 ↗</a></div><h3>A second brush geometry</h3><p id="brush5-note">The brush tip and the fingers must clear different parts of the work surface. Compare the sustained stroke in both views.</p></article>
+<article id="stroke-loss"><div class="screen"><video playsinline muted controls preload="none" poster="films/stroke-loss.jpg" aria-label="A missed stroke" aria-describedby="stroke-loss-note"><source src="films/stroke-loss.mp4" type="video/mp4"></video></div>
+ <div class="details"><span>Brush 3 · Counterexample</span><a href="films/stroke-loss.mp4" aria-label="Open A missed stroke as MP4">MP4 ↗</a></div><h3>A missed stroke</h3><p id="stroke-loss-note">Changing the starting pose exposes a failure of the calibrated contact. The two views show how long the brush tip stays engaged.</p></article>
+</div></div></section>
+<section class="credits"><h2>Materials &amp; credits</h2><p>Simulation uses the <a href="https://github.com/google-deepmind/mujoco_menagerie/tree/main/franka_emika_panda">Franka Panda</a> in <a href="https://mujoco.org/">MuJoCo</a> and a <a href="https://github.com/robocasa/robocasa">RoboCasa</a> kitchen. Produce scans come from <a href="https://cave.cs.columbia.edu/repository/Squash">Squash</a> by Matthew Beveridge and Shree K. Nayar. Brush assets come from <a href="https://robotwin-platform.github.io/doc/objects/">RoboTwin-OD</a>. The stiffness layouts are simulated. The images are replays of recorded trajectories.</p><p>Page layout inspired by <a href="https://video2robo.github.io/">Video2Robo</a>. <a href="films/manifest.csv">Film records ↗</a></p></section>
+</main><footer>Field2Contact <a href="#top">Back to top ↑</a></footer></body></html>

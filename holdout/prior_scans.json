@@ -1,0 +1,488 @@
+[
+  {
+    "name": "apricot-1",
+    "category": "apricot",
+    "sha": "0b3bb06dfa21893f41e2b389569ee4282fb75baa3164aba282f8f642abeb4ff0",
+    "geometry_sha": "19d477d55b5b461cdb23ee92ea388568cf38c9d1e1490456ce2359e30dc1a020"
+  },
+  {
+    "name": "apricot-2",
+    "category": "apricot",
+    "sha": "53098ad2625282984112477afad0fb572635372f0fc18143462edf00c2e4510d",
+    "geometry_sha": "43cd3fe28a252ddce8ab8f5b87f95d165a8a2c183b55d57df15a1428f6ceb40b"
+  },
+  {
+    "name": "apricot-3",
+    "category": "apricot",
+    "sha": "be42433bbece0f4d64f1dc205c8f2038a2747f835f17fd4c38f2e41fe53275e0",
+    "geometry_sha": "d4194a77d8349c089a75375e5786a0aa18518f49973305830f1c0c72f409ae6b"
+  },
+  {
+    "name": "apricot-4",
+    "category": "apricot",
+    "sha": "43d9cbdfba3b2cb8560dd49c5674571ec272ac03cf01f5a257668e6bb31d0ce6",
+    "geometry_sha": "bca2222f8002813d85a45f9935ee814072c1642b0fe6a4cf4514a5ca17bf4e40"
+  },
+  {
+    "name": "apricot-5",
+    "category": "apricot",
+    "sha": "4e601ad3ea0a4eb3fce1dec7132868ea2d80c4ee725b2925d7ad6155423f3823",
+    "geometry_sha": "211c7bf1da6b659081eab5e167f72a3ac34e03435a466a93fef0d739a0447605"
+  },
+  {
+    "name": "carrot-1",
+    "category": "carrot",
+    "sha": "bb5a00778950a187284fe3b4ed43c5a1baefd3da04bceafba5a341d644d65f0b",
+    "geometry_sha": "3ab9097a524474b181d79adb8e043c9f0ef064542391e79e49809ecdc1614610"
+  },
+  {
+    "name": "carrot-2",
+    "category": "carrot",
+    "sha": "7f8d046fbcdf257ec1811c861c2e4b8ebac53bf73d5668a8da49c0d1c02b5e19",
+    "geometry_sha": "b69c068d382ee75f8bb5526434bdf812584c47d9867128dd1c507234228dccf7"
+  },
+  {
+    "name": "carrot-3",
+    "category": "carrot",
+    "sha": "a1c55f0e0c911ec5229b793be9092c385722b81a31bcb91a5fb51eb7f5e308ca",
+    "geometry_sha": "1003477ef7590950c194c1db8dd9788db15d0fb3fa757823b032133b069cb7e7"
+  },
+  {
+    "name": "carrot-4",
+    "category": "carrot",
+    "sha": "ec17566c7cff5e39846dd5ae3377c7f300d7cb52c0b1861b7aa716e648f0c7ab",
+    "geometry_sha": "dc55f47cb06872e9e7559d40b95be7ec6f1cf79f68e45a93f930f26241c3a767"
+  },
+  {
+    "name": "carrot-5",
+    "category": "carrot",
+    "sha": "421c480884e3bed09339b9b497e62ba17b338dc938a59cc2e03615a0f16c2175",
+    "geometry_sha": "c28633bfe0a6b9e5b689dc170ee1a927d4b696bef7ffdd8be0482ea2f5afefa1"
+  },
+  {
+    "name": "carrot-6",
+    "category": "carrot",
+    "sha": "5f70990d59f1a48cbcbf00b32f62ada7d3d05da55d0f04aad5e272433e850a6b",
+    "geometry_sha": "aa1625eab5d868e949d2d722360ce27073d9243a3876ad98c0d543ae1505fe9d"
+  },
+  {
+    "name": "cucumber-1",
+    "category": "cucumber",
+    "sha": "c44549f15be55bf200d3e43ba75164a6dbdeb1e1afbb06eaf630369d1038aa84",
+    "geometry_sha": "7f320a3cf5a54740df82ff10b46083d1a313ba1ca50f557874187684ec397fa8"
+  },
+  {
+    "name": "cucumber-2",
+    "category": "cucumber",
+    "sha": "ab584a5dfae18031b92b0399b5490e28763d1ad379a98dfe94691ed0d172d009",
+    "geometry_sha": "06accb753de54c573384e6108f3ea68d2806c47f788d28d186719ebf57ec4cf4"
+  },
+  {
+    "name": "cucumber-3",
+    "category": "cucumber",
+    "sha": "f0029c3ec30a768ccf289a32efc4560938a643f97c9ea29b769d547b45ef405f",
+    "geometry_sha": "2701c1c93eadca6aed1c3014100ba49b2a798d1f94071f1a884469bc009f86e6"
+  },
+  {
+    "name": "cucumber-4",
+    "category": "cucumber",
+    "sha": "79969fb2ca779bb1afcc55c449aa948520037241a0e2e9fa22d2c1def3657729",
+    "geometry_sha": "238c83f52b504a647ddb960eed11215c66347c5aa234452d78d972853f678b94"
+  },
+  {
+    "name": "cucumber-5",
+    "category": "cucumber",
+    "sha": "558b62a717e0787f7e16369c98c8f48ea99ddf3f82deabe701d5c49c401b8d08",
+    "geometry_sha": "e88000a3306c74045e1099b48ef2373020e1496e9518192f2ae6cd29e4690ad3"
+  },
+  {
+    "name": "fig-1",
+    "category": "fig",
+    "sha": "ff0f652c412450593f399f43e0b188fb1ea3a7205a0c205cf7e1bbc504cdef68",
+    "geometry_sha": "b3cd2996487b334bd58ff17e243f9375708bf560b78eca5d0bc5f180ec1cad52"
+  },
+  {
+    "name": "fig-2",
+    "category": "fig",
+    "sha": "32be4d22f41cab267b52acee908c332c4a5d81d1c395cc88241ae3fef05b3d6b",
+    "geometry_sha": "8a8f029b7b5ea28dd84119b0bf0ec64f28179ebfec9a66c5a9e92e336e9bcc0e"
+  },
+  {
+    "name": "fig-3",
+    "category": "fig",
+    "sha": "273f3980d9209474f6c5b06b63c78438bd83cb487b66815ef98870060229726c",
+    "geometry_sha": "4b63a44d69e161aca38f3dfbc7f05ce85bae3fe4bda11886b592f09c8ba57916"
+  },
+  {
+    "name": "fig-4",
+    "category": "fig",
+    "sha": "af49e3376a61756a72969f036e41a68a1bf7f4d4c203b22f59421249a2265e54",
+    "geometry_sha": "b0238a26d4f05e51cd62d9b6fb2fe32a8c9ed970eab8fa410fe2484566c51357"
+  },
+  {
+    "name": "fig-5",
+    "category": "fig",
+    "sha": "91f0b5aed05b87650f2e70a28501c544a37fa1b6ad304fc9f4fa6c209cce279b",
+    "geometry_sha": "c5379302800547805b9278f386bcbe0a1e2afa45353e0c8ca554b7fc0ad9da64"
+  },
+  {
+    "name": "kiwi-1",
+    "category": "kiwi",
+    "sha": "fa48f2cda67f6b9bf9bdd7acebebe8a810243bfe01cf222f5da1bb0fd2677002",
+    "geometry_sha": "36200e6666abe62e8f00e8009ae31155dbb3841b0ef3401252d9cb5584d228c1"
+  },
+  {
+    "name": "kiwi-2",
+    "category": "kiwi",
+    "sha": "46c14e69ab2f9f6b4b039aec4fab42d17af419ed202dd0c252259f8edbd5599e",
+    "geometry_sha": "90e40c87770f169e50fba701a58bd58764444e7615f5e0a07fe8edecc45f767e"
+  },
+  {
+    "name": "kiwi-3",
+    "category": "kiwi",
+    "sha": "d8a8aa1edf06684ce6fe5ca82f2d93b2c228ef12ac356c5f649847f486cdafdf",
+    "geometry_sha": "1be338b05ed614ea400ee63aa3f4321570af8de962e8c0b6c9bedf8d09680759"
+  },
+  {
+    "name": "kiwi-4",
+    "category": "kiwi",
+    "sha": "759b4a12c48fad7294731c58cd00bbfb3ac0054f89e0370785cf3649eb422de6",
+    "geometry_sha": "1c64817177f74e4ba942d2c44967c60b314c11aa6f79d8bca4939eb60bd8121f"
+  },
+  {
+    "name": "kiwi-5",
+    "category": "kiwi",
+    "sha": "60df30b6ec5dcbd3d8b398480dc9573f3945e4bd06561e16c1eb1229ce2a1378",
+    "geometry_sha": "77a454b04cd9440dac6fac581fed94d7f61d9e0b345722fb988d20e89beb8fb7"
+  },
+  {
+    "name": "lemon-1",
+    "category": "lemon",
+    "sha": "8c741b173508171bc1973651c18452cd7486c8ac8dc53f3fa21d30018058782e",
+    "geometry_sha": "956681cb3f27ee161089877efbd01ca5f02da9292fbaa2515a1e12d8433b5413"
+  },
+  {
+    "name": "lemon-2",
+    "category": "lemon",
+    "sha": "c35864d73db8fe618f43228bc94530f2c985e669f34d8c519036d40e91d6c267",
+    "geometry_sha": "7a4466bed5a3dd30633fb58a8e70b535d37f1361eb5ab403a91c8fc6dee56686"
+  },
+  {
+    "name": "lemon-3",
+    "category": "lemon",
+    "sha": "bd4aabb2b3f2456112aee1dfc55c7205175a635e873b8a3c93214acdf910e7d4",
+    "geometry_sha": "8600f922cda63c81bfb8a9b90a201595d5575856126cb272bf13ad9d6ef06f8d"
+  },
+  {
+    "name": "lemon-4",
+    "category": "lemon",
+    "sha": "5bb4359b5dc095a0ca24a7b4be0bfed3d92ddfaad4d8a3a4a8548614bbfaf051",
+    "geometry_sha": "eef25df9200f4de93c8cc4cf57bd57475491adf9dad5d6b7a955e8371266fb2d"
+  },
+  {
+    "name": "lemon-5",
+    "category": "lemon",
+    "sha": "704fb7701b4090a4abb94c8bac008448921a151f0cf4940e8cb91f4b29c418e8",
+    "geometry_sha": "4494e0fd9f7af6e321b6e0d0fd5f3370bc8fe6a0474ead7da365e61fb6e6846f"
+  },
+  {
+    "name": "lime-1",
+    "category": "lime",
+    "sha": "8e226f713c0b2b22d0c0a07fd34838046423b75185d0e6537773d58e933554cc",
+    "geometry_sha": "b867b922e9094b6ccabd4a76a3d8055083f2fba1a1b4a6cbcdef0ea20d08f169"
+  },
+  {
+    "name": "lime-2",
+    "category": "lime",
+    "sha": "7a40a637e48c90513504fd279bea3b7de84e1c1b12995668c47e47c96832d6b9",
+    "geometry_sha": "59e5883fdae074086e26139f4fc46a878a770f4f5a704cc00c94185fdadc574c"
+  },
+  {
+    "name": "lime-3",
+    "category": "lime",
+    "sha": "fe9e0b5b0044de8a2f780af0de715c6092d66b4808779a82867871efc03be9f4",
+    "geometry_sha": "ec085a6d5bfe60f56b7c9b37c9cd3f6e9742d2834740682d35a0a910c58b812c"
+  },
+  {
+    "name": "lime-4",
+    "category": "lime",
+    "sha": "3f0840b113356179577a50104e266529333f9780a70893b0e880f837812a86fe",
+    "geometry_sha": "beb1afa2578090adb993061df18e48057ba5ab589e3b0831d0f8b56cdc17a5e5"
+  },
+  {
+    "name": "lime-5",
+    "category": "lime",
+    "sha": "bbc10e96a002b7c18862585027e1371185dd5f0aab405240c21a76828e23d6c0",
+    "geometry_sha": "67768e909090a2982672f9de296f07fff9e576935437821e738270f14e3097ae"
+  },
+  {
+    "name": "mexican-guava-1",
+    "category": "mexican guava",
+    "sha": "b4b1aea39370c04d77ec60838c126940e222e853bff2ed7f5345ad7179e1d20a",
+    "geometry_sha": "3785a2dc69a9be8ae59ad7ea46bff6482c3ffd95e859bd3e67590673c393f50b"
+  },
+  {
+    "name": "mexican-guava-2",
+    "category": "mexican guava",
+    "sha": "14eaff771c21187599494ba70b88a529987bd7dc2070cc662b54b20ce4be0f87",
+    "geometry_sha": "1db301af441807c4980a3f03f2896a618d3f1cfb2bc0df2f4e4e698135a5e10b"
+  },
+  {
+    "name": "mexican-guava-3",
+    "category": "mexican guava",
+    "sha": "989b4209669a18fa8ccf45a38698283916f418dbeebca6baacefc8be3d345d6d",
+    "geometry_sha": "b90f5bd032957cb7c748afa326cb84cd78af74fa68080115ea273b2a3664e5e8"
+  },
+  {
+    "name": "mexican-guava-4",
+    "category": "mexican guava",
+    "sha": "043d040e6e0bef670923d32122a8d96f42db5deeedbf7c9c299e2a08e08c1c91",
+    "geometry_sha": "4311cbc0d0453af9f6668d6f760a295160f9b3e2332fcbf7b4cec51953a9df75"
+  },
+  {
+    "name": "mexican-guava-5",
+    "category": "mexican guava",
+    "sha": "2de36f4087fe1a0615e620cea407c226b6ab46595a14587e2ed4a0afac6a6ada",
+    "geometry_sha": "f28dfee344f75501167b7a3496bb667ddc93132def55b8e21abdfa81685b6f1d"
+  },
+  {
+    "name": "plum-1",
+    "category": "plum",
+    "sha": "4a830d7743a783018d318372268470dc0c7942e2d5a7f6509d00942404bcf0dc",
+    "geometry_sha": "93566a2fc90f183eb1f220200dc63e51af05a466f4f4773566ef1575b3f434a6"
+  },
+  {
+    "name": "plum-2",
+    "category": "plum",
+    "sha": "c61f9d6a434d0ffd9a0503ceb0adb555c40efd8aa7c8ec05cfbdb7664d47ec76",
+    "geometry_sha": "5160ea86c13306dd79cdf650738b81deb02df7f5b9d58cb897cf5af2c5b86ccf"
+  },
+  {
+    "name": "plum-3",
+    "category": "plum",
+    "sha": "1d157760a22f9a023c32e0bc66d62b095adc7fa17eedb875c3180433f5df08fc",
+    "geometry_sha": "261bc028df9311c600d9a523c0c4017546b6e934f3ce306523645b4a68ee4996"
+  },
+  {
+    "name": "plum-4",
+    "category": "plum",
+    "sha": "c4c605cae1cb5f531b8c2d4ba6965a50df90dfb3b4e1bc9155fd1fbb3a1b574b",
+    "geometry_sha": "7e4e153f6d89311c9135b9119ad3e75f841cbd9e63ceeeeab05cb968e4757286"
+  },
+  {
+    "name": "plum-5",
+    "category": "plum",
+    "sha": "caec942dc7f88516123d6243652b6642445206e56a4d50fde33bad16107c4176",
+    "geometry_sha": "4852b68081370ceefe0f6052e10aec5149ceb7e3de9976afbf6d6ddd4b3564cd"
+  },
+  {
+    "name": "radish-1",
+    "category": "radish",
+    "sha": "a5028b08d40abacbe35b518018b1a336d9e255cff26b1d0eb703b460e223bb48",
+    "geometry_sha": "e438ee731cc058bc4060259bea20be0ccdf9905a561a9f14ac342b1885ad0282"
+  },
+  {
+    "name": "radish-2",
+    "category": "radish",
+    "sha": "a7f3f5e5684c218ebff15953253ecf71c046397a33513ddecb416c6bcd3cb5eb",
+    "geometry_sha": "2fb10e328986ae8f73af6d1bca4df591c4cdd9e3809523739c8792ce1cd1fb9f"
+  },
+  {
+    "name": "radish-3",
+    "category": "radish",
+    "sha": "5873db1a0c891807738c8a6e49bb2f7d37051674b446e9c4a03b60b486c5152d",
+    "geometry_sha": "d972fb26d875590783ea04b23c060d72a5d2a0bf7413937905b1b43db69b6e1c"
+  },
+  {
+    "name": "radish-4",
+    "category": "radish",
+    "sha": "a36d6a5de38adb3662d9f709af724b05dbe8f09d52e352b097ad63aa2cea7627",
+    "geometry_sha": "fadc69c8b0c3fd979dc9194ef19a39297bb624fe7d2fe74e1bf45471528fda2e"
+  },
+  {
+    "name": "radish-5",
+    "category": "radish",
+    "sha": "4c0cef964306fed430dd8fd56f16c19bd23cfe26ef2a65e7d304c9e530e92cef",
+    "geometry_sha": "de2045923c90fc51b288eac424d89d73f8ecc60dbec55afd97b4c3b52584b568"
+  },
+  {
+    "name": "endive-1",
+    "category": "endive",
+    "sha": "a9bf06835f5a99858197a3eeda725874cb197077cfd82bb92ea357854997a5c6",
+    "geometry_sha": "953cdb0996302f865ea3eacb974c4eac45725a9729b53329e5b4074270028872"
+  },
+  {
+    "name": "endive-2",
+    "category": "endive",
+    "sha": "afbdc2f94f593ac09f7d008b50d51f6478b53d5b304520421dba4fc0533ba8eb",
+    "geometry_sha": "0a69f8859e7209ab9040e88601b639918e2e17363a0874aa888fcea5c432062f"
+  },
+  {
+    "name": "endive-3",
+    "category": "endive",
+    "sha": "b68edc4da8061a7b805a93bab8e0c66d68fe66459392eb3e6048a90149f382d2",
+    "geometry_sha": "448ef0c8255a086d8d72fc9cb9a985d4c72a6e391c55964294b71f8a1a3bb5f1"
+  },
+  {
+    "name": "endive-4",
+    "category": "endive",
+    "sha": "5594d4d45a944431b1f5e65e7eb27a63cb6fdf4c0705f4766c8fc47f54e242c5",
+    "geometry_sha": "3b645dc4fe463a90c331b770ddc8960f5ca324f45d4312f943f71c75a69803ad"
+  },
+  {
+    "name": "endive-5",
+    "category": "endive",
+    "sha": "5b683fe5e9224b1c425d166505feaf0fdbb74b4f35cced782f6d29c2123d78b5",
+    "geometry_sha": "4c6af1ce8f84b5befe6810ad94d5bd58f1cc859eef5beac7178626e34d2927e6"
+  },
+  {
+    "name": "shallot-1",
+    "category": "shallot",
+    "sha": "1de8d3ea96f9c2fb01bdb6f182eb619893e6cb35af7bf54848814371f5fb27c9",
+    "geometry_sha": "514b877ccc4421b29ef5bf5fd58067795d7dada6dae1f872aa924d02cab1c5bf"
+  },
+  {
+    "name": "shallot-2",
+    "category": "shallot",
+    "sha": "c2533e54402334c1099f9d64d005bcdddf8d699f4cd5ffba7d7ffc7dfe1bfbfb",
+    "geometry_sha": "5ae1662a102408a146c28770a570d7dc3a31f4a65ff47997c0b803b94f27fa25"
+  },
+  {
+    "name": "shallot-3",
+    "category": "shallot",
+    "sha": "ea774adda4bfbcb4a57b11bfa4f607af09aaecf8b36e98bb262853bbfab152b7",
+    "geometry_sha": "933efedda82bb08349287596a0620832502e299e882744973b5b0760f0087f5c"
+  },
+  {
+    "name": "shallot-4",
+    "category": "shallot",
+    "sha": "a2196b9a38837dba64d59f22553db1fe8fbf6d588b58dd1064c0077bf5c1f384",
+    "geometry_sha": "d8c2a624c5e8e37be2a496ffa876322b15f159106d1536f5e1a73f06dff3526a"
+  },
+  {
+    "name": "shallot-5",
+    "category": "shallot",
+    "sha": "d85e5342ae05ef971779588c39f05ce48bd14b869b45f85197bd6dd692d159b1",
+    "geometry_sha": "3f9614daee229503726f1b6d1666eab4c5be55c690be4affb84761485074c1a5"
+  },
+  {
+    "name": "nectarine-1",
+    "category": "nectarine",
+    "sha": "5817bb985ad64f0e72b57c32ade6bdd67d2a2ac00225f843d79f28845b38a151",
+    "geometry_sha": "9329dd1dca56bf13bfeb9668fc65681638882c0958a240377147284885b53ef3"
+  },
+  {
+    "name": "nectarine-2",
+    "category": "nectarine",
+    "sha": "470b71c34594d51eb9506af27c84437dbf4250d02d69d49ce6731d95c209fd61",
+    "geometry_sha": "cf87373e34d6d69a1260e203e1439397e8baa5f0ba045f2629773105ca635977"
+  },
+  {
+    "name": "nectarine-3",
+    "category": "nectarine",
+    "sha": "625094b6b6ca54eb57974369f810a46b1a5e477a374d9b8335788c60b57ba789",
+    "geometry_sha": "93cbb45a2ae25bcc5ee228ba42624bee2f98f7332a1cf00beae083b9262d159c"
+  },
+  {
+    "name": "nectarine-4",
+    "category": "nectarine",
+    "sha": "7dd27003941dd2f8be96f330cd37e395e430ace2348eb0f3e598f329becd78d1",
+    "geometry_sha": "2eba67671c6a5dd92cb818e1eef2e9ed957b2c10a6a843cd25b9c3e26aef73a4"
+  },
+  {
+    "name": "nectarine-5",
+    "category": "nectarine",
+    "sha": "2628ffdb95af66cea1346c4493b131dbd6ede074c71af5da3980667a3ddedd0f",
+    "geometry_sha": "02753ed4258304f9cd7c87ff2d1c5a91096a7327543205349a31fec0dadd0399"
+  },
+  {
+    "name": "poblano-1",
+    "category": "poblano",
+    "sha": "48d746d8de27059bf17525a4b6e8e81e38b97386bf5864b6ce67c8de768ca7f5",
+    "geometry_sha": "e7f66acdd7763571b1f1e79111058590a2f876f1b65962ac403a381776d3e32f"
+  },
+  {
+    "name": "poblano-2",
+    "category": "poblano",
+    "sha": "e5fc001dfc38b37466fb672a143da9ed17f46435c3d5f8f45200568495aad883",
+    "geometry_sha": "8f029be51e82905006c74ce345cfe08bbb02e597e55f157d2bc565ba7eaa2db9"
+  },
+  {
+    "name": "poblano-3",
+    "category": "poblano",
+    "sha": "a9518d1e91f29e8b348a8e1fc557aafe212f260542c0fddf507bba6465822e07",
+    "geometry_sha": "7a066eb45198bac02f6d6ce48873162daada47e8141b391c4ca82ac0cc32522d"
+  },
+  {
+    "name": "poblano-4",
+    "category": "poblano",
+    "sha": "ffbfcc2443ae934a271214ce0dd1eeeca7947dca08447ca041a7aa6cfd0b7bd0",
+    "geometry_sha": "5698b9beb8df60ba4094c771262f9ce0d244b4dbbbf4d2a77edc4103667449e7"
+  },
+  {
+    "name": "tomatillo-1",
+    "category": "tomatillo",
+    "sha": "de3c1d44adce7fdbb5e4ea74b69ad847dae451524b30528a545e8cfb883405cf",
+    "geometry_sha": "4ef238b3561717a0049658764825aaf6d7ecb381a4817da0e8dff817e206f11d"
+  },
+  {
+    "name": "tomatillo-2",
+    "category": "tomatillo",
+    "sha": "7b6830efeb8e0a07bd0d8f9d0530498bb5fad5f62d399522fae727904c786487",
+    "geometry_sha": "437bf5604bfd94c9ba4371edb2a7825c4f5ec6b9b5bc1647db2614ddc529ff1c"
+  },
+  {
+    "name": "tomatillo-3",
+    "category": "tomatillo",
+    "sha": "4aabaf19e5ec19c064ea5ea40099b53c34fa5094a6c6fce617caa878e07757a8",
+    "geometry_sha": "cb37c0f8a1dd86e8e82e782239d0d79d7dfa81c91a5105426bb8474fd742ea81"
+  },
+  {
+    "name": "tomatillo-4",
+    "category": "tomatillo",
+    "sha": "399121a1f8937a716bb1a614c1a2ce0713b51a8a3e83b435170fc2d929b9ec8c",
+    "geometry_sha": "857ca470600bef396333718bb26a0794e19fc4886ccc43160b1fc8d2bfa419a9"
+  },
+  {
+    "name": "tomatillo-5",
+    "category": "tomatillo",
+    "sha": "8d59e3c7b6fbb7803e12a3061071baabf19c3f163f14219d93403031a70c0fe8",
+    "geometry_sha": "3a9f4414da8474dc4fd995ac7bbefec9bc1521e83c904fa2b72318d65b0e2934"
+  },
+  {
+    "name": "star-fruit-1",
+    "category": "star fruit",
+    "sha": "daaa94bc41a1ac288dd84f89b750bbe6031bc08de00067ab53d9e4d23d8b8601",
+    "geometry_sha": "0c326e6a3b2e41b183e500ea6322e2404c1500ea4ff592e24240a35cb72138d1"
+  },
+  {
+    "name": "star-fruit-2",
+    "category": "star fruit",
+    "sha": "80b1cc9e80ff6036ac31f4357d4b56e47d49812a1a839676982b4e0ac2e19aa9",
+    "geometry_sha": "7c1f861cd0ba4bcbbbd497b8bb3ab3f11f07db222711704e71c20beb4987417b"
+  },
+  {
+    "name": "star-fruit-3",
+    "category": "star fruit",
+    "sha": "ed68f928087a053f0a23763a7649f8d58b8af6e6942d32912b5076b78c8ab5fa",
+    "geometry_sha": "412da7c8984a8e4f64129edc9ea564b0f07849cfb33ccb0cfabea3aa292d20ae"
+  },
+  {
+    "name": "star-fruit-4",
+    "category": "star fruit",
+    "sha": "67d958281807a8550247d0b3156eb055c575c6ef22af942b2249f29494e147de",
+    "geometry_sha": "6d9706eff40453015274f4d9de2084ca3560792611d9ea1c76f2ac6c839a0f4f"
+  },
+  {
+    "name": "star-fruit-5",
+    "category": "star fruit",
+    "sha": "40d4698d1f547415e5298e3523381e9733439cbda25853d23d1f6ebe61476a97",
+    "geometry_sha": "621065800ddd02f46fe285592ca8738ff0d909cfa3da4b55c7ecbcab3b13e2c7"
+  },
+  {
+    "name": "star-fruit-6",
+    "category": "star fruit",
+    "sha": "5a7dbe643424b6369779631f538b8c4be80b01994939fe32acb802546f4ad816",
+    "geometry_sha": "f70a0fbf0819dac2ec6a67b7d8adc2f409dc5bd36d299b78a579ca05327dac72"
+  }
+]

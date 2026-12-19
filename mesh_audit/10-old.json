@@ -1,0 +1,65 @@
+{
+  "n": 300,
+  "scans": 30,
+  "frames": 756000,
+  "source_cross": 11,
+  "topology_issues": 1,
+  "old_mismatch": 0,
+  "old_saved": 101,
+  "old_reproduction": 101,
+  "legacy_all_frames": 104,
+  "no_gap_sampled": 205,
+  "no_gap_all_frames": 214,
+  "settled_pairs": 130,
+  "cross_frames": 214,
+  "new_frames": 204,
+  "degenerate_frames": 0,
+  "last_pairs": 130,
+  "volume_valid": 86,
+  "valid": 197,
+  "local": 127,
+  "complete": 91,
+  "new_total_frames": 204043,
+  "cross_max": 129,
+  "first_phase": {
+    "place": 20,
+    "lift": 34,
+    "carry": 20,
+    "release": 10,
+    "grasp": 114,
+    "approach": 6
+  },
+  "crossing_valid": 101,
+  "crossing_local": 55,
+  "crossing_complete": 34,
+  "volume_min_pct_p0_50_95_100": [
+    -46.8806,
+    -3.9341,
+    -1.0718,
+    -0.8306
+  ],
+  "volume_max_pct_p0_50_95_100": [
+    0.0004,
+    0.6174,
+    2.3678,
+    2.9788
+  ],
+  "volume_end_pct_p0_50_95_100": [
+    -21.8914,
+    0.0,
+    0.3614,
+    0.8305
+  ],
+  "volume_abs_max_pct_p0_50_95_100": [
+    0.8306,
+    3.9341,
+    22.0244,
+    46.8806
+  ],
+  "rest_to_settled_pct_p0_50_95_100": [
+    -2.1822,
+    -0.659,
+    -0.3307,
+    -0.1489
+  ]
+}

@@ -1,0 +1,737 @@
+{
+  "version": "C1",
+  "basis": {
+    "prior_development_and_in_category": "b4f5ec8f1e4d2bf9330e87b32d2bc83cfb3090c69cb5e4a51286a03ba00c31ba",
+    "prior_category_transfer": "de1b6a537f3f34bc0df11b3fcc7e1d6a0cbe3bc5d5528e7c2494c797fe956ee1",
+    "models.json": "120225df2ec42cbd55a6f20296fcc306484c469db1de77fd6759790f9ab9f0c9",
+    "class_properties.csv": "440f39cf32ebe5f1eb3b3bcc6cece6eb4d7df8a4e8a65ac7a06c73a50ad17783"
+  },
+  "exclude": [
+    "apricot",
+    "banana",
+    "carrot",
+    "cucumber",
+    "endive",
+    "fig",
+    "guava",
+    "kiwi",
+    "lemon",
+    "lime",
+    "mexican guava",
+    "nectarine",
+    "peach",
+    "pepper",
+    "plantain",
+    "plum",
+    "poblano",
+    "radish",
+    "shallot",
+    "star fruit",
+    "tomatillo"
+  ],
+  "mass_g_max": 210,
+  "split": "All eligible items in C1 are test only. No tuning, rendering for model selection or policy scoring during construction.",
+  "rules": {
+    "projection_p95_mm_max": 5.0,
+    "tip_width_mm": [
+      5,
+      78
+    ],
+    "minimum_admissible_pairs": 2,
+    "require_texture": true,
+    "source_uniqueness": "Scan ID, file SHA-256, quantized PCA vertex hash. Exclude failures with a reason."
+  },
+  "candidates": [
+    {
+      "name": "apple-1",
+      "category": "apple",
+      "split": "test",
+      "index": 1,
+      "E_kPa": 147.95,
+      "mass_g": 196.0,
+      "mu": 0.807346,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/apple-1.glb"
+    },
+    {
+      "name": "apple-2",
+      "category": "apple",
+      "split": "test",
+      "index": 2,
+      "E_kPa": 147.95,
+      "mass_g": 196.0,
+      "mu": 0.807346,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/apple-2.glb"
+    },
+    {
+      "name": "apple-3",
+      "category": "apple",
+      "split": "test",
+      "index": 3,
+      "E_kPa": 147.95,
+      "mass_g": 196.0,
+      "mu": 0.807346,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/apple-3.glb"
+    },
+    {
+      "name": "apple-4",
+      "category": "apple",
+      "split": "test",
+      "index": 4,
+      "E_kPa": 147.95,
+      "mass_g": 196.0,
+      "mu": 0.807346,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/apple-4.glb"
+    },
+    {
+      "name": "apple-5",
+      "category": "apple",
+      "split": "test",
+      "index": 5,
+      "E_kPa": 147.95,
+      "mass_g": 196.0,
+      "mu": 0.807346,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/apple-5.glb"
+    },
+    {
+      "name": "artichoke-1",
+      "category": "artichoke",
+      "split": "test",
+      "index": 1,
+      "E_kPa": 51.5717,
+      "mass_g": 104.0,
+      "mu": 0.716662,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/artichoke-1.glb"
+    },
+    {
+      "name": "artichoke-2",
+      "category": "artichoke",
+      "split": "test",
+      "index": 2,
+      "E_kPa": 51.5717,
+      "mass_g": 104.0,
+      "mu": 0.716662,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/artichoke-2.glb"
+    },
+    {
+      "name": "artichoke-3",
+      "category": "artichoke",
+      "split": "test",
+      "index": 3,
+      "E_kPa": 51.5717,
+      "mass_g": 104.0,
+      "mu": 0.716662,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/artichoke-3.glb"
+    },
+    {
+      "name": "artichoke-4",
+      "category": "artichoke",
+      "split": "test",
+      "index": 4,
+      "E_kPa": 51.5717,
+      "mass_g": 104.0,
+      "mu": 0.716662,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/artichoke-4.glb"
+    },
+    {
+      "name": "artichoke-5",
+      "category": "artichoke",
+      "split": "test",
+      "index": 5,
+      "E_kPa": 51.5717,
+      "mass_g": 104.0,
+      "mu": 0.716662,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/artichoke-5.glb"
+    },
+    {
+      "name": "avocado-1",
+      "category": "avocado",
+      "split": "test",
+      "index": 1,
+      "E_kPa": 87.2336,
+      "mass_g": 204.0,
+      "mu": 1.59327,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/avocado-1.glb"
+    },
+    {
+      "name": "avocado-2",
+      "category": "avocado",
+      "split": "test",
+      "index": 2,
+      "E_kPa": 87.2336,
+      "mass_g": 204.0,
+      "mu": 1.59327,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/avocado-2.glb"
+    },
+    {
+      "name": "avocado-3",
+      "category": "avocado",
+      "split": "test",
+      "index": 3,
+      "E_kPa": 87.2336,
+      "mass_g": 204.0,
+      "mu": 1.59327,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/avocado-3.glb"
+    },
+    {
+      "name": "avocado-4",
+      "category": "avocado",
+      "split": "test",
+      "index": 4,
+      "E_kPa": 87.2336,
+      "mass_g": 204.0,
+      "mu": 1.59327,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/avocado-4.glb"
+    },
+    {
+      "name": "avocado-5",
+      "category": "avocado",
+      "split": "test",
+      "index": 5,
+      "E_kPa": 87.2336,
+      "mass_g": 204.0,
+      "mu": 1.59327,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/avocado-5.glb"
+    },
+    {
+      "name": "beet-1",
+      "category": "beet",
+      "split": "test",
+      "index": 1,
+      "E_kPa": 84.5262,
+      "mass_g": 157.0,
+      "mu": 1.19917,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/beet-1.glb"
+    },
+    {
+      "name": "beet-2",
+      "category": "beet",
+      "split": "test",
+      "index": 2,
+      "E_kPa": 84.5262,
+      "mass_g": 157.0,
+      "mu": 1.19917,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/beet-2.glb"
+    },
+    {
+      "name": "beet-3",
+      "category": "beet",
+      "split": "test",
+      "index": 3,
+      "E_kPa": 84.5262,
+      "mass_g": 157.0,
+      "mu": 1.19917,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/beet-3.glb"
+    },
+    {
+      "name": "beet-4",
+      "category": "beet",
+      "split": "test",
+      "index": 4,
+      "E_kPa": 84.5262,
+      "mass_g": 157.0,
+      "mu": 1.19917,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/beet-4.glb"
+    },
+    {
+      "name": "beet-5",
+      "category": "beet",
+      "split": "test",
+      "index": 5,
+      "E_kPa": 84.5262,
+      "mass_g": 157.0,
+      "mu": 1.19917,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/beet-5.glb"
+    },
+    {
+      "name": "cactus-pear-1",
+      "category": "cactus pear",
+      "split": "test",
+      "index": 1,
+      "E_kPa": 188.854,
+      "mass_g": 127.0,
+      "mu": 0.619395,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/cactus-pear-1.glb"
+    },
+    {
+      "name": "cactus-pear-2",
+      "category": "cactus pear",
+      "split": "test",
+      "index": 2,
+      "E_kPa": 188.854,
+      "mass_g": 127.0,
+      "mu": 0.619395,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/cactus-pear-2.glb"
+    },
+    {
+      "name": "cactus-pear-3",
+      "category": "cactus pear",
+      "split": "test",
+      "index": 3,
+      "E_kPa": 188.854,
+      "mass_g": 127.0,
+      "mu": 0.619395,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/cactus-pear-3.glb"
+    },
+    {
+      "name": "cactus-pear-4",
+      "category": "cactus pear",
+      "split": "test",
+      "index": 4,
+      "E_kPa": 188.854,
+      "mass_g": 127.0,
+      "mu": 0.619395,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/cactus-pear-4.glb"
+    },
+    {
+      "name": "cactus-pear-5",
+      "category": "cactus pear",
+      "split": "test",
+      "index": 5,
+      "E_kPa": 188.854,
+      "mass_g": 127.0,
+      "mu": 0.619395,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/cactus-pear-5.glb"
+    },
+    {
+      "name": "corn-1",
+      "category": "corn",
+      "split": "test",
+      "index": 1,
+      "E_kPa": 210.6,
+      "mass_g": 185.0,
+      "mu": 1.34062,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/corn-1.glb"
+    },
+    {
+      "name": "corn-2",
+      "category": "corn",
+      "split": "test",
+      "index": 2,
+      "E_kPa": 210.6,
+      "mass_g": 185.0,
+      "mu": 1.34062,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/corn-2.glb"
+    },
+    {
+      "name": "corn-3",
+      "category": "corn",
+      "split": "test",
+      "index": 3,
+      "E_kPa": 210.6,
+      "mass_g": 185.0,
+      "mu": 1.34062,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/corn-3.glb"
+    },
+    {
+      "name": "corn-4",
+      "category": "corn",
+      "split": "test",
+      "index": 4,
+      "E_kPa": 210.6,
+      "mass_g": 185.0,
+      "mu": 1.34062,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/corn-4.glb"
+    },
+    {
+      "name": "corn-5",
+      "category": "corn",
+      "split": "test",
+      "index": 5,
+      "E_kPa": 210.6,
+      "mass_g": 185.0,
+      "mu": 1.34062,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/corn-5.glb"
+    },
+    {
+      "name": "mushroom-1",
+      "category": "mushroom",
+      "split": "test",
+      "index": 1,
+      "E_kPa": 54.9734,
+      "mass_g": 37.0,
+      "mu": 0.214942,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/mushroom-1.glb"
+    },
+    {
+      "name": "mushroom-2",
+      "category": "mushroom",
+      "split": "test",
+      "index": 2,
+      "E_kPa": 54.9734,
+      "mass_g": 37.0,
+      "mu": 0.214942,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/mushroom-2.glb"
+    },
+    {
+      "name": "mushroom-3",
+      "category": "mushroom",
+      "split": "test",
+      "index": 3,
+      "E_kPa": 54.9734,
+      "mass_g": 37.0,
+      "mu": 0.214942,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/mushroom-3.glb"
+    },
+    {
+      "name": "mushroom-4",
+      "category": "mushroom",
+      "split": "test",
+      "index": 4,
+      "E_kPa": 54.9734,
+      "mass_g": 37.0,
+      "mu": 0.214942,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/mushroom-4.glb"
+    },
+    {
+      "name": "mushroom-5",
+      "category": "mushroom",
+      "split": "test",
+      "index": 5,
+      "E_kPa": 54.9734,
+      "mass_g": 37.0,
+      "mu": 0.214942,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/mushroom-5.glb"
+    },
+    {
+      "name": "persimmon-1",
+      "category": "persimmon",
+      "split": "test",
+      "index": 1,
+      "E_kPa": 174.539,
+      "mass_g": 201.0,
+      "mu": 0.677716,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/persimmon-1.glb"
+    },
+    {
+      "name": "persimmon-2",
+      "category": "persimmon",
+      "split": "test",
+      "index": 2,
+      "E_kPa": 174.539,
+      "mass_g": 201.0,
+      "mu": 0.677716,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/persimmon-2.glb"
+    },
+    {
+      "name": "persimmon-3",
+      "category": "persimmon",
+      "split": "test",
+      "index": 3,
+      "E_kPa": 174.539,
+      "mass_g": 201.0,
+      "mu": 0.677716,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/persimmon-3.glb"
+    },
+    {
+      "name": "persimmon-4",
+      "category": "persimmon",
+      "split": "test",
+      "index": 4,
+      "E_kPa": 174.539,
+      "mass_g": 201.0,
+      "mu": 0.677716,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/persimmon-4.glb"
+    },
+    {
+      "name": "persimmon-5",
+      "category": "persimmon",
+      "split": "test",
+      "index": 5,
+      "E_kPa": 174.539,
+      "mass_g": 201.0,
+      "mu": 0.677716,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/persimmon-5.glb"
+    },
+    {
+      "name": "red-potato-1",
+      "category": "red potato",
+      "split": "test",
+      "index": 1,
+      "E_kPa": 187.876,
+      "mass_g": 163.5,
+      "mu": 0.657429,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/red-potato-1.glb"
+    },
+    {
+      "name": "red-potato-2",
+      "category": "red potato",
+      "split": "test",
+      "index": 2,
+      "E_kPa": 187.876,
+      "mass_g": 163.5,
+      "mu": 0.657429,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/red-potato-2.glb"
+    },
+    {
+      "name": "red-potato-3",
+      "category": "red potato",
+      "split": "test",
+      "index": 3,
+      "E_kPa": 187.876,
+      "mass_g": 163.5,
+      "mu": 0.657429,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/red-potato-3.glb"
+    },
+    {
+      "name": "red-potato-4",
+      "category": "red potato",
+      "split": "test",
+      "index": 4,
+      "E_kPa": 187.876,
+      "mass_g": 163.5,
+      "mu": 0.657429,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/red-potato-4.glb"
+    },
+    {
+      "name": "red-potato-5",
+      "category": "red potato",
+      "split": "test",
+      "index": 5,
+      "E_kPa": 187.876,
+      "mass_g": 163.5,
+      "mu": 0.657429,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/red-potato-5.glb"
+    },
+    {
+      "name": "red-potato-6",
+      "category": "red potato",
+      "split": "test",
+      "index": 6,
+      "E_kPa": 187.876,
+      "mass_g": 163.5,
+      "mu": 0.657429,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/red-potato-6.glb"
+    },
+    {
+      "name": "red-potato-7",
+      "category": "red potato",
+      "split": "test",
+      "index": 7,
+      "E_kPa": 187.876,
+      "mass_g": 163.5,
+      "mu": 0.657429,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/red-potato-7.glb"
+    },
+    {
+      "name": "red-potato-8",
+      "category": "red potato",
+      "split": "test",
+      "index": 8,
+      "E_kPa": 187.876,
+      "mass_g": 163.5,
+      "mu": 0.657429,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/red-potato-8.glb"
+    },
+    {
+      "name": "squash-1",
+      "category": "squash",
+      "split": "test",
+      "index": 1,
+      "E_kPa": 115.017,
+      "mass_g": 181.0,
+      "mu": 0.858315,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/squash-1.glb"
+    },
+    {
+      "name": "squash-2",
+      "category": "squash",
+      "split": "test",
+      "index": 2,
+      "E_kPa": 115.017,
+      "mass_g": 181.0,
+      "mu": 0.858315,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/squash-2.glb"
+    },
+    {
+      "name": "squash-3",
+      "category": "squash",
+      "split": "test",
+      "index": 3,
+      "E_kPa": 115.017,
+      "mass_g": 181.0,
+      "mu": 0.858315,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/squash-3.glb"
+    },
+    {
+      "name": "squash-4",
+      "category": "squash",
+      "split": "test",
+      "index": 4,
+      "E_kPa": 115.017,
+      "mass_g": 181.0,
+      "mu": 0.858315,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/squash-4.glb"
+    },
+    {
+      "name": "squash-5",
+      "category": "squash",
+      "split": "test",
+      "index": 5,
+      "E_kPa": 115.017,
+      "mass_g": 181.0,
+      "mu": 0.858315,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/squash-5.glb"
+    },
+    {
+      "name": "strawberry-1",
+      "category": "strawberry",
+      "split": "test",
+      "index": 1,
+      "E_kPa": 55.1295,
+      "mass_g": 26.0,
+      "mu": 0.159924,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/strawberry-1.glb"
+    },
+    {
+      "name": "strawberry-2",
+      "category": "strawberry",
+      "split": "test",
+      "index": 2,
+      "E_kPa": 55.1295,
+      "mass_g": 26.0,
+      "mu": 0.159924,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/strawberry-2.glb"
+    },
+    {
+      "name": "strawberry-3",
+      "category": "strawberry",
+      "split": "test",
+      "index": 3,
+      "E_kPa": 55.1295,
+      "mass_g": 26.0,
+      "mu": 0.159924,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/strawberry-3.glb"
+    },
+    {
+      "name": "strawberry-4",
+      "category": "strawberry",
+      "split": "test",
+      "index": 4,
+      "E_kPa": 55.1295,
+      "mass_g": 26.0,
+      "mu": 0.159924,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/strawberry-4.glb"
+    },
+    {
+      "name": "strawberry-5",
+      "category": "strawberry",
+      "split": "test",
+      "index": 5,
+      "E_kPa": 55.1295,
+      "mass_g": 26.0,
+      "mu": 0.159924,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/strawberry-5.glb"
+    },
+    {
+      "name": "turnip-1",
+      "category": "turnip",
+      "split": "test",
+      "index": 1,
+      "E_kPa": 188.275,
+      "mass_g": 201.0,
+      "mu": 0.517084,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/turnip-1.glb"
+    },
+    {
+      "name": "turnip-2",
+      "category": "turnip",
+      "split": "test",
+      "index": 2,
+      "E_kPa": 188.275,
+      "mass_g": 201.0,
+      "mu": 0.517084,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/turnip-2.glb"
+    },
+    {
+      "name": "turnip-3",
+      "category": "turnip",
+      "split": "test",
+      "index": 3,
+      "E_kPa": 188.275,
+      "mass_g": 201.0,
+      "mu": 0.517084,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/turnip-3.glb"
+    },
+    {
+      "name": "turnip-4",
+      "category": "turnip",
+      "split": "test",
+      "index": 4,
+      "E_kPa": 188.275,
+      "mass_g": 201.0,
+      "mu": 0.517084,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/turnip-4.glb"
+    },
+    {
+      "name": "turnip-5",
+      "category": "turnip",
+      "split": "test",
+      "index": 5,
+      "E_kPa": 188.275,
+      "mass_g": 201.0,
+      "mu": 0.517084,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/turnip-5.glb"
+    },
+    {
+      "name": "turnip-6",
+      "category": "turnip",
+      "split": "test",
+      "index": 6,
+      "E_kPa": 188.275,
+      "mass_g": 201.0,
+      "mu": 0.517084,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/turnip-6.glb"
+    },
+    {
+      "name": "zucchini-1",
+      "category": "zucchini",
+      "split": "test",
+      "index": 1,
+      "E_kPa": 117.288,
+      "mass_g": 187.0,
+      "mu": 1.53023,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/zucchini-1.glb"
+    },
+    {
+      "name": "zucchini-2",
+      "category": "zucchini",
+      "split": "test",
+      "index": 2,
+      "E_kPa": 117.288,
+      "mass_g": 187.0,
+      "mu": 1.53023,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/zucchini-2.glb"
+    },
+    {
+      "name": "zucchini-3",
+      "category": "zucchini",
+      "split": "test",
+      "index": 3,
+      "E_kPa": 117.288,
+      "mass_g": 187.0,
+      "mu": 1.53023,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/zucchini-3.glb"
+    },
+    {
+      "name": "zucchini-4",
+      "category": "zucchini",
+      "split": "test",
+      "index": 4,
+      "E_kPa": 117.288,
+      "mass_g": 187.0,
+      "mu": 1.53023,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/zucchini-4.glb"
+    },
+    {
+      "name": "zucchini-5",
+      "category": "zucchini",
+      "split": "test",
+      "index": 5,
+      "E_kPa": 117.288,
+      "mass_g": 187.0,
+      "mu": 1.53023,
+      "url": "https://cave.cs.columbia.edu/old/databases/squash/explore/models/zucchini-5.glb"
+    }
+  ],
+  "original_plan_sha256": "95da36995d10801a7faf9f811a1982006b73213334238ce0594a7c1c617a0dcf"
+}

@@ -1,0 +1,6 @@
+# Keep the frozen measurement files byte-identical, including CSV record separators.
+*.csv -text whitespace=cr-at-eol
+*.npz binary
+*.mp4 binary
+*.jpg binary
+*.gz binary
