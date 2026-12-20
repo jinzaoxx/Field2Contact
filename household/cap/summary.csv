@@ -1,0 +1,9 @@
+object,backend,arm,sum,size,mean
+3822,act,decoder,18,36,0.5
+3822,act,full,18,36,0.5
+3822,act,hint_nearest,18,36,0.5
+3822,act,raw,18,36,0.5
+3822,dp3,decoder,18,36,0.5
+3822,dp3,full,18,36,0.5
+3822,dp3,hint_nearest,18,36,0.5
+3822,dp3,raw,14,36,0.3888888888888889

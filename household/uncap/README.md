@@ -1,0 +1,16 @@
+# Twist and remove a lid
+
+The contact adapter selects one of five vertical offsets from the upper lid surface, ranging from −25 to +2 mm. A pair of opposite tangential forces supplies the virtual probe at each of six levels. The robot turns its wrist, lifts and holds. The passive screw constraint disengages after 180°. Success requires sustained contact in the last 100 ms of closure and during twisting (at least 70% of both intervals). The cap must remain free through the hold with at least 30 mm clearance and at least 90% bilateral retention. The line on the cap is a visual rotation marker.
+
+The development bottle is 3822, with 30 execution labels and six demonstrations. Evaluation covers five other bottles, each at two poses and three friction and alignment perturbations. All 150 test commands were executed. Zero in the force column denotes a fixed position-controlled gripper configuration. On model 3615 one triangular visual patch was split at its edge midpoint so the renderer could load it. This preserved the surface and left physics geometry and states unchanged.
+
+| Contact adapter | Raw | Enhanced proposal, nearest | Field2Contact | Decoder only |
+|---|---:|---:|---:|---:|
+| DP3 | 78/90 | 72/90 | 72/90 | 72/90 |
+| ACT | 72/90 | 72/90 | 72/90 | 72/90 |
+
+The MuJoCo simulation uses a Panda arm, a fixed bottle base and a shared task controller. The adapters select a contact site. Task setup specifies the motion and candidate band. The object has a passive joint. We adapt the six mechanical probes to measure part mobility under 20 ms task-aligned loads. A 0.001 mm floor precedes the log transform. These responses describe the fixture and joint, so the results address manipulation of moving parts. They do not measure damage or soft-body stiffness.
+
+We fit a 2,500-step Simplicits field and use six registered DINOv2 views, geometry and direct probe features. Feature reduction and the outcome scorer use only development data. Each task has its own model fit. Each compact DP3-style or ACT-style adapter trains for 800 updates with seeds 101, 202 and 303. Both versions see the same successful demonstrations. The enhanced version also uses decoder scores from development action labels. The raw adapter projects to its nearest site. The enhanced adapter uses a decoder hint, then either the nearest site or the combined score and proposal distance. The decoder-only comparison chooses by predicted outcome. Identical requests share a single simulation.
+
+[Decisions](choices.csv) lists each test proposal and its outcome. [Execution bank](outcomes.csv) covers all five contacts per condition, including development. [Per-object results](summary.csv) and the [video index](manifest.csv) link outcomes and replay hashes. Condition `i` and site `j` are zero-based. The player numbers sites from 1. The renderer reads the recorded robot and object state for each sample. The two views use one clock. The source geometry comes from [PartNet-Mobility via PartInstruct](https://huggingface.co/datasets/SCAI-JHU/PartInstruct/tree/e519e93dc5882cdaadad45bd7c26be6986b0a436). The kitchen uses RoboCasa assets. The archive contains derived measurements and rendered simulations. Upstream assets remain subject to their authors’ terms.

@@ -8,7 +8,10 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="preload" href="figures/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="household/gallery.css">
 <script defer src="site.js"></script>
+<script defer src="household/cases.js"></script>
+<script defer src="household/gallery.js"></script>
 </head>
 <body>
 <a class="skip" href="#study">Skip to the study</a>
@@ -16,13 +19,44 @@
     <h1><span>Field2Contact</span> Uses Mechanical Probes to Select Gentle Grasps for Deformable Objects</h1>
     <nav aria-label="Project links">
         <a href="https://github.com/jinzaoxx/Field2Contact"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>Code</a>
-        <a href="#trials"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9v6l5-3z"/></svg>Demos</a>
+        <a href="#household"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9v6l5-3z"/></svg>Demos</a>
         <a href="#results"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20V10m8 10V4m8 16v-7"/></svg>Results</a>
         <a href="https://github.com/jinzaoxx/Field2Contact/tree/main/benchmark"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 10h18M3 15h18M10 10v9"/></svg>Data</a>
     </nav>
 </header>
 <main id="study">
+  <section class="wrap" id="household" aria-label="Household simulations">
+    <div class="objects" role="group" aria-label="Select an object"></div>
+    <div class="cut">
+      <div class="take">
+        <button id="previous" aria-label="Previous example">‹</button>
+        <select id="episode" aria-label="Select an example"></select>
+        <button id="next" aria-label="Next example">›</button>
+      </div>
+      <div class="camera" role="group" aria-label="Camera">
+        <button data-camera="close" aria-pressed="true">Contact</button>
+        <button data-camera="wide" aria-pressed="false">Scene</button>
+      </div>
+    </div>
+    <div id="screen"></div>
+    <div class="transport">
+      <button id="play-both" aria-label="Play comparison">Play</button>
+      <input id="seek-both" aria-label="Playback position" type="range" min="0" max="1000" value="0">
+      <output id="elapsed" aria-hidden="true"></output>
+      <button id="expand" aria-label="Toggle full screen" title="Full screen"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M2 7V2h5m6 0h5v5m0 6v5h-5m-6 0H2v-5"/></svg></button>
+    </div>
+    <div class="episode-text" aria-live="polite">
+      <h2 id="question"></h2>
+      <p id="finding"></p>
+    </div>
+    <div class="record">
+      <span id="conditions"></span>
+      <a id="protocol" href="https://github.com/jinzaoxx/Field2Contact/tree/main/household">Data &amp; credits ↗</a>
+    </div>
+    <noscript><p><a href="household/tools/paintbrush-603-6-1-close.mp4">Watch the comb lift</a> or browse the <a href="https://github.com/jinzaoxx/Field2Contact/tree/main/household">simulation archive</a>.</p></noscript>
+  </section>
   <figure class="wrap teaser">
+    <h2>Controlled study on scanned produce</h2>
     <div class="pair">
       <div class="sample">
         <h3>Nearest grasp <span>Site 2</span></h3>
@@ -66,7 +100,7 @@
           <a href="figures/five_sites.csv">Predicted score at each site</a>
         </div>
       </figure>
-      <p>The best site gives a DP3 or ACT adapter a starting point. After the adapter proposes a position, we balance each score against the distance to that proposal. In the example above, site 3 is only 0.73 mm farther away than site 2, yet its predicted score is much higher.</p>
+      <p>The best site gives a DP3 or ACT adapter a starting point. After the adapter proposes a position, we balance each score against the distance to that proposal. In the star fruit example, site 3 is only 0.73 mm farther away than site 2, yet its predicted score is much higher.</p>
     </div>
   </section>
   <section class="wrap" id="results">
@@ -130,7 +164,7 @@
   </section>
   <section class="band" id="trials">
     <div class="wrap">
-      <h2>Beyond carrying fruit</h2>
+      <h2>Earlier task comparisons</h2>
       <p>We trained each policy separately to turn a banana, carry a handbag or draw with a brush. Choose a task to compare the recordings.</p>
       <div class="choices" role="group" aria-label="Choose a task">
         <button data-task="banana" aria-pressed="true"><video aria-hidden="true" playsinline loop muted preload="none" poster="films/tasks/preview-banana.jpg" src="films/tasks/preview-banana.mp4"></video>Turn a banana</button>

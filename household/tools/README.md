@@ -1,0 +1,13 @@
+# Inspect and return a hand tool
+
+We transfer the contact adapters trained on the produce study to three household tools in a MuJoCo kitchen. The output of a 96-tree scorer refitted on the original 200 development actions matches the stored predictions. Six simulation probes and six registered images supply calibrated and visual features. We keep the enhanced DP3 or ACT proposal fixed. The nearest rule uses distance alone. Field2Contact combines the proposal distance with scores for five contacts. This isolates the final site selection with the same hint. No tool task examples were used to update these policies.
+
+Two poses, two jaw force settings (3 and 6 N) and three model seeds (101, 202, 303) produce 12 decisions per rule, backbone and object. All five sites were physically simulated for each pose and force, totaling 60 commands. The comb and pen offer five longitudinal sites. The eraser sites vary across its thickness. The Panda approaches vertically, lifts, holds, returns and opens its jaws. The simulator uses elastic tool surfaces. Support fixtures vary with the object.
+
+The historical gentle return test requires handle contact during closing, a handle share of at least 90% of the load per jaw during holding, sustained two-finger contact for at least 90% of that interval, minimum lift above 40 mm, at least 95% of the hold off the fixture, stable release within 25 mm and drift within 3 mm. Mesh checks must pass and local shortening through the return must not exceed 15%. The `shortening` field in [choices.csv](choices.csv) covers motion through the hold. The separate `held` measurement requires bilateral support throughout the hold. A missed grasp cannot establish safe contact from low compression alone.
+
+The historical release check requires less than 0.1 N total finger force and over 0.2 N fixture support for at least 90% of the last 0.20 s. The 14 g pen exerts only 0.137 N at rest. Its historical zeros are a threshold artifact. They provide no evidence of a release failure.
+
+[Per-object counts](summary.csv) use the original criterion. [Commands](outcomes.csv) and the [film manifest](manifest.csv) link selected actions to both views using replay digests. `i` and `j` are zero-based. Display sites start at 1.
+
+The [RoboTwin-OD authors](https://robotwin-platform.github.io/) provided the [source objects](https://huggingface.co/datasets/TianxingChen/RoboTwin2.0). The handled comb is 083_brush instance 3 (internal key `paintbrush`), the calligraphy pen is 093_brush-pen instance 0 and the eraser is 117 instance 0. Surface registration, flexible body parameters and renderings are simulation adaptations. No original meshes are redistributed.

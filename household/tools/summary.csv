@@ -1,0 +1,13 @@
+object,backend,arm,sum,size,mean
+brushpen,act,full,0,12,0.0
+brushpen,act,hint_nearest,0,12,0.0
+brushpen,dp3,full,0,12,0.0
+brushpen,dp3,hint_nearest,0,12,0.0
+eraser,act,full,0,12,0.0
+eraser,act,hint_nearest,0,12,0.0
+eraser,dp3,full,0,12,0.0
+eraser,dp3,hint_nearest,0,12,0.0
+paintbrush,act,full,4,12,0.3333333333333333
+paintbrush,act,hint_nearest,0,12,0.0
+paintbrush,dp3,full,5,12,0.4166666666666667
+paintbrush,dp3,hint_nearest,0,12,0.0

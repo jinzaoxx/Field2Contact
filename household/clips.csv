@@ -1,0 +1,140 @@
+case,example,panel,model_or_condition,value,view,file,sha256
+comb,Lift and return a comb,1,Nearest site,Site 3 · slips,close,tools/paintbrush-603-6-2-close.mp4,35f35871acb8bab987daa9899e405ebab4b73d6dc74a33a51932c080f0d8b1a2
+comb,Lift and return a comb,1,Nearest site,Site 3 · slips,wide,tools/paintbrush-603-6-2-wide.mp4,4821990e411191ddf5fc600357420477278c08df6f8440f160c9ac9842bfcc67
+comb,Lift and return a comb,2,Field2Contact,Site 2 · returned,close,tools/paintbrush-603-6-1-close.mp4,4c2ef4afefa2a7d68d9d1c40db69a6322dccc933eaa5c9c82bef76ce18f3cd2a
+comb,Lift and return a comb,2,Field2Contact,Site 2 · returned,wide,tools/paintbrush-603-6-1-wide.mp4,d709546a90e71c1afa4cbece84a5ca311892459dc1f78eab696bba828058907d
+pen,Return a light brush pen,1,Nearest site,78.9 mm lift,close,tools/brushpen-603-3-2-close.mp4,f9e7285b4e06c2a5ca2ea60489ba8f0b86287a1c2c079ca7bc13f50600b6a1c7
+pen,Return a light brush pen,1,Nearest site,78.9 mm lift,wide,tools/brushpen-603-3-2-wide.mp4,2f3f45ebb759e1f9384d407d415506739e0cfe0ab1930a23bb8dd0f811c3f537
+pen,Return a light brush pen,2,Field2Contact,72.9 mm lift,close,tools/brushpen-603-3-1-close.mp4,72279c7b2e136320c8eb2a2e79fd8899b5d1e3f6f258566b3ba659fa048abc60
+pen,Return a light brush pen,2,Field2Contact,72.9 mm lift,wide,tools/brushpen-603-3-1-wide.mp4,ce220a7ff0ec014266d5d60f55fbd73a93a85f4a6dd326848d8ba845d1799531
+eraser,Lift a whiteboard eraser,1,Nearest site,Site 1 · mixed load,close,tools/eraser-603-3-0-close.mp4,2457839aa81279f72357c1bc852c990752c2723e1bf8b59a7876644212e38c07
+eraser,Lift a whiteboard eraser,1,Nearest site,Site 1 · mixed load,wide,tools/eraser-603-3-0-wide.mp4,4e02487596debd43db10b35f1383bb19ea280967759bac0d43cc3c9638d43b56
+eraser,Lift a whiteboard eraser,2,Field2Contact,Site 2 · mixed load,close,tools/eraser-603-3-1-close.mp4,2d9b8fc1fcfee075eafc0a5121a71d106b2081ca3066d04271aef3835693c8ef
+eraser,Lift a whiteboard eraser,2,Field2Contact,Site 2 · mixed load,wide,tools/eraser-603-3-1-wide.mp4,c4eb47e002b88fa4b280f5b1fa739194f4345847a393bb17c0994e2123839994
+bag,Carry a shopping bag,1,DP3 + Field2Contact,Site 1 · delivered,close,trio/atomshopping-i14-site1-view-close.mp4,0736f63620e20142a253101fea19ef49c421745a280310fee06a7b87f66d2d90
+bag,Carry a shopping bag,1,DP3 + Field2Contact,Site 1 · delivered,wide,trio/atomshopping-i14-site1-view-wide.mp4,37b150eedeb12fcceb09489490bc7fe0056d2fece4bf2d437928410314efe6c2
+bag,Carry a shopping bag,2,ACT + Field2Contact,Site 3 · missed,close,trio/atomshopping-i14-site3-view-close.mp4,3e0d5935de297b78568f7b2a6e0e035ca67282f2e29d626fd9b747f41abb32e7
+bag,Carry a shopping bag,2,ACT + Field2Contact,Site 3 · missed,wide,trio/atomshopping-i14-site3-view-wide.mp4,46ef085d5a7bc3caf7fcbf77171cd2806e1f1e062654997ca79c2fd55128d707
+purse,Reach into a bin,1,DP3 + Field2Contact,Site 2 · missed,close,trio/guccipurse-i10-site2-view-close.mp4,aa99225ddca1431d2890eb2cf3bdd69895bb79307c3327cbe3cb656c41cfec9c
+purse,Reach into a bin,1,DP3 + Field2Contact,Site 2 · missed,wide,trio/guccipurse-i10-site2-view-wide.mp4,4b729554c76e994a6fe9b470e75edf0eb19b3a675195fa4345aec80755f0acc5
+purse,Reach into a bin,2,ACT + Field2Contact,Site 3 · missed,close,trio/guccipurse-i10-site3-view-close.mp4,a867657e40e3fd37db7408d31a27dd918b9cf29054c5c342a780011e04997700
+purse,Reach into a bin,2,ACT + Field2Contact,Site 3 · missed,wide,trio/guccipurse-i10-site3-view-wide.mp4,4e2d6ddc5204d62b06b94f2df4e27a4e90b0b0a98fd16ad46b9d5237dbfd8ac2
+sling,"Hold gently, land off target",1,DP3 and DP3 + Field2Contact,5.55 → 28.13 mm error,composite,bags/stylizedsling-dp3.mp4,9b8921aefc621f1f385a6e92aeb17939e21e310e242b5aaf140c80da37d17923
+bag-bakedsatchel,Baked Satchel,1,DP3 + Field2Contact · Site 3,23.9 mm placement error,composite,bags/bakedsatchel.mp4,454bbb7bb702603df6efb9ac526c5a7596847f1b8e8e3431f3a6cef611a27964
+bag-egobolsa,Ego Bolsa,1,DP3 + Field2Contact · Site 1,13.8 mm placement error,composite,bags/egobolsa.mp4,a78443ce35c412402c61357d10ee1c32e6fb1df11afabef0400297df4fcb0af1
+bag-eroltote,Erol Tote,1,DP3 + Field2Contact · Site 1,10.0 mm placement error,composite,bags/eroltote.mp4,4caa8d1378eb0e03074ddc77e111fe1322d0a17b703316eb036c1f2df925e724
+bag-stylizedsling,Stylized Sling,1,DP3 + Field2Contact · Site 1,5.5 mm placement error,composite,bags/stylizedsling.mp4,7d565f5fe6c3c0388b0b33cb794d2367f8109d9a4a6c707d19507749b3c1ac46
+bag-whiteoff,White Off,1,DP3 + Field2Contact · Site 1,10.6 mm placement error,composite,bags/whiteoff.mp4,81e75461cdfb0c94f78f1ba2dad5e6d06c01cc5fa2b2037167ad2d4c8d44f271
+bag-wrapspaper,Wraps Paper,1,DP3 + Field2Contact · Site 1,7.5 mm placement error,composite,bags/wrapspaper.mp4,bd6f6ab42855f4b7678de66d8f0dc9c6b0b532285e76454e3b8605525dc8caae
+bag-crowebag,Crowe Bag,1,DP3 + Field2Contact · Site 3,224.9 mm placement error,composite,bags/crowebag.mp4,1a0003452c409aede85384a296cd445441b4091b2e750d98b0b0e1634b7a94d2
+bag-cyform19b,CYFORM 19B,1,DP3 + Field2Contact · Site 2,61.2 mm placement error,composite,bags/cyform19b.mp4,39b991d536b46687bed85536295f07948fc7f0c436793362d63169b1cfda58fe
+bag-cyrilbag,Cyril Bag,1,DP3 + Field2Contact · Site 1,73.6 mm placement error,composite,bags/cyrilbag.mp4,8bdbaf7ec79bbc1b42562dacbfc220ff76797dc334aea8d37a9d7f37a56ca8cb
+bag-emelybag,Emely Bag,1,DP3 + Field2Contact · Site 2,65.1 mm placement error,composite,bags/emelybag.mp4,f5d8a1542e9b0030ef5703f7b2f0e2ae13c32b74e3950d1c8b6e5353cefcbe2b
+bag-irsleather,IRS Leather,1,DP3 + Field2Contact · Site 1,42.0 mm placement error,composite,bags/irsleather.mp4,529bab47fa99fbacf2522c0f99de625435450e0a9c748d5b62b00c84359b9ddc
+bag-jodigift,Jodi Gift,1,DP3 + Field2Contact · Site 2,244.4 mm placement error,composite,bags/jodigift.mp4,954c698dad1d3632185bac95de9a6908d01dda0404adef79d67c366d6b30d47c
+bag-oldgripsack,Old Gripsack,1,DP3 + Field2Contact · Site 2,203.7 mm placement error,composite,bags/oldgripsack.mp4,f474cb0e635521430c2fae1f8e01af2f6cce9a4a51793ebd6f2071a46eb5cd11
+bag-palshop,Palshop,1,DP3 + Field2Contact · Site 1,106.3 mm placement error,composite,bags/palshop.mp4,de4c96cc627f8508a5d37bdc08c1caac8bf45a9a73f55dd9292804db8b37a29d
+bag-pradareplica,Prada replica,1,DP3 + Field2Contact · Site 1,32.9 mm placement error,composite,bags/pradareplica.mp4,9a2df13c650c182a032904b22cb57156203fd759a2f80f2782ecfa6847c6941d
+bag-renova,Renova,1,DP3 + Field2Contact · Site 1,220.5 mm placement error,composite,bags/renova.mp4,17c8bc6b4206d3ffdaf0a3a83784ad7822f52d0cdaed66484adc00b263918660
+bag-tuili,Tuili,1,DP3 + Field2Contact · Site 2,14.8 mm placement error,composite,bags/tuili.mp4,c8a4e603fe07c1da2454125606b502a92ba883fe84a75019804c5f7eac49e39c
+bag-venturabag,Ventura Bag,1,DP3 + Field2Contact · Site 3,248.7 mm placement error,composite,bags/venturabag.mp4,ff76c15548708d62b92ec97447438dae5ac374927e33c4b231bc67b90eb09120
+bag-woodensling,Wooden Sling,1,DP3 + Field2Contact · Site 1,32.7 mm placement error,composite,bags/woodensling.mp4,3c60a91f8f13dce2e3dc9f3a9ecf212659f07609ad1edd61d005d68c5851c982
+banana,Turn the stem or press the flesh,1,Turn · site 1,30.59° rotation,close,trio/banana4-close.mp4,fac4a5387856b20b3c1b51d20475e842828952b10db55eb1facc91c0342f85ff
+banana,Turn the stem or press the flesh,1,Turn · site 1,30.59° rotation,wide,trio/banana4-wide.mp4,83fa0ea73cf2730f60eb2c8fd9cf812976dfae327dfc44d54d547784b4fdd6f9
+banana,Turn the stem or press the flesh,2,Press · site 3,3.40% shortening,close,trio/press-banana4-site3-close.mp4,b6d0143da0d549537fa603e6decb9dde2d064975c325ecd7bbd2a82858c9c94b
+banana,Turn the stem or press the flesh,2,Press · site 3,3.40% shortening,wide,trio/press-banana4-site3-wide.mp4,4f7131b803b09b242825435d240ad2735899721b4d4e11c430cbb0bbd69a982b
+force,Change the grip force,1,3 N · site 1,12.61% shortening,close,trio/banana4-close.mp4,fac4a5387856b20b3c1b51d20475e842828952b10db55eb1facc91c0342f85ff
+force,Change the grip force,1,3 N · site 1,12.61% shortening,wide,trio/banana4-wide.mp4,83fa0ea73cf2730f60eb2c8fd9cf812976dfae327dfc44d54d547784b4fdd6f9
+force,Change the grip force,2,6 N · site 1,23.78% shortening,close,trio/banana4-6N-close.mp4,083729ef27a120a203ecd64720983f680c04eac7fcbd2eb58d30fedd8434b0a8
+force,Change the grip force,2,6 N · site 1,23.78% shortening,wide,trio/banana4-6N-wide.mp4,6a0b3226fa0ccb128bace8208abf2717876a959cae79c9f36ad028e2bb0377b1
+stem,Transfer a site across shapes,1,Squash 2,Mixed contact,close,trio/banana2-close.mp4,8b940c65512db8a60da21421ea96b929b44f2d79d8d5d70ea9d168754fe218f2
+stem,Transfer a site across shapes,1,Squash 2,Mixed contact,wide,trio/banana2-wide.mp4,bb775a9b981c0e8de2968d788dd79b3fc523604dd14e356173572403db3e4b28
+stem,Transfer a site across shapes,2,Squash 5,Body contact,close,trio/banana5-close.mp4,c6dc72608cb50ddb337cd1b36016818097bcc9f6588e11c49e6c0cf320a84c3a
+stem,Transfer a site across shapes,2,Squash 5,Body contact,wide,trio/banana5-wide.mp4,6c65b26d4fae338c9aabaee5393405668419e3beeb8cf899abd07bb1de1c8c9c
+press,Probe the supported flesh,1,Squash 1 · pose 77,2.41% shortening,close,trio/press-banana1-site3-close.mp4,4db98bbf69e28924826f4215d7b9fbd6b6b5bc0ddad3e19576ca595330c79ad3
+press,Probe the supported flesh,1,Squash 1 · pose 77,2.41% shortening,wide,trio/press-banana1-site3-wide.mp4,a54b1e02cad97e1a932341529693257823a05a1984bac78a3aa6b0e3bd12e02d
+press,Probe the supported flesh,2,Squash 4 · pose 801,3.40% shortening,close,trio/press-banana4-site3-close.mp4,b6d0143da0d549537fa603e6decb9dde2d064975c325ecd7bbd2a82858c9c94b
+press,Probe the supported flesh,2,Squash 4 · pose 801,3.40% shortening,wide,trio/press-banana4-site3-wide.mp4,4f7131b803b09b242825435d240ad2735899721b4d4e11c430cbb0bbd69a982b
+brush,Trace a curve with brush 4,1,ACT · site 2,70.20 mm stroke,close,trio/brush4-site2-close.mp4,b18c0ae00d83da6ec0effb10de8c2a3c69423b1fc362a89043cd588cdac797c7
+brush,Trace a curve with brush 4,1,ACT · site 2,70.20 mm stroke,wide,trio/brush4-site2-wide.mp4,61990f74672bffba4faaac1f9cdc00f9884fb6dc09c4ec9c07564b23b5028f03
+brush,Trace a curve with brush 4,2,ACT + Field2Contact,72.30 mm stroke,close,trio/brush4-site1-close.mp4,46030c4e39bdf34df3b9edd1d02a1cb6b3ce52564ca448d7f89f0a086d37c329
+brush,Trace a curve with brush 4,2,ACT + Field2Contact,72.30 mm stroke,wide,trio/brush4-site1-wide.mp4,addf5656aaaa59405bfe7c8c14d4aa06755b4652ff2a063fbd515e8beaf6cee4
+marker3,Marker 3,1,DP3 · site 3,39.75 mm · Fail,close,markers/marker3-913-site3-close.mp4,c5874da19243e482a6dc62f634b953c8e3223d9c2f1ddca940a4c178e1f1a16f
+marker3,Marker 3,1,DP3 · site 3,39.75 mm · Fail,wide,markers/marker3-913-site3-wide.mp4,c42166de9c77df7e2d86db90091d954b33fd0d149d4305a58f29e06cc2b77040
+marker3,Marker 3,2,DP3 + Field2Contact · 2,71.55 mm · Pass,close,markers/marker3-913-site2-close.mp4,4ebcf28d12a121d3fee63cbda83505438baac492ce1acbdeaefb3e8da7bc6e4f
+marker3,Marker 3,2,DP3 + Field2Contact · 2,71.55 mm · Pass,wide,markers/marker3-913-site2-wide.mp4,e9954a3f63338564f77dff6b628d5fe0554bba8084d902302148fd075002c42f
+stroke,Lose contact with brush 5,1,ACT · site 3,72.00 mm stroke,close,trio/brush5-site3-close.mp4,b535a628cd21dc87f4b3e6f6a50d1aba6099687ef63e15275449903612c897c2
+stroke,Lose contact with brush 5,1,ACT · site 3,72.00 mm stroke,wide,trio/brush5-site3-wide.mp4,d09fe68dd8b78fb1726e6d2aafe861319f1ccd01e8a444edeaebc639fc60ee13
+stroke,Lose contact with brush 5,2,ACT + Field2Contact,29.85 mm stroke,close,trio/brush5-site1-close.mp4,4c2681b7f61af08bea48ef6e3106dad81859b4542a2a3da8f85a652a7234ce6b
+stroke,Lose contact with brush 5,2,ACT + Field2Contact,29.85 mm stroke,wide,trio/brush5-site1-wide.mp4,3db321e937340384d824565310aabc4711c681564121f1f841d2b8398d15a685
+nibs,Compare two flexible tips,1,Brush 3 · site 2,36.60 mm stroke,close,trio/brush3-site2-close.mp4,ad6e4dc9e03818428c75515121aa8b03700698a373712c8718504fcad39bc677
+nibs,Compare two flexible tips,1,Brush 3 · site 2,36.60 mm stroke,wide,trio/brush3-site2-wide.mp4,21d7a2b991f758ebce978b84d57a46a82e5ac8236646b2c5f5a8b800cc891ec0
+nibs,Compare two flexible tips,2,Brush 4 · site 1,72.30 mm stroke,close,trio/brush4-site1-close.mp4,46030c4e39bdf34df3b9edd1d02a1cb6b3ce52564ca448d7f89f0a086d37c329
+nibs,Compare two flexible tips,2,Brush 4 · site 1,72.30 mm stroke,wide,trio/brush4-site1-wide.mp4,addf5656aaaa59405bfe7c8c14d4aa06755b4652ff2a063fbd515e8beaf6cee4
+marker4,Broad-tip marker,1,ACT · site 3,72.15 mm · Pass,close,markers/marker4-603-site3-close.mp4,65e011d2866442f7204355ebb52b1bf6a8e29b246dbdc9dfffb772781d47769d
+marker4,Broad-tip marker,1,ACT · site 3,72.15 mm · Pass,wide,markers/marker4-603-site3-wide.mp4,4d558b5ce80f433fc01ef65808adffb407bceef369e2d26dca5396ba632ebb29
+marker4,Broad-tip marker,2,ACT + Field2Contact · 1,72.60 mm · Pass,close,markers/marker4-603-site1-close.mp4,f3058a86dc29d46098e87dd4a12fbe2e670597f7ce4917d304c5ac4cafb72800
+marker4,Broad-tip marker,2,ACT + Field2Contact · 1,72.60 mm · Pass,wide,markers/marker4-603-site1-wide.mp4,f69158145c913b96fd6b9b37a00d0dcda1fe5067c3d6723011fb1a43a845f08e
+marker0,Marker 0,1,DP3 · site 3,45.15 mm · Fail,close,markers/marker0-913-site3-close.mp4,197c7c03efb74ff8403ee452f4ea6f6efcbf020d5601bc0baf2333a32a9cdb2d
+marker0,Marker 0,1,DP3 · site 3,45.15 mm · Fail,wide,markers/marker0-913-site3-wide.mp4,ef909ba002d2ed6953284ff4cdad3305fb35a1f385fac52e7f58b5f76d9b6d7d
+marker0,Marker 0,2,DP3 + Field2Contact · 2,29.40 mm · Fail,close,markers/marker0-913-site2-close.mp4,fef4e7f1e07924435ae9f95c700be6f7c1632660a5e0359fd6f18109620299bd
+marker0,Marker 0,2,DP3 + Field2Contact · 2,29.40 mm · Fail,wide,markers/marker0-913-site2-wide.mp4,242f27dbaf6fa3f4d6d1c6780f888a38ffcab8135953b122d54372abb593714b
+marker1,Marker 1,1,ACT · site 2,36.60 mm · Fail,close,markers/marker1-913-site2-close.mp4,31febf356ad48eacf1436a70cee566d580a2a0b467c1a7be57af9c91b6567147
+marker1,Marker 1,1,ACT · site 2,36.60 mm · Fail,wide,markers/marker1-913-site2-wide.mp4,0317513dfc0c7337428eaacb5260638f6d773e71e53f98b0729c73e4502df0f0
+marker1,Marker 1,2,ACT + Field2Contact · 3,41.85 mm · Fail,close,markers/marker1-913-site3-close.mp4,31df16ee3316a85ece10746d860cc673343f313e4373373dee77e9dee0f90f7b
+marker1,Marker 1,2,ACT + Field2Contact · 3,41.85 mm · Fail,wide,markers/marker1-913-site3-wide.mp4,9922429616aa04e88c8c549461a1251d5ca761ce6e5423724ec5f9feaf5ddc9b
+drawer,Open a drawer gently,1,ACT · site 3,1.612 mm indentation,close,drawer/drawer21-A-217-site3-close.mp4,19f2baff0de7f3ed11e340ebdab91031a0422baf6adf4502b093d4daa9414bca
+drawer,Open a drawer gently,1,ACT · site 3,1.612 mm indentation,wide,drawer/drawer21-A-217-site3-wide.mp4,52b8859e2f361d5defa0b2bca77a854cd5332dc032b419b636b9e267be8d03c5
+drawer,Open a drawer gently,2,ACT + Field2Contact,0.455 mm indentation,close,drawer/drawer21-A-217-site1-close.mp4,4ef91f8488eef97565a26b66309d4406e2dfe4c80f47f53a95ea34cc905f4c06
+drawer,Open a drawer gently,2,ACT + Field2Contact,0.455 mm indentation,wide,drawer/drawer21-A-217-site1-wide.mp4,1eef66f8a449069664581433bd6fba0324338565a71b77b5134ba76ea27dd07b
+support,Swap the internal support,1,Support A · site 1,0.455 mm indentation,close,drawer/drawer21-A-217-site1-close.mp4,4ef91f8488eef97565a26b66309d4406e2dfe4c80f47f53a95ea34cc905f4c06
+support,Swap the internal support,1,Support A · site 1,0.455 mm indentation,wide,drawer/drawer21-A-217-site1-wide.mp4,1eef66f8a449069664581433bd6fba0324338565a71b77b5134ba76ea27dd07b
+support,Swap the internal support,2,Support B · site 3,0.469 mm indentation,close,drawer/drawer21-B-217-site3-close.mp4,1a1eaa7460dbfe38ad0158c24b2175cd9475ea3f2e823b75d5396fe900fe2b07
+support,Swap the internal support,2,Support B · site 3,0.469 mm indentation,wide,drawer/drawer21-B-217-site3-wide.mp4,46c6681b77ad8d216c6b90590ebe9a1464ccc9aa3dde9ec6269f14252f42c109
+w5,W5 bottle,1,DP3 and DP3 + Field2Contact,5.26% → 4.32%,composite,bottles/w5-dp3.mp4,1c32ac5e9417fdf94a1a63099877eb868b07e364ecd9825a79abd89aeb3feb1c
+mustard,Mustard bottle,1,DP3 and DP3 + Field2Contact,3.31% → 5.50%,composite,bottles/mustard-dp3.mp4,58ac22462741d2513088ad31f9468e3b4e18a80507dfe1a83746e618cd3ee1ab
+shampoo,Shampoo bottle,1,Development actions,Prescribed development grips,composite,bottles/shampoo-dev.mp4,b9487456f19bf1d1f197922c4eef73fb813bac58acfef25330438745563f7229
+cap,Turn a threaded lid,1,DP3 · site 4,0.02° reverse,close,cap/cap-18-3-close.mp4,73fa24c20912bbc2efd25f0e2baccfbce9642f54878b0d76cd3316ff71ecb913
+cap,Turn a threaded lid,1,DP3 · site 4,0.02° reverse,wide,cap/cap-18-3-wide.mp4,c6a65dc0f48ccbbe7311cf873beead0e5536e94d0e3eeb12e6e301aa36873c27
+cap,Turn a threaded lid,2,DP3 + Field2Contact,70.28° turn,close,cap/cap-18-4-close.mp4,dce531e1c7de5991aded960a35431003ce535473559fc1942d06d0803956f14a
+cap,Turn a threaded lid,2,DP3 + Field2Contact,70.28° turn,wide,cap/cap-18-4-wide.mp4,81c2b414f15437279b53b41f0b695d8e85521cf9bed0b25c37d3b432c40073a4
+uncap,Twist and lift the lid,1,DP3 · site 4,66.24 mm clearance,close,uncap/uncap-30-3-close.mp4,1fc3cbaf96f92f7ef1fc858bd2e2948de6345ef224286b8660fdbd9cf35b4dac
+uncap,Twist and lift the lid,1,DP3 · site 4,66.24 mm clearance,wide,uncap/uncap-30-3-wide.mp4,063addd0775db810950e5c9ec4d7d2bbd785e035cb91b21dc7ef1f2b789ee831
+uncap,Twist and lift the lid,2,DP3 + Field2Contact,Lost grip,close,uncap/uncap-30-4-close.mp4,6fa6806cee8715bbe672a5baf674940a7230d9c4375935eca0ba461806179bd6
+uncap,Twist and lift the lid,2,DP3 + Field2Contact,Lost grip,wide,uncap/uncap-30-4-wide.mp4,76c8769da972ddb044587c005f4523a09b589bbb11d62e17bedf366ffa750f69
+caps-3517,Remove lids 3517 and 3558,1,Model 3517,62.54 mm clearance,close,uncap/uncap-6-4-close.mp4,4dbda3e24b54681a134c696e98564ce51d2a059ffff577fea2e72510b24f82f0
+caps-3517,Remove lids 3517 and 3558,1,Model 3517,62.54 mm clearance,wide,uncap/uncap-6-4-wide.mp4,d80dc7a68025f70077616d74d823ab7d1f8ea99a37eac3706949b546ba9739c7
+caps-3517,Remove lids 3517 and 3558,2,Model 3558,77.72 mm clearance,close,uncap/uncap-12-4-close.mp4,9d50d2350d66e7e0c8e316a80124bc16cf60936533a9dc31234a16164a6fa05f
+caps-3517,Remove lids 3517 and 3558,2,Model 3558,77.72 mm clearance,wide,uncap/uncap-12-4-wide.mp4,cd0245cd9d6c8e4a580e2e1fb03dbefcfd4a58017190e9a005c934d06413cb09
+caps-3615,Remove lids 3615 and 3854,1,Model 3615,70.55 mm clearance,close,uncap/uncap-18-4-close.mp4,040392ee557a8c411776ee3f40d158cc9844cba5913efa6eab093205d32bb8ee
+caps-3615,Remove lids 3615 and 3854,1,Model 3615,70.55 mm clearance,wide,uncap/uncap-18-4-wide.mp4,f41e896e68487f5d0a8daecd0b1196d47cdfa7e6b36feb33a9751c9ae3b56260
+caps-3615,Remove lids 3615 and 3854,2,Model 3854,75.98 mm clearance,close,uncap/uncap-24-4-close.mp4,b8035815e2fe5b20babe398451760b5cfe4fd65432076279361da2443401f604
+caps-3615,Remove lids 3615 and 3854,2,Model 3854,75.98 mm clearance,wide,uncap/uncap-24-4-wide.mp4,3eaa5c7b8310a53dae43567cd58c0aa3ac2f08b7e4d540fed21a84347634ea11
+thread,Change the thread conditions,1,Nominal · site 5,100% bilateral contact,close,cap/cap-18-4-close.mp4,dce531e1c7de5991aded960a35431003ce535473559fc1942d06d0803956f14a
+thread,Change the thread conditions,1,Nominal · site 5,100% bilateral contact,wide,cap/cap-18-4-wide.mp4,81c2b414f15437279b53b41f0b695d8e85521cf9bed0b25c37d3b432c40073a4
+thread,Change the thread conditions,2,Offset and low grip,58.46% bilateral contact,close,cap/cap-20-4-close.mp4,927c35a9633648ca72e8d16002b1149fa1bf0a25326cdf99811dc88270604b1a
+thread,Change the thread conditions,2,Offset and low grip,58.46% bilateral contact,wide,cap/cap-20-4-wide.mp4,b56f2839b3c80f9e77eb59ed49fe83fc0bd477b3e008f645c4e6c0f0de8c7c2a
+tighten,Reverse the turn,1,Loosen,70.28°,close,cap/cap-18-4-close.mp4,dce531e1c7de5991aded960a35431003ce535473559fc1942d06d0803956f14a
+tighten,Reverse the turn,1,Loosen,70.28°,wide,cap/cap-18-4-wide.mp4,81c2b414f15437279b53b41f0b695d8e85521cf9bed0b25c37d3b432c40073a4
+tighten,Reverse the turn,2,Tighten,74.75°,close,cap/cap-19-4-close.mp4,bd4518a6d1e9c36cc7286680a5c80ad319fe48443dd9c5e5640c7571c498b595
+tighten,Reverse the turn,2,Tighten,74.75°,wide,cap/cap-19-4-wide.mp4,cd1bf51517770477dac9b7fe8b4df298ff81b09f4a63d3b7d9509a69b42c7de8
+pump,Press a dispenser,1,Nearest site,0.00 mm travel,close,pump/pump-9-4-close.mp4,93c040b9a2014005632e2a89706351668f6aaa6b6343949491382f5620843bb6
+pump,Press a dispenser,1,Nearest site,0.00 mm travel,wide,pump/pump-9-4-wide.mp4,b8c34bd6fbbfd9ed952f1673b894440a42cef03029342a659a114a892b133eb0
+pump,Press a dispenser,2,Field2Contact,4.03 mm travel,close,pump/pump-9-3-close.mp4,33de09ebaf16cee8f76d9a7f31f05fcb7c769e0072a4a4515310767d8687645f
+pump,Press a dispenser,2,Field2Contact,4.03 mm travel,wide,pump/pump-9-3-wide.mp4,08e1184f6967e8c2d0f012b828f0cb29da6d6fa00e80c047c2e36bb42510dc8f
+pumps,Compare different travel limits,1,Model 101490,9.09 mm travel,close,pump/pump-5-2-close.mp4,bbfa90ffad07c8d6e4fd2519e541638b0384fbca5b4b6f2931b99595cd205566
+pumps,Compare different travel limits,1,Model 101490,9.09 mm travel,wide,pump/pump-5-2-wide.mp4,064e0d52a9f9c053550941471117dc09e7a2eeb42dc120f8fea825ba35c8f224
+pumps,Compare different travel limits,2,Model 101566,4.03 mm travel,close,pump/pump-9-3-close.mp4,33de09ebaf16cee8f76d9a7f31f05fcb7c769e0072a4a4515310767d8687645f
+pumps,Compare different travel limits,2,Model 101566,4.03 mm travel,wide,pump/pump-9-3-wide.mp4,08e1184f6967e8c2d0f012b828f0cb29da6d6fa00e80c047c2e36bb42510dc8f
+sponge,Keep the sponge on the counter,1,Inclined approach,−92.20 mm travel,close,sponge/ycb-tilted-close.mp4,ec340ba69d5199ee34d9134e84083c12bd92246ef329897345581116d8846f31
+sponge,Keep the sponge on the counter,1,Inclined approach,−92.20 mm travel,wide,sponge/ycb-tilted-wide.mp4,9569d22496014e3995b2a6144adf54d9e25b691f1ce7ac110653e578b07e0a58
+sponge,Keep the sponge on the counter,2,Vertical approach,164.27 mm travel,close,sponge/ycb-vertical-close.mp4,5349945730e7d6f009d651f28079023f21a654d210c926cbb86d9a967d83b55a
+sponge,Keep the sponge on the counter,2,Vertical approach,164.27 mm travel,wide,sponge/ycb-vertical-wide.mp4,e7fea7171d816413d33f4e2a5e5111cf21939a7597b5af3971928fdf25485581
+wipe,Slide a second sponge,1,Nearest site,2.31% shortening,close,sponge/partinstruct-nearest-close.mp4,2c81284cfe45c04371f04cddf7f4ee8bbd8bb14dd4f6d5239bc1511d156a9314
+wipe,Slide a second sponge,1,Nearest site,2.31% shortening,wide,sponge/partinstruct-nearest-wide.mp4,bb3d197c8d706be6e6a89ce0c7be7ae8cd3c7bf8a9f89deaf0f6b012abcd69b0
+wipe,Slide a second sponge,2,Field2Contact,1.51% shortening,close,sponge/partinstruct-full-close.mp4,626860e004a10d66e8e1e2eb4a99ab8a037c5741dff9e075d1d11e04b481753e
+wipe,Slide a second sponge,2,Field2Contact,1.51% shortening,wide,sponge/partinstruct-full-wide.mp4,9d382d92aa8f0ef9d34e6cb47abd7ec01d1a4a90790e87c1019c236afd0e9869
+wipe-eraser,Slide a whiteboard eraser,1,Nearest site,1.96% shortening,close,sponge/eraser-wipe-nearest-close.mp4,85b9f82af40feea47ce77967bc59c7c50e807a33abc432f1380d338e576de906
+wipe-eraser,Slide a whiteboard eraser,1,Nearest site,1.96% shortening,wide,sponge/eraser-wipe-nearest-wide.mp4,60ad93fcc40104a7098ddcb494d115f6a9d4f4f51757bb1f90841667037f8331
+wipe-eraser,Slide a whiteboard eraser,2,Field2Contact,1.78% shortening,close,sponge/eraser-wipe-full-close.mp4,d631cee9ad9ec0e5190507ca92f01922b5cc81069adf940c2970ced0737aeca7
+wipe-eraser,Slide a whiteboard eraser,2,Field2Contact,1.78% shortening,wide,sponge/eraser-wipe-full-wide.mp4,835e0d2429187e9eefac012377f0733f6328624c590e2fbe7822cb1f1c87ae42

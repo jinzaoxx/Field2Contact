@@ -2,7 +2,7 @@
 
 **Learning where to grasp deformable objects with visual features and mechanical probes**
 
-[Project page](https://jinzaoxx.github.io/Field2Contact/) · [Film records](films/manifest.csv) · [Audited results](benchmark/tables/all_methods.csv) · [Independent split](holdout/README.md)
+[Project page](https://jinzaoxx.github.io/Field2Contact/) · [Household demos and data](household/README.md) · [Film records](films/manifest.csv) · [Audited results](benchmark/tables/all_methods.csv) · [Independent split](holdout/README.md)
 
 Field2Contact scores five pairs of opposing surface patches. The top site conditions a compact DP3 or ACT adapter. At execution we combine the five outcome scores with the distance to the continuous proposal. The resulting contact is executed by a shared Panda controller.
 

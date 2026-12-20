@@ -1,0 +1,3 @@
+backend,n,raw_reinforced,full_reinforced,full_lower_mm,full_equal_mm,full_higher_mm
+act,48,24,48,24,24,0
+dp3,48,24,43,27,18,3
