@@ -1,0 +1,13 @@
+object,backend,arm,success,historical_success,held,normalized_success_50,normalized_success_80,normalized_success_95
+brushpen,act,full,0,0,12,12,12,12
+brushpen,act,hint_nearest,0,0,12,12,12,12
+brushpen,dp3,full,0,0,12,12,12,12
+brushpen,dp3,hint_nearest,0,0,12,12,12,12
+eraser,act,full,0,0,0,0,0,0
+eraser,act,hint_nearest,0,0,0,0,0,0
+eraser,dp3,full,0,0,0,0,0,0
+eraser,dp3,hint_nearest,0,0,0,0,0,0
+paintbrush,act,full,4,4,4,4,4,4
+paintbrush,act,hint_nearest,0,0,0,0,0,0
+paintbrush,dp3,full,5,5,5,5,5,5
+paintbrush,dp3,hint_nearest,0,0,0,0,0,0

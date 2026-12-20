@@ -11,6 +11,9 @@ eraser,Lift a whiteboard eraser,1,Nearest site,Site 1 · mixed load,close,tools/
 eraser,Lift a whiteboard eraser,1,Nearest site,Site 1 · mixed load,wide,tools/eraser-603-3-0-wide.mp4,4e02487596debd43db10b35f1383bb19ea280967759bac0d43cc3c9638d43b56
 eraser,Lift a whiteboard eraser,2,Field2Contact,Site 2 · mixed load,close,tools/eraser-603-3-1-close.mp4,2d9b8fc1fcfee075eafc0a5121a71d106b2081ca3066d04271aef3835693c8ef
 eraser,Lift a whiteboard eraser,2,Field2Contact,Site 2 · mixed load,wide,tools/eraser-603-3-1-wide.mp4,c4eb47e002b88fa4b280f5b1fa739194f4345847a393bb17c0994e2123839994
+cyform,Bring the bag inside the target,1,DP3 and DP3 + Field2Contact,44.22 → 22.91 mm error,composite,bags/cyform19b-dp3.mp4,c0f33968b41ae49ef01001ce3f6fb93245d40c0ce6ea7439e808c0ab104c0a9a
+sling,"Hold gently, land off target",1,DP3 and DP3 + Field2Contact,5.55 → 28.13 mm error,composite,bags/stylizedsling-dp3.mp4,9b8921aefc621f1f385a6e92aeb17939e21e310e242b5aaf140c80da37d17923
+prada,Carry a small shoulder bag,1,ACT and ACT + Field2Contact,227.04 → 14.95 mm error,composite,bags/pradareplica-act.mp4,ee512b4f2d107f5301daf6540e3a1ec3829bc11e3099938690d2f98cfcb22028
 bag,Carry a shopping bag,1,DP3 + Field2Contact,Site 1 · delivered,close,trio/atomshopping-i14-site1-view-close.mp4,0736f63620e20142a253101fea19ef49c421745a280310fee06a7b87f66d2d90
 bag,Carry a shopping bag,1,DP3 + Field2Contact,Site 1 · delivered,wide,trio/atomshopping-i14-site1-view-wide.mp4,37b150eedeb12fcceb09489490bc7fe0056d2fece4bf2d437928410314efe6c2
 bag,Carry a shopping bag,2,ACT + Field2Contact,Site 3 · missed,close,trio/atomshopping-i14-site3-view-close.mp4,3e0d5935de297b78568f7b2a6e0e035ca67282f2e29d626fd9b747f41abb32e7
@@ -19,7 +22,6 @@ purse,Reach into a bin,1,DP3 + Field2Contact,Site 2 · missed,close,trio/guccipu
 purse,Reach into a bin,1,DP3 + Field2Contact,Site 2 · missed,wide,trio/guccipurse-i10-site2-view-wide.mp4,4b729554c76e994a6fe9b470e75edf0eb19b3a675195fa4345aec80755f0acc5
 purse,Reach into a bin,2,ACT + Field2Contact,Site 3 · missed,close,trio/guccipurse-i10-site3-view-close.mp4,a867657e40e3fd37db7408d31a27dd918b9cf29054c5c342a780011e04997700
 purse,Reach into a bin,2,ACT + Field2Contact,Site 3 · missed,wide,trio/guccipurse-i10-site3-view-wide.mp4,4e2d6ddc5204d62b06b94f2df4e27a4e90b0b0a98fd16ad46b9d5237dbfd8ac2
-sling,"Hold gently, land off target",1,DP3 and DP3 + Field2Contact,5.55 → 28.13 mm error,composite,bags/stylizedsling-dp3.mp4,9b8921aefc621f1f385a6e92aeb17939e21e310e242b5aaf140c80da37d17923
 bag-bakedsatchel,Baked Satchel,1,DP3 + Field2Contact · Site 3,23.9 mm placement error,composite,bags/bakedsatchel.mp4,454bbb7bb702603df6efb9ac526c5a7596847f1b8e8e3431f3a6cef611a27964
 bag-egobolsa,Ego Bolsa,1,DP3 + Field2Contact · Site 1,13.8 mm placement error,composite,bags/egobolsa.mp4,a78443ce35c412402c61357d10ee1c32e6fb1df11afabef0400297df4fcb0af1
 bag-eroltote,Erol Tote,1,DP3 + Field2Contact · Site 1,10.0 mm placement error,composite,bags/eroltote.mp4,4caa8d1378eb0e03074ddc77e111fe1322d0a17b703316eb036c1f2df925e724

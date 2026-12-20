@@ -27,7 +27,7 @@ window.householdCases = [
         "id": "pen",
         "name": "Return a light brush pen",
         "question": "Does the release test fit a light tool?",
-        "text": "Both grasps lift the pen and return it within 1 mm. Both fail the historical support check. The 14 g pen weighs about 0.14 N, below the 0.20 N threshold for detecting a stable release.",
+        "text": "Both grasps lift the pen and return it within 1 mm. Both fail the historical support check. The 14 g pen weighs just 0.14 N, below the 0.20 N threshold. Both pass when support is measured relative to object weight.",
         "meta": "Simulation · Fixed DP3 proposal · Seed 303 · Pose 603 · 3 N",
         "source": "tools",
         "clips": [
@@ -67,8 +67,56 @@ window.householdCases = [
   },
   {
     "name": "Bags",
-    "poster": "trio/atomshopping-i14-site1-view-close",
+    "poster": "bags/cyform19b",
     "items": [
+      {
+        "id": "cyform",
+        "name": "Bring the bag inside the target",
+        "question": "Both grasps hold. Which one lands inside?",
+        "text": "The fingers keep the same handle in both runs. Changing from site 2 to site 1 brings the bag inside the 25 mm target radius. Local shortening rises slightly, from 1.83% to 2.13%. The enhanced proposal already favors site 1 before final scoring.",
+        "meta": "Simulation · CYFORM 19B · Seed 101 · Pose 842 · Left support · 3 N",
+        "source": "bags",
+        "clips": [
+          [
+            "bags/cyform19b-dp3",
+            "DP3 and DP3 + Field2Contact",
+            "44.22 → 22.91 mm error"
+          ]
+        ],
+        "fixed": true
+      },
+      {
+        "id": "sling",
+        "name": "Hold gently, land off target",
+        "question": "Does a gentler grip guarantee delivery?",
+        "text": "Both grasps hold the sling. Moving from site 1 to site 5 cuts local shortening from 3.28% to 0.37%, but the bag lands outside the 25 mm target radius.",
+        "meta": "Simulation · Stylized Sling · Seed 202 · Pose 841 · Right support · 3 N",
+        "source": "bags",
+        "clips": [
+          [
+            "bags/stylizedsling-dp3",
+            "DP3 and DP3 + Field2Contact",
+            "5.55 → 28.13 mm error"
+          ]
+        ],
+        "fixed": true
+      },
+      {
+        "id": "prada",
+        "name": "Carry a small shoulder bag",
+        "question": "How does the grip affect the landing?",
+        "text": "The baseline gripper misses the handle at site 5. At site 1 the enhanced adapter establishes two-finger contact and delivers the bag with 6.74% shortening and 14.95 mm placement error.",
+        "meta": "Simulation · Prada replica · Seed 303 · Pose 841 · Right support · 3 N",
+        "source": "bags",
+        "clips": [
+          [
+            "bags/pradareplica-act",
+            "ACT and ACT + Field2Contact",
+            "227.04 → 14.95 mm error"
+          ]
+        ],
+        "fixed": true
+      },
       {
         "id": "bag",
         "name": "Carry a shopping bag",
@@ -108,22 +156,6 @@ window.householdCases = [
             "Site 3 · missed"
           ]
         ]
-      },
-      {
-        "id": "sling",
-        "name": "Hold gently, land off target",
-        "question": "Does a gentler grip guarantee delivery?",
-        "text": "Both grasps hold the sling. Moving from site 1 to site 5 cuts local shortening from 3.28% to 0.37%, but the bag lands outside the 25 mm target radius.",
-        "meta": "Simulation · Stylized Sling · Seed 202 · Pose 841 · Right support · 3 N",
-        "source": "bags",
-        "clips": [
-          [
-            "bags/stylizedsling-dp3",
-            "DP3 and DP3 + Field2Contact",
-            "5.55 → 28.13 mm error"
-          ]
-        ],
-        "fixed": true
       },
       {
         "id": "bag-bakedsatchel",

@@ -71,6 +71,7 @@
     const version = revision;
     v.addEventListener("loadedmetadata",() => {
       if (version !== revision || videos.some(x => !x.readyState)) return;
+      if (videos.length === 1) fig.style.setProperty("--aspect",v.videoWidth + "/" + v.videoHeight);
       seekTo(pending);
       if (active && resume) start();
     });

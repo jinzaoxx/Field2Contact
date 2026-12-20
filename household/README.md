@@ -2,7 +2,7 @@
 
 [Open the player](https://jinzaoxx.github.io/Field2Contact/#household) · [Clip index](clips.csv) · [Controlled produce study](../benchmark)
 
-The player contains 52 examples and 125 MP4 files including camera views. These are simulations from newly executed actions. Select an object and use the case menu to browse the episodes. The slider controls both panels, and the camera switch preserves elapsed time. Some films already combine the two views or decisions. Open a caption link for the original MP4. The [clip index](clips.csv) maps each panel to a file digest. The individual task folders link each film to physical runs, choices, thresholds and mesh credits.
+The player contains 54 examples and 127 MP4 files including camera views. These are simulations from newly executed actions. Select an object and use the case menu to browse the episodes. The slider controls both panels, and the camera switch preserves elapsed time. Some films already combine the two views or decisions. Open a caption link for the original MP4. The [clip index](clips.csv) maps each panel to a file digest. The individual task folders link each film to physical runs, choices, thresholds and mesh credits.
 
 | Study | What varies | Example |
 |---|---|---|
@@ -22,4 +22,4 @@ The decoder combines geometry, visual features, a calibrated field and direct pr
 
 “Nearest site” keeps the same enhanced proposal and removes the score term from the final choice. “DP3” and “ACT” alone denote separately trained baseline adapters. A baseline versus full comparison also changes conditioning and access to training outcomes. The task folders document extra labels, calibration and any adaptation to the mechanical signal. Some clips compare two tasks, two objects, two backbones or different controllers. Only the indicated factor is being illustrated. The sample gallery includes improvements, ties and regressions. The same physical command can be chosen by several seeds. Camera views, training seeds and duplicate commands do not count as independent objects. We report each task separately from the controlled produce benchmark.
 
-The [bag comparison index](bags/stylizedsling-dp3.csv) records both halves of the matched sling example. All rendered derivatives retain the upstream asset terms listed in their task folders. In particular, the [bottle assets](bottles/ASSET_LICENSE.txt) are for noncommercial use under CC BY-NC 4.0. The repository software license does not replace asset licenses.
+The matched bag clips cover [CYFORM delivery](bags/cyform19b-dp3.csv), [a missed handle](bags/pradareplica-act.csv) and [an off-target landing](bags/stylizedsling-dp3.csv). All rendered derivatives retain the upstream asset terms listed in their task folders. In particular, the [bottle assets](bottles/ASSET_LICENSE.txt) are for noncommercial use under CC BY-NC 4.0. The repository software license does not replace asset licenses.
