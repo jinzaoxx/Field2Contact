@@ -1,47 +1,101 @@
 "use strict";
-const reels = Array.from(document.querySelectorAll(".triptych video"));
-const pause = document.querySelector("#motion");
-const options = document.querySelector("#cases");
-const player = document.querySelector("#player");
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const allVideos = Array.from(document.querySelectorAll("video"));
 const controls = Array.from(document.querySelectorAll(".choices button"));
+const options = document.getElementById("cases");
+const player = document.getElementById("player");
 const library = JSON.parse(document.getElementById("library").textContent);
-let stop = matchMedia("(prefers-reduced-motion: reduce)").matches || Boolean(navigator.connection?.saveData);
-let visible = true;
-function preview() {
-  pause.dataset.paused = String(stop);
-  pause.title = stop ? "Play previews" : "Pause previews";
-  pause.setAttribute("aria-label", pause.title);
-  const active = allVideos.some(v => !reels.includes(v) && !v.paused);
-  for (const v of reels) {
-    if (stop || active || !visible || document.hidden) v.pause();
-    else v.play().catch(() => {});
+
+function pressOne(buttons, selected) {
+  buttons.forEach(button => button.setAttribute("aria-pressed", String(button === selected)));
+}
+
+const phases = document.querySelectorAll("[data-phase]");
+const phaseNames = { grasp: "at closure", carry: "during transfer", place: "after release" };
+const note = document.getElementById("teaser-note");
+const measurements = {
+  grasp: {
+    values: [12.98, 13.70], unit: " mm", scale: 20, label: "from proposal",
+    intro: "The same proposal allows two nearby grasps.",
+    detail: "The closest pair of contact points is at site 2. The decoder favors site 3, slightly farther from the proposal."
+  },
+  carry: {
+    values: [25.13, 13.01], unit: "%", scale: 30, label: "peak compression",
+    intro: note.firstElementChild.textContent, detail: note.lastChild.textContent.trim()
+  },
+  place: {
+    values: [5.20, 7.99], unit: " mm", scale: 50, label: "from target",
+    intro: "Both grasps land inside the target.",
+    detail: "The mark shows the 25 mm placement tolerance. The first grasp misses the gentle delivery criterion because it squeezed too hard during the carry."
   }
-}
-pause.addEventListener("click", () => {
-  stop = !stop;
-  if (!stop) allVideos.forEach(v => { if (!reels.includes(v)) v.pause(); });
-  preview();
-});
-if ("IntersectionObserver" in window) {
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    preview();
-  }).observe(document.querySelector(".triptych"));
-}
-document.addEventListener("visibilitychange", preview);
-for (const video of allVideos.filter(v => !reels.includes(v))) {
-  video.addEventListener("play", () => {
-    allVideos.forEach(v => { if (v !== video) v.pause(); });
+};
+phases.forEach(button => button.addEventListener("click", () => {
+  pressOne(phases, button);
+  const phase = button.dataset.phase;
+  const pair = document.querySelector(".pair");
+  pair.dataset.moment = phase;
+  const { values, unit, scale, label, intro, detail } = measurements[phase];
+  const title = document.createElement("strong");
+  title.textContent = intro;
+  note.replaceChildren(title, " " + detail);
+  pair.querySelectorAll(".sample").forEach((sample, i) => {
+    const value = document.createElement("b");
+    value.textContent = values[i].toFixed(2) + unit;
+    sample.querySelector(".legend").replaceChildren(value, " " + label);
+    sample.querySelector(".meter span").style.setProperty("--value", 100 * values[i] / scale + "%");
   });
-  video.addEventListener("pause", preview);
-}
+  pair.querySelectorAll("img").forEach((img, i) => {
+    img.src = "figures/projection-" + (i ? "right" : "left") + "-" + phase + ".jpg";
+    img.alt = "Star fruit trial at site " + (i + 2) + ", " + phaseNames[phase] + ".";
+  });
+}));
+
+const ratios = document.querySelectorAll("[data-ratio]");
+const resultText = document.getElementById("result-text");
+const highContrast = resultText.textContent;
+ratios.forEach(button => button.addEventListener("click", () => {
+  pressOne(ratios, button);
+  ratios.forEach(item => {
+    document.getElementById("ratio-" + item.dataset.ratio).hidden = item !== button;
+  });
+  resultText.textContent = button.dataset.ratio === "10" ? highContrast :
+    "At 4:1 stiffness contrast, using all five scores leaves DP3 carriage unchanged and lowers ACT carriage. Both adapters deliver fewer objects.";
+}));
+
+const replay = document.getElementById("replay");
+let activeReplay;
+document.querySelectorAll("[data-replay]").forEach(link => link.addEventListener("click", event => {
+  if (!replay.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
+  const original = document.getElementById(link.dataset.replay).querySelector("video");
+  activeReplay = original.cloneNode();
+  document.getElementById("film-title").textContent = original.getAttribute("aria-label");
+  replay.append(activeReplay);
+  allVideos.forEach(v => v.pause());
+  replay.showModal();
+  activeReplay.play().catch(() => {});
+}));
+replay.querySelector("button").addEventListener("click", () => replay.close());
+replay.addEventListener("close", () => {
+  activeReplay.pause();
+  activeReplay.remove();
+});
+allVideos.forEach(video => video.addEventListener("play", () => {
+  allVideos.forEach(v => { if (v !== video) v.pause(); });
+}));
+controls.forEach(button => {
+  const video = button.querySelector("video");
+  button.addEventListener("pointerenter", event => {
+    if (event.pointerType !== "mouse" || reduced.matches || navigator.connection?.saveData) return;
+    if (allVideos.every(v => v.paused)) video.play().catch(() => {});
+  });
+  button.addEventListener("pointerleave", () => video.pause());
+});
+
 function loadFilm(id, play) {
   const clip = library.find(f => f.id === id);
   if (!clip) return;
-  for (const button of controls) {
-    button.setAttribute("aria-pressed", String(button.dataset.task === clip.task));
-  }
+  pressOne(controls, controls.find(button => button.dataset.task === clip.task));
   options.replaceChildren(...library.filter(f => f.task === clip.task)
     .map(f => new Option(f.label, f.id, false, f.id === id)));
   player.pause();
@@ -56,13 +110,12 @@ function loadFilm(id, play) {
 }
 function switchFilm(id, play) {
   history.replaceState(null, "", "#trial-" + id);
-  loadFilm(id, play && !matchMedia("(prefers-reduced-motion: reduce)").matches);
+  loadFilm(id, play && !reduced.matches);
 }
 options.addEventListener("change", () => switchFilm(options.value, true));
 document.querySelectorAll("[data-task]").forEach(item => item.addEventListener("click", event => {
   event.preventDefault();
   switchFilm(library.find(f => f.task === item.dataset.task).id, true);
-  if (item.tagName === "A") document.getElementById("trials").scrollIntoView();
 }));
 for (const details of document.querySelectorAll("details")) {
   details.addEventListener("toggle", () => {
@@ -86,4 +139,3 @@ function deepLink() {
 loadFilm(library[0].id, false);
 deepLink();
 window.addEventListener("hashchange", deepLink);
-preview();

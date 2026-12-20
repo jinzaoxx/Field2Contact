@@ -3,38 +3,140 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Field2Contact · Selecting gentle grasps for deformable objects</title>
+<title>Field2Contact · Mechanical probes for gentle grasps</title>
 <meta name="description" content="How can a robot keep a firm grip without crushing an object? Compare matched DP3 and ACT contact decisions in simulated manipulation tasks.">
 <meta name="theme-color" content="#ffffff">
+<link rel="preload" href="figures/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script defer src="site.js"></script>
 </head>
 <body>
-<a class="skip" href="#trials">Skip to comparisons</a>
+<a class="skip" href="#study">Skip to the study</a>
 <header class="wrap" id="top">
-    <h1>Field<span>2</span>Contact</h1>
-    <p>Using mechanical probes to select gentle grasps for deformable objects</p>
+    <h1><span>Field2Contact</span> Uses Mechanical Probes to Select Gentle Grasps for Deformable Objects</h1>
     <nav aria-label="Project links">
         <a href="https://github.com/jinzaoxx/Field2Contact"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>Code</a>
+        <a href="#trials"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9v6l5-3z"/></svg>Demos</a>
         <a href="#results"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20V10m8 10V4m8 16v-7"/></svg>Results</a>
-        <a href="https://github.com/jinzaoxx/Field2Contact/tree/main/tasks"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 10h18M3 15h18M10 10v9"/></svg>Data</a>
+        <a href="https://github.com/jinzaoxx/Field2Contact/tree/main/benchmark"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 10h18M3 15h18M10 10v9"/></svg>Data</a>
     </nav>
 </header>
 <main id="study">
-<section class="wrap intro" aria-label="Task previews">
-    <div class="triptych"><a href="#trials" data-task="banana" aria-label="Lift and turn a banana by its stem"><video aria-hidden="true" playsinline loop muted preload="none" poster="films/tasks/preview-banana.jpg" src="films/tasks/preview-banana.mp4"></video>Banana</a><a href="#trials" data-task="bag" aria-label="Carry a bag by its handle"><video aria-hidden="true" playsinline loop muted preload="none" poster="films/tasks/preview-bag.jpg" src="films/tasks/preview-bag.mp4"></video>Handbag</a><a href="#trials" data-task="brush" aria-label="Trace a curved line with a flexible brush tip"><video aria-hidden="true" playsinline loop muted preload="none" poster="films/tasks/preview-brush.jpg" src="films/tasks/preview-brush.mp4"></video>Brush</a>
-      <button id="motion" type="button" aria-label="Play previews" title="Play previews" data-paused="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause-icon" d="M6 4h4v16H6zm8 0h4v16h-4z"/><path class="play-icon" d="M6 3v18l15-9z"/></svg></button>
+  <figure class="wrap teaser">
+    <div class="pair">
+      <div class="sample">
+        <h3>Nearest grasp <span>Site 2</span></h3>
+        <div class="window"><img width="1280" height="720" src="figures/projection-left-carry.jpg" alt="The gripper holds the star fruit at site 2 during transfer."></div>
+        <div class="meter"><span style="--value:83.78%"></span></div>
+        <div class="legend"><b>25.13%</b> peak compression</div>
+      </div>
+      <div class="sample scored">
+        <h3>Field2Contact <span>Site 3</span></h3>
+        <div class="window"><img width="1280" height="720" src="figures/projection-right-carry.jpg" alt="The gripper carries the same fruit at the adjacent site 3."></div>
+        <div class="meter"><span style="--value:43.37%"></span></div>
+        <div class="legend"><b>13.01%</b> peak compression</div>
+      </div>
     </div>
-    <p id="method">Where can a robot grip firmly without squeezing too hard? Field2Contact uses vision and six simulated probes to score five grasps, then combines those scores with a contact proposed by DP3 or ACT.</p>
-</section>
-<section class="band" id="trials">
-  <div class="wrap">
-    <h2>Matched trials</h2>
-    <div class="choices" role="group" aria-label="Choose a task">
-      <button data-task="banana" aria-pressed="true">Banana</button>
-      <button data-task="bag" aria-pressed="false">Handbag</button>
-      <button data-task="brush" aria-pressed="false">Brush</button>
+    <div class="timeline" role="group" aria-label="Compare the same moment in both trials">
+      <button data-phase="grasp" aria-pressed="false">Grasp</button>
+      <button data-phase="carry" aria-pressed="true">Carry</button>
+      <button data-phase="place" aria-pressed="false">Place</button>
+      <a href="films/projection.mp4" data-replay="projection"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1v14l11-7z"/></svg>Replay</a>
     </div>
+    <figcaption id="teaser-note" aria-live="polite"><strong>Can a robot hold the same fruit more gently?</strong> With the DP3 proposal fixed, Field2Contact moves the fingers one site over. Both grasps reach the target. Only site 3 stays below the 15% compression limit marked on the bars.</figcaption>
+  </figure>
+  <section id="method" class="band">
+    <div class="wrap">
+      <h2>How the robot picks a grasp</h2>
+      <p>Two parts of an object can look alike and yield differently under pressure. We combine six camera views with six simulated squeezes. The contact decoder combines visual features and geometry with a deformation field and the measured force response. It scores each of five grasps for gentle carriage.</p>
+      <figure class="mechanism">
+        <div class="explain">
+          <img class="contact-map" width="364" height="186" src="figures/contacts.svg" alt="Top view of the star fruit mesh. Each numbered line connects the two finger contact points. Orange marks site 2, blue marks site 3.">
+          <div>Five grasps, viewed from above</div>
+        </div>
+        <svg class="flow" viewBox="0 0 64 24" aria-hidden="true"><path d="M2 12h57m-10-9 10 9-10 9"/></svg>
+        <div class="explain">
+          <div class="siteplot" role="img" aria-label="Predicted gentle carriage scores at sites 1 to 5 are 0.030, 0.256, 0.672, 0.644 and 0.444. Site 3 scores highest.">
+            <span style="--score:3.0134%"><b>0.030</b>1</span>
+            <span style="--score:25.6002%"><b>0.256</b>2</span>
+            <span style="--score:67.1999%"><b>0.672</b>3</span>
+            <span style="--score:64.3527%"><b>0.644</b>4</span>
+            <span style="--score:44.4172%"><b>0.444</b>5</span>
+          </div>
+          <a href="figures/five_sites.csv">Predicted score at each site</a>
+        </div>
+      </figure>
+      <p>The best site gives a DP3 or ACT adapter a starting point. After the adapter proposes a position, we balance each score against the distance to that proposal. In the example above, site 3 is only 0.73 mm farther away than site 2, yet its predicted score is much higher.</p>
+    </div>
+  </section>
+  <section class="wrap" id="results">
+    <h2>What changes after the grasp?</h2>
+    <p>We tested 30 scanned objects in simulation, each with two internal stiffness layouts and three training seeds. For each of the 180 decisions per adapter, we kept its proposal fixed and changed only how we chose the final grasp.</p>
+    <figure id="numbers">
+      <div class="chart-head">
+        <div class="key"><span>Nearest site</span><span>All five scores</span></div>
+        <div role="group" aria-label="Stiffness contrast" class="contrast">
+          <span>Stiffness</span><button data-ratio="10" aria-pressed="true">10:1</button><button data-ratio="4" aria-pressed="false">4:1</button>
+        </div>
+      </div>
+      <div class="chart" id="ratio-10">
+        <div><h3>Gentle carriage</h3>
+          <div class="row"><span>DP3</span><div>
+            <div class="bar" style="--rate:75.0%"><span class="sr">Nearest site </span><b>75.0%</b></div>
+            <div class="bar" style="--rate:81.7%"><span class="sr">All five scores </span><b>81.7%</b></div>
+          </div></div>
+          <div class="row"><span>ACT</span><div>
+            <div class="bar" style="--rate:78.3%"><span class="sr">Nearest site </span><b>78.3%</b></div>
+            <div class="bar" style="--rate:81.1%"><span class="sr">All five scores </span><b>81.1%</b></div>
+          </div></div>
+        </div>
+        <div><h3>Gentle delivery</h3>
+          <div class="row"><span>DP3</span><div>
+            <div class="bar" style="--rate:58.3%"><span class="sr">Nearest site </span><b>58.3%</b></div>
+            <div class="bar" style="--rate:59.4%"><span class="sr">All five scores </span><b>59.4%</b></div>
+          </div></div>
+          <div class="row"><span>ACT</span><div>
+            <div class="bar" style="--rate:60.0%"><span class="sr">Nearest site </span><b>60.0%</b></div>
+            <div class="bar" style="--rate:57.8%"><span class="sr">All five scores </span><b>57.8%</b></div>
+          </div></div>
+        </div>
+      </div>
+      <div class="chart" id="ratio-4" hidden>
+        <div><h3>Gentle carriage</h3>
+          <div class="row"><span>DP3</span><div>
+            <div class="bar" style="--rate:90.0%"><span class="sr">Nearest site </span><b>90.0%</b></div>
+            <div class="bar" style="--rate:90.0%"><span class="sr">All five scores </span><b>90.0%</b></div>
+          </div></div>
+          <div class="row"><span>ACT</span><div>
+            <div class="bar" style="--rate:93.3%"><span class="sr">Nearest site </span><b>93.3%</b></div>
+            <div class="bar" style="--rate:91.1%"><span class="sr">All five scores </span><b>91.1%</b></div>
+          </div></div>
+        </div>
+        <div><h3>Gentle delivery</h3>
+          <div class="row"><span>DP3</span><div>
+            <div class="bar" style="--rate:66.1%"><span class="sr">Nearest site </span><b>66.1%</b></div>
+            <div class="bar" style="--rate:61.1%"><span class="sr">All five scores </span><b>61.1%</b></div>
+          </div></div>
+          <div class="row"><span>ACT</span><div>
+            <div class="bar" style="--rate:65.6%"><span class="sr">Nearest site </span><b>65.6%</b></div>
+            <div class="bar" style="--rate:62.8%"><span class="sr">All five scores </span><b>62.8%</b></div>
+          </div></div>
+        </div>
+      </div>
+      <figcaption aria-live="polite" id="result-text">At 10:1 stiffness contrast, both adapters carry more objects gently. After release, DP3 gains two successful deliveries in 180 decisions and ACT loses four.</figcaption>
+    </figure>
+    <p>Gentle carriage requires a stable lift with at most 15% local compression. Delivery also requires a stable release within 25 mm of the target. A fruit can still roll away after the robot opens its fingers.</p>
+    <div class="links"><a href="films/transfer.mp4" data-replay="transfer">See two landings ↗</a><a href="https://github.com/jinzaoxx/Field2Contact/tree/main/benchmark">Metrics and data ↗</a></div>
+  </section>
+  <section class="band" id="trials">
+    <div class="wrap">
+      <h2>Beyond carrying fruit</h2>
+      <p>We trained each policy separately to turn a banana, carry a handbag or draw with a brush. Choose a task to compare the recordings.</p>
+      <div class="choices" role="group" aria-label="Choose a task">
+        <button data-task="banana" aria-pressed="true"><video aria-hidden="true" playsinline loop muted preload="none" poster="films/tasks/preview-banana.jpg" src="films/tasks/preview-banana.mp4"></video>Turn a banana</button>
+        <button data-task="bag" aria-pressed="false"><video aria-hidden="true" playsinline loop muted preload="none" poster="films/tasks/preview-bag.jpg" src="films/tasks/preview-bag.mp4"></video>Lift a handbag</button>
+        <button data-task="brush" aria-pressed="false"><video aria-hidden="true" playsinline loop muted preload="none" poster="films/tasks/preview-brush.jpg" src="films/tasks/preview-brush.mp4"></video>Trace a curve</button>
+      </div>
     <figure class="stage">
       <div class="trialbar">
         <select id="cases" aria-label="Choose a comparison"></select>
@@ -44,17 +146,14 @@
       <figcaption id="caption" aria-live="polite">The two views show one shared grasp.</figcaption>
     </figure>
     <noscript><p>Open the <a href="https://github.com/jinzaoxx/Field2Contact/tree/main/films/tasks">recordings</a> to see each trial.</p></noscript>
-  </div>
-</section>
-<section id="results" class="measures">
-  <div class="wrap">
-    <h2>Task success</h2>
-    <p class="center">The policies choose where to grasp. A shared controller executes the motion. Each comparison uses the same test objects, poses, forces and three training seeds.</p>
+
+    <h3 class="task-title">Task success</h3>
+    <p>With the same demonstrations and controller, adding Field2Contact leaves turning and delivery unchanged. Both adapters complete fewer brush strokes.</p>
     <div class="scroll">
       <table aria-label="Task success rates for each contact policy, with and without Field2Contact">
       <thead><tr><th></th><th scope="colgroup" colspan="2">DP3</th><th scope="colgroup" colspan="2">ACT</th></tr>
       <tr><th scope="col">Task</th><th scope="col">Base</th><th scope="col">+ Ours</th><th scope="col">Base</th><th scope="col">+ Ours</th></tr></thead>
-      <tbody><tr><th scope="row">Turn</th><td>12.5%</td><td>12.5%</td><td>12.5%</td><td>12.5%</td></tr><tr><th scope="row">Deliver</th><td>4.2%</td><td>4.2%</td><td>0.0%</td><td>0.0%</td></tr><tr><th scope="row">Trace</th><td>44.4%</td><td>38.9%</td><td>50.0%</td><td>44.4%</td></tr></tbody></table>
+      <tbody><tr><th scope="row">Banana</th><td>12.5%</td><td>12.5%</td><td>12.5%</td><td>12.5%</td></tr><tr><th scope="row">Handbag</th><td>4.2%</td><td>4.2%</td><td>0.0%</td><td>0.0%</td></tr><tr><th scope="row">Brush</th><td>44.4%</td><td>38.9%</td><td>50.0%</td><td>44.4%</td></tr></tbody></table>
     </div>
     <details><summary>What counts as success?</summary>
       <p><strong>Turn.</strong> Grip the banana stem, turn it 30° within a 12° tolerance and keep compression at or below 15%. The return is scored separately. One of four test meshes fails the geometry check and stays in the denominator.</p>
@@ -66,55 +165,60 @@
       <video controls playsinline muted preload="none" class="playback" poster="films/tasks/bag-fixture.jpg" src="films/tasks/bag-fixture.mp4" aria-label="Identical prescribed contact with tall and lowered guides"></video>
       <p>The hand hits the guide before the fingers can close. Lowering the guides by 50 mm lets the same prescribed grasp deliver the bag. Across both test bags, all four variants deliver 25% of the time with the guides lowered. This <a href="tasks/fixture.csv">fixture check</a> is separate from the main comparison.</p>
     </details>
-    <details id="numbers"><summary>Paired material study</summary>
-      <p>Thirty produce scans, two stiffness layouts and three seeds give 180 decisions per row. Both variants receive the same calibrated hint. The comparison isolates the final use of all five scores at 10:1 stiffness contrast.</p>
-      <div class="scroll"><table aria-label="Carriage and delivery on the paired material study">
-      <thead><tr><th>Contact rule</th><th>Carry</th><th>Delivery</th></tr></thead>
-      <tbody><tr><th>DP3 · Nearest</th><td>75.0%</td><td>58.3%</td></tr>
-      <tr><th>DP3 · All scores</th><td>81.7%</td><td>59.4%</td></tr>
-      <tr><th>ACT · Nearest</th><td>78.3%</td><td>60.0%</td></tr>
-      <tr><th>ACT · All scores</th><td>81.1%</td><td>57.8%</td></tr></tbody></table></div>
-      <p>Both policies carry more objects gently. Only DP3 delivers more of them. <a href="https://github.com/jinzaoxx/Field2Contact/tree/main/benchmark">Full benchmark</a>.</p>
-    </details>
-  </div>
-</section>
-<section id="films" class="more"><div class="wrap"><h2>More replays</h2><details><summary>Carry and release</summary><div class="grid"><article id="transfer">
+    </div>
+  </section>
+<section id="films" class="more"><div class="wrap"><h2>Replay library</h2><details><summary>Carry and release</summary><div class="grid"><article id="transfer">
       <video controls playsinline muted preload="none" poster="films/transfer.jpg" src="films/transfer.mp4" aria-label="One fruit, two landing points"></video>
-      <a href="films/transfer.mp4">One fruit, two landing points ↗</a></article><article id="projection">
+      <a href="films/transfer.mp4">One fruit, two landing points ↗</a></article>
+    <article id="projection">
       <video controls playsinline muted preload="none" poster="films/projection.jpg" src="films/projection.mp4" aria-label="One proposal, two grasps"></video>
-      <a href="films/projection.mp4">One proposal, two grasps ↗</a></article><article id="repair">
+      <a href="films/projection.mp4">One proposal, two grasps ↗</a></article>
+    <article id="repair">
       <video controls playsinline muted preload="none" poster="films/repair.jpg" src="films/repair.mp4" aria-label="Compensating for roll"></video>
-      <a href="films/repair.mp4">Compensating for roll ↗</a></article><article id="landing">
+      <a href="films/repair.mp4">Compensating for roll ↗</a></article>
+    <article id="landing">
       <video controls playsinline muted preload="none" poster="films/landing.jpg" src="films/landing.mp4" aria-label="Learning to place"></video>
-      <a href="films/landing.mp4">Learning to place ↗</a></article><article id="tomatillo">
+      <a href="films/landing.mp4">Learning to place ↗</a></article>
+    <article id="tomatillo">
       <video controls playsinline muted preload="none" poster="films/tomatillo.jpg" src="films/tomatillo.mp4" aria-label="Checking table support"></video>
-      <a href="films/tomatillo.mp4">Checking table support ↗</a></article><article id="endive">
-      <video controls playsinline muted preload="none" poster="films/endive.jpg" src="films/endive.mp4" aria-label="Left-side support"></video>
-      <a href="films/endive.mp4">Left-side support ↗</a></article><article id="release">
-      <video controls playsinline muted preload="none" poster="films/release.jpg" src="films/release.mp4" aria-label="Right-side support"></video>
-      <a href="films/release.mp4">Right-side support ↗</a></article></div></details><details><summary>Inspection and return</summary><div class="grid"><article id="inspection">
+      <a href="films/tomatillo.mp4">Checking table support ↗</a></article></div></details><details><summary>Inspection and return</summary><div class="grid"><article id="inspection">
       <video controls playsinline muted preload="none" poster="films/inspection.jpg" src="films/inspection.mp4" aria-label="Two turn directions"></video>
-      <a href="films/inspection.mp4">Two turn directions ↗</a></article><article id="inspection-loss">
+      <a href="films/inspection.mp4">Two turn directions ↗</a></article>
+    <article id="inspection-loss">
       <video controls playsinline muted preload="none" poster="films/inspection-loss.jpg" src="films/inspection-loss.mp4" aria-label="An off-center turn"></video>
-      <a href="films/inspection-loss.mp4">An off-center turn ↗</a></article><article id="starfruit">
+      <a href="films/inspection-loss.mp4">An off-center turn ↗</a></article>
+    <article id="starfruit">
       <video controls playsinline muted preload="none" poster="films/starfruit.jpg" src="films/starfruit.mp4" aria-label="Turning a ridged object"></video>
-      <a href="films/starfruit.mp4">Turning a ridged object ↗</a></article><article id="hero">
+      <a href="films/starfruit.mp4">Turning a ridged object ↗</a></article>
+    <article id="hero">
       <video controls playsinline muted preload="none" poster="films/hero.jpg" src="films/hero.mp4" aria-label="A close view of the turn"></video>
-      <a href="films/hero.mp4">A close view of the turn ↗</a></article></div></details><details><summary>Earlier task-specific models</summary><p>These archived replays use earlier models and separate evaluation protocols.</p><div class="grid"><article id="banana">
+      <a href="films/hero.mp4">A close view of the turn ↗</a></article></div></details><details><summary>Earlier experiments</summary><p>These archived replays use earlier models and separate evaluation protocols.</p><div class="grid"><article id="endive">
+      <video controls playsinline muted preload="none" poster="films/endive.jpg" src="films/endive.mp4" aria-label="Left-side support"></video>
+      <a href="films/endive.mp4">Left-side support ↗</a></article>
+    <article id="release">
+      <video controls playsinline muted preload="none" poster="films/release.jpg" src="films/release.mp4" aria-label="Right-side support"></video>
+      <a href="films/release.mp4">Right-side support ↗</a></article>
+    <article id="banana">
       <video controls playsinline muted preload="none" poster="films/banana.jpg" src="films/banana.mp4" aria-label="Turning a banana"></video>
-      <a href="films/banana.mp4">Turning a banana ↗</a></article><article id="brush">
+      <a href="films/banana.mp4">Turning a banana ↗</a></article>
+    <article id="brush">
       <video controls playsinline muted preload="none" poster="films/brush.jpg" src="films/brush.mp4" aria-label="Following a curve"></video>
-      <a href="films/brush.mp4">Following a curve ↗</a></article><article id="brush5">
+      <a href="films/brush.mp4">Following a curve ↗</a></article>
+    <article id="brush5">
       <video controls playsinline muted preload="none" poster="films/brush5.jpg" src="films/brush5.mp4" aria-label="A second brush shape"></video>
-      <a href="films/brush5.mp4">A second brush shape ↗</a></article><article id="stroke-loss">
+      <a href="films/brush5.mp4">A second brush shape ↗</a></article>
+    <article id="stroke-loss">
       <video controls playsinline muted preload="none" poster="films/stroke-loss.jpg" src="films/stroke-loss.mp4" aria-label="A missed stroke"></video>
       <a href="films/stroke-loss.mp4">A missed stroke ↗</a></article></div></details></div></section>
 <section class="wrap about" aria-label="Credits"><details><summary>Data and credits</summary>
   <p>We replay recorded <a href="https://mujoco.org/">MuJoCo</a> trajectories with a <a href="https://github.com/google-deepmind/mujoco_menagerie/tree/main/franka_emika_panda">Franka Panda</a> in a <a href="https://github.com/robocasa/robocasa">RoboCasa</a> kitchen. Produce scans by Matthew Beveridge and Shree K. Nayar from <a href="https://cave.cs.columbia.edu/repository/Squash">Squash</a>. Brush models from <a href="https://robotwin-platform.github.io/doc/objects/">RoboTwin-OD</a>.</p>
   <p>Bag models by <a href="https://sketchfab.com/3d-models/gucci-purse-1f6ee73edf1b4dbe9ceb40daae3951fc">Ziaraallman_3D</a> and <a href="https://sketchfab.com/3d-models/atom-shopping-handbag-4bedaea868b84e33a8b6b7ddecfbb51d">ATOM</a>, adapted for simulated contact and internal support under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="tasks/credits.csv">Asset records</a>.</p>
-  <p>Page design inspired by <a href="https://horwitz.ai/probex/">ProbeX</a> and <a href="https://video2robo.github.io/">Video2Robo</a>. <a href="tasks/films.csv">Trial records</a> · <a href="films/manifest.csv">Archive</a></p>
+  <p>Set in <a href="figures/OFL.txt">Inter</a>. Page design inspired by <a href="https://horwitz.ai/probex/">ProbeX</a> and <a href="https://video2robo.github.io/">Video2Robo</a>. <a href="tasks/films.csv">Trial records</a> · <a href="films/manifest.csv">Archive</a></p>
 </details></section>
 </main>
+<dialog id="replay" aria-labelledby="film-title">
+  <div><strong id="film-title">Replay</strong><button type="button" aria-label="Close replay">×</button></div>
+</dialog>
 <footer class="wrap"><span>Field2Contact</span><a href="#top">Back to top ↑</a></footer>
 <script type="application/json" id="library">[
   {
