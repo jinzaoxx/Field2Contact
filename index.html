@@ -3,29 +3,144 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Field2Contact · Mechanical probes for gentle grasps</title>
-<meta name="description" content="How can a robot keep a firm grip without crushing an object? Compare matched DP3 and ACT contact decisions in simulated manipulation tasks.">
+<title>Which Part, Which Point? Learning Where to Grasp with Calibrated Elastic Skinning Fields</title>
+<meta name="description" content="Field2Contact combines visual features and calibrated elastic skinning fields to study where a robot should grasp. See the intended point, actual finger contact and task outcome in simulation.">
 <meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Which Part, Which Point? Learning Where to Grasp with Calibrated Elastic Skinning Fields">
+<meta property="og:description" content="Where should a robot grip a flexible handle? Compare the same grasp as the support inside the handle changes.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jinzaoxx.github.io/Field2Contact/">
+<meta property="og:image" content="https://jinzaoxx.github.io/Field2Contact/studies/support-left.jpg">
+<meta property="og:image:alt" content="Two simulated grasps on the same handbag handle, with internal support on the left.">
+<link rel="canonical" href="https://jinzaoxx.github.io/Field2Contact/">
 <link rel="preload" href="figures/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="household/gallery.css">
-<script defer src="site.js"></script>
+<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="household/gallery.css?v=3">
+<script defer src="site.js?v=3"></script>
 <script defer src="household/cases.js?v=2"></script>
-<script defer src="household/gallery.js?v=2"></script>
+<script defer src="household/gallery.js?v=3"></script>
 </head>
 <body>
 <a class="skip" href="#study">Skip to the study</a>
 <header class="wrap" id="top">
-    <h1><span>Field2Contact</span> Uses Mechanical Probes to Select Gentle Grasps for Deformable Objects</h1>
-    <nav aria-label="Project links">
-        <a href="https://github.com/jinzaoxx/Field2Contact"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>Code</a>
-        <a href="#household"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9v6l5-3z"/></svg>Demos</a>
-        <a href="#results"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20V10m8 10V4m8 16v-7"/></svg>Results</a>
-        <a href="https://github.com/jinzaoxx/Field2Contact/tree/main/benchmark"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 10h18M3 15h18M10 10v9"/></svg>Data</a>
-    </nav>
+  <a class="brand" href="#top"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M3 7v9q0 9 8 9h2M29 7v9q0 9-8 9h-2M6 9h5m10 0h5"/><circle cx="16" cy="9" r="3.2"/></svg>Field2Contact</a>
+  <nav aria-label="Project links">
+    <a href="#method">Method</a><a href="#results">Results</a><a href="#household">Demos</a>
+    <a href="https://github.com/jinzaoxx/Field2Contact">GitHub ↗</a>
+  </nav>
 </header>
 <main id="study">
+  <section class="wrap hero" aria-labelledby="title">
+    <h1 id="title">Which Part, <em>Which Point?</em> <span>Learning Where to Grasp with Calibrated Elastic Skinning Fields</span></h1>
+    <div class="triptych">
+      <a href="#part">
+        <video aria-hidden="true" muted playsinline loop preload="none" poster="films/tasks/preview-banana.jpg" src="films/tasks/preview-banana.mp4"></video>
+        <span>Find the part <i aria-hidden="true">↘</i></span>
+      </a>
+      <a href="#point">
+        <video aria-hidden="true" muted playsinline loop preload="none" poster="films/tasks/preview-bag.jpg" src="films/tasks/preview-bag.mp4"></video>
+        <span>Choose the point <i aria-hidden="true">↘</i></span>
+      </a>
+      <a href="#results">
+        <video aria-hidden="true" muted playsinline loop preload="none" poster="films/tasks/preview-brush.jpg" src="films/tasks/preview-brush.mp4"></video>
+        <span>Finish the task <i aria-hidden="true">↘</i></span>
+      </a>
+    </div>
+    <p>A robot can find the right handle and still crush it. Where should the fingers close to carry the bag gently?</p>
+  </section>
+  <section id="method" class="wrap intro">
+    <h2>From a surface<br> to a grasp</h2>
+    <div>
+      <p><strong>Field2Contact</strong> brings visual and mechanical information to the same points on an object. We project DINOv2 features from several views onto its surface to help identify parts. We use simulated squeezes to calibrate an elastic skinning field <em>W</em>. Its weights describe how each point moves as the object deforms.</p>
+      <p>The contact decoder turns these features into a grasp choice. We study two versions. One learns from demonstrations to point anywhere on the visible object. The other learns from successful and failed grasps to score pairs of finger contacts within a given region.</p>
+      <p>We test the first version on part selection, isolate the effect of position with prescribed grasps, then test the second version with DP3 and ACT. All three studies run in simulation.</p>
+    </div>
+  </section>
+  <section id="part" class="wrap chapter">
+    <h2>Which part?</h2>
+    <p>A banana’s stem offers a way to turn it without squeezing the flesh. We score 256 points across the visible surface, then check where each finger actually applies force.</p>
+    <div class="comparison">
+      <div class="switch" role="group" aria-label="Choose a banana trial">
+        <button aria-controls="turn" aria-pressed="true">Banana 4</button>
+        <button aria-controls="slip" aria-pressed="false">Banana 2</button>
+      </div>
+      <figure id="turn">
+        <div class="sides"><span>A2A regions</span><span>DINOv2 + field</span></div>
+        <video muted controls playsinline preload="metadata" width="1326" height="414" poster="studies/stem.jpg" src="studies/stem.mp4" aria-label="Banana 4, left grasp on the flesh and right grasp on the stem"></video>
+        <figcaption>The left grasp closes on the flesh. The right grasp holds the stem through a 30° turn and stays below the 15% compression limit.</figcaption>
+      </figure>
+      <figure id="slip" hidden>
+        <div class="sides"><span>Afford-VLA regions</span><span>DINOv2 + field</span></div>
+        <video muted controls playsinline preload="metadata" width="1326" height="414" poster="studies/stem-slip.jpg" src="studies/stem-slip.mp4" aria-label="Banana 2, both grips reach the stem but only the left grasp holds through the turn"></video>
+        <figcaption>Both grasps reach the stem. The left grasp completes the turn. On the right, the stem slips even though peak compression is only 9.4%.</figcaption>
+      </figure>
+    </div>
+    <div class="stages" aria-label="DINOv2 and field results out of 48 decisions">
+      <div><b>48</b>Aimed at stem</div><div><b>30</b>Gripped stem</div><div><b>15</b>Kept hold</div><div><b>5</b>Gentle turns</div>
+    </div>
+    <p>Across four bananas, all 48 requests from the DINOv2 + field model landed on the stem. Only five became gentle turns, all on banana 4. Vision with geometry alone produced six.</p>
+    <details class="notes"><summary>How we measured stem contact</summary>
+      <p>Each mesh appears in two poses at two grip forces and three training seeds. A stem grip requires at least 90% of each finger’s contact force on the stem at closure. We check grip retention during the turn and score the return separately. Banana 3 has mesh intersections and stays in the count.</p>
+      <p>The videos compare inputs to the same type of pointwise model. We use regional features from a local reconstruction of the A2A visual front end and from Afford-VLA. The same controller executes both grasps. Each pair shares the pose, seed and 3 N force per finger. <a href="studies/banana.csv">Decision records ↗</a></p>
+    </details>
+  </section>
+  <section id="point" class="wrap chapter">
+    <h2>Which point?</h2>
+    <p>Two grips on the same handle can land the bag equally well yet squeeze it very differently. Switch the support inside the handle while keeping the two prescribed grips fixed.</p>
+    <div class="comparison">
+      <div class="switch" role="group" aria-label="Move the internal support">
+        <button aria-controls="left-support" aria-pressed="true">Left support</button>
+        <button aria-controls="right-support" aria-pressed="false">Right support</button>
+      </div>
+      <figure id="left-support">
+        <div class="sides"><span>Left grip <b>2.53%</b></span><span>Right grip <b>48.05%</b></span></div>
+        <video muted controls playsinline preload="metadata" width="1030" height="320" poster="studies/support-left.jpg" src="studies/support-left.mp4" aria-label="With support on the left, the left grip compresses the handle less"></video>
+        <figcaption>Peak compression with support on the left. Both grasps place the bag within 25 mm of the target. Only the left grip stays below 15% compression.</figcaption>
+      </figure>
+      <figure id="right-support" hidden>
+        <div class="sides"><span>Left grip <b>39.46%</b></span><span>Right grip <b>3.28%</b></span></div>
+        <video muted controls playsinline preload="metadata" width="1030" height="320" poster="studies/support-right.jpg" src="studies/support-right.mp4" aria-label="Moving support to the right makes the right grip gentler"></video>
+        <figcaption>Peak compression with support on the right. Both grasps still place the bag within tolerance. Now only the right grip meets the compression limit.</figcaption>
+      </figure>
+    </div>
+    <p>Across 20 bags, grasping the reinforced side led to <strong>22 gentle deliveries in 80 attempts</strong>, compared with <strong>6 in 80</strong> on the opposite side. On 3 of the 20 bags, including this one, each grip won when its own side was reinforced.</p>
+    <details class="notes"><summary>How we compared the two grips</summary>
+      <p>We prescribed both grips for each pose and support layout. This isolates the effect of contact position. Each bag contributes two poses and two layouts. Four incomplete requests count as failures. We measure peak compression as the largest relative drop in distance between the two loaded surface patches.</p>
+      <p>Requiring contact on the designated handle and a clean withdrawal gives 18 versus 5 gentle deliveries in 80 attempts per side. <a href="studies/handles.csv">Paired trials ↗</a> · <a href="studies/handles-strict.csv">Stricter check ↗</a></p>
+    </details>
+  </section>
+  <section id="results" class="wrap chapter">
+    <h2>Does the grasp change the outcome?</h2>
+    <p>We adapt DP3 and ACT to propose a single contact in a known region. The decoder scores each finger pair using geometry, visual features, the elastic field and measured compliance. The policy receives the highest-scoring point along with surface features and task state. We then weigh each score against the distance to the policy’s proposed contact.</p>
+    <div class="scroll">
+      <table aria-label="Task success rates for baseline and Field2Contact adapters">
+        <caption class="short-name">Task success · decisions per method beside each task</caption>
+        <thead><tr><th rowspan="2" scope="col">Task</th><th rowspan="2" scope="col">Decisions</th><th colspan="2" scope="colgroup">DP3</th><th colspan="2" scope="colgroup">ACT</th></tr>
+        <tr><th scope="col">Base</th><th scope="col" aria-label="With Field2Contact">+ <span class="full-name">Field2Contact</span><span class="short-name">Ours</span></th><th scope="col">Base</th><th scope="col" aria-label="With Field2Contact">+ <span class="full-name">Field2Contact</span><span class="short-name">Ours</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="#case-prada">Handbags (19)</a><span class="short-name"> · 228</span></th><td>228</td><td>16.7%</td><td>18.0%</td><td>18.4%</td><td>18.9%</td></tr>
+          <tr><th scope="row"><a href="#trial-bag-dp3">Handbags (2)</a><span class="short-name"> · 24</span></th><td>24</td><td>4.2%</td><td>4.2%</td><td>0.0%</td><td>0.0%</td></tr>
+          <tr><th scope="row"><a href="#trial-banana-turn">Banana turn</a><span class="short-name"> · 48</span></th><td>48</td><td>12.5%</td><td>12.5%</td><td>12.5%</td><td>12.5%</td></tr>
+          <tr><th scope="row"><a href="#case-stroke">Brush stroke</a><span class="short-name"> · 18</span></th><td>18</td><td>44.4%</td><td>38.9%</td><td>50.0%</td><td>44.4%</td></tr>
+          <tr><th scope="row"><a href="#case-marker3">Marker stroke</a><span class="short-name"> · 24</span></th><td>24</td><td>66.7%</td><td>70.8%</td><td>62.5%</td><td>66.7%</td></tr>
+          <tr><th scope="row"><a href="#case-cap">Cap turn</a><span class="short-name"> · 36</span></th><td>36</td><td>38.9%</td><td>50.0%</td><td>50.0%</td><td>50.0%</td></tr>
+          <tr><th scope="row"><a href="#case-uncap">Lid removal</a><span class="short-name"> · 90</span></th><td>90</td><td>86.7%</td><td>80.0%</td><td>80.0%</td><td>80.0%</td></tr>
+          <tr><th scope="row"><a href="#case-pump">Pump press</a><span class="short-name"> · 18</span></th><td>18</td><td>83.3%</td><td>94.4%</td><td>88.9%</td><td>100.0%</td></tr>
+          <tr><th scope="row"><a href="#case-w5">Bottle transfer</a><span class="short-name"> · 48</span></th><td>48</td><td>25.0%</td><td>25.0%</td><td>25.0%</td><td>25.0%</td></tr>
+          <tr><th scope="row"><a href="#case-drawer">Drawer opening</a><span class="short-name"> · 48</span></th><td>48</td><td>100.0%</td><td>100.0%</td><td>100.0%</td><td>100.0%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>On 19 handbag models, DP3 made <strong>three more gentle deliveries</strong> and ACT made <strong>one more</strong> in 228 decisions each. The effect depends on the task. Each adapter completed one extra <a href="#case-marker3">marker stroke</a> and lost one <a href="#case-stroke">brush stroke</a>.</p>
+    <details class="notes"><summary>What the comparison holds fixed</summary>
+      <p>Task links open illustrative recordings. The pump clip keeps the policy proposal fixed and changes only how it is mapped to a contact. The table compares the two complete adapter variants.</p>
+      <p>Each row reports task success for single-contact adapters with the same demonstrations, starts, training seeds and controller. The enhanced adapters also use mechanical information and outcomes from development grasps. The bag study gives both methods the handle. The banana row uses the same candidate set for both methods and is separate from the whole-surface study above.</p>
+      <p>Decisions are per column across three seeds. Identical commands share a physical rollout. The 19 bag models come from 18 creators and were used in earlier studies. Their small differences are uncertain when grouped by creator.</p>
+      <p><a href="household/comparison.csv">All task results ↗</a> · <a href="https://github.com/jinzaoxx/Field2Contact/tree/main/household">Protocols and recordings ↗</a> · <a href="#score-ablation">Fixed-proposal study ↓</a></p>
+    </details>
+  </section>
   <section class="wrap" id="household" aria-label="Household simulations">
+    <h2 class="gallery-intro">Watch the grasps</h2>
     <div class="objects" role="group" aria-label="Select an object"></div>
     <div class="cut">
       <div class="take">
@@ -55,8 +170,10 @@
     </div>
     <noscript><p><a href="household/tools/paintbrush-603-6-1-close.mp4">Watch the comb lift</a> or browse the <a href="https://github.com/jinzaoxx/Field2Contact/tree/main/household">simulation archive</a>.</p></noscript>
   </section>
+  <section id="films" class="more"><div class="wrap">
+    <h2>More experiments</h2>
+    <details id="controls"><summary>How contact scores affect gentle carriage</summary>
   <figure class="wrap teaser">
-    <h2>Controlled study on scanned produce</h2>
     <div class="pair">
       <div class="sample">
         <h3>Nearest grasp <span>Site 2</span></h3>
@@ -79,9 +196,9 @@
     </div>
     <figcaption id="teaser-note" aria-live="polite"><strong>Can a robot hold the same fruit more gently?</strong> With the DP3 proposal fixed, Field2Contact moves the fingers one site over. Both grasps reach the target. Only site 3 stays below the 15% compression limit marked on the bars.</figcaption>
   </figure>
-  <section id="method" class="band">
+  <section id="station-scores" class="band">
     <div class="wrap">
-      <h2>How the robot picks a grasp</h2>
+      <h2>How the decoder scores five grasps</h2>
       <p>Two parts of an object can look alike and yield differently under pressure. We combine six camera views with six simulated squeezes. The contact decoder combines visual features and geometry with a deformation field and the measured force response. It scores each of five grasps for gentle carriage.</p>
       <figure class="mechanism">
         <div class="explain">
@@ -103,9 +220,9 @@
       <p>The best site gives a DP3 or ACT adapter a starting point. After the adapter proposes a position, we balance each score against the distance to that proposal. In the star fruit example, site 3 is only 0.73 mm farther away than site 2, yet its predicted score is much higher.</p>
     </div>
   </section>
-  <section class="wrap" id="results">
-    <h2>What changes after the grasp?</h2>
-    <p>We tested 30 scanned objects in simulation, each with two internal stiffness layouts and three training seeds. For each of the 180 decisions per adapter, we kept its proposal fixed and changed only how we chose the final grasp.</p>
+  <section class="wrap" id="score-ablation">
+    <h2>Does keeping all five scores help?</h2>
+    <p>We tested 30 scanned objects in simulation, each with two internal stiffness layouts and three training seeds. For each of the 180 decisions per adapter, we kept the enhanced adapter’s proposal fixed and changed only how we chose the final grasp. Both rules use the same calibrated features.</p>
     <figure id="numbers">
       <div class="chart-head">
         <div class="key"><span>Nearest site</span><span>All five scores</span></div>
@@ -162,10 +279,9 @@
     <p>Gentle carriage requires a stable lift with at most 15% local compression. Delivery also requires a stable release within 25 mm of the target. A fruit can still roll away after the robot opens its fingers.</p>
     <div class="links"><a href="films/transfer.mp4" data-replay="transfer">See two landings ↗</a><a href="https://github.com/jinzaoxx/Field2Contact/tree/main/benchmark">Metrics and data ↗</a></div>
   </section>
-  <section class="band" id="trials">
-    <div class="wrap">
-      <h2>Earlier task comparisons</h2>
-      <p>We trained each policy separately to turn a banana, carry a handbag or draw with a brush. Choose a task to compare the recordings.</p>
+    </details>
+    <details id="trials"><summary>Banana, handbag and brush trials</summary>
+      <p>We fitted task-specific adapters to turn a banana, carry a handbag or draw with a brush. Choose a task to compare the recordings.</p>
       <div class="choices" role="group" aria-label="Choose a task">
         <button data-task="banana" aria-pressed="true"><video aria-hidden="true" playsinline loop muted preload="none" poster="films/tasks/preview-banana.jpg" src="films/tasks/preview-banana.mp4"></video>Turn a banana</button>
         <button data-task="bag" aria-pressed="false"><video aria-hidden="true" playsinline loop muted preload="none" poster="films/tasks/preview-bag.jpg" src="films/tasks/preview-bag.mp4"></video>Lift a handbag</button>
@@ -181,27 +297,18 @@
     </figure>
     <noscript><p>Open the <a href="https://github.com/jinzaoxx/Field2Contact/tree/main/films/tasks">recordings</a> to see each trial.</p></noscript>
 
-    <h3 class="task-title">Task success</h3>
-    <p>With the same demonstrations and controller, adding Field2Contact leaves turning and delivery unchanged. Both adapters complete fewer brush strokes.</p>
-    <div class="scroll">
-      <table aria-label="Task success rates for each contact policy, with and without Field2Contact">
-      <thead><tr><th></th><th scope="colgroup" colspan="2">DP3</th><th scope="colgroup" colspan="2">ACT</th></tr>
-      <tr><th scope="col">Task</th><th scope="col">Base</th><th scope="col">+ Ours</th><th scope="col">Base</th><th scope="col">+ Ours</th></tr></thead>
-      <tbody><tr><th scope="row">Banana</th><td>12.5%</td><td>12.5%</td><td>12.5%</td><td>12.5%</td></tr><tr><th scope="row">Handbag</th><td>4.2%</td><td>4.2%</td><td>0.0%</td><td>0.0%</td></tr><tr><th scope="row">Brush</th><td>44.4%</td><td>38.9%</td><td>50.0%</td><td>44.4%</td></tr></tbody></table>
-    </div>
     <details><summary>What counts as success?</summary>
       <p><strong>Turn.</strong> Grip the banana stem, turn it 30° within a 12° tolerance and keep compression at or below 15%. The return is scored separately. One of four test meshes fails the geometry check and stays in the denominator.</p>
       <p><strong>Deliver.</strong> Grip a single handle, lift the bag, release it stably within 25 mm of the target and keep compression at or below 15%. Five sites lie along a known handle.</p>
       <p><strong>Trace.</strong> Hold the brush, follow the curve for at least 65 mm in total and maintain a continuous stroke of at least 55 mm within the load and tracking limits.</p>
-      <p>There are 48 turn, 24 delivery and 18 tracing decisions per column. The same command reuses the same recording. The base models use geometry. Field2Contact also learns from the outcomes of the five development grasps. <a href="https://github.com/jinzaoxx/Field2Contact/tree/main/tasks">Trial records and evaluation criteria</a>.</p>
+      <p>There are 48 turn, 24 delivery and 18 tracing decisions per column. The same command reuses the same recording. The base models use geometry. Field2Contact also uses development grasp outcomes, with 70 labels for turning, 40 for delivery and 120 for tracing. <a href="https://github.com/jinzaoxx/Field2Contact/tree/main/tasks">Trial records and evaluation criteria</a>.</p>
     </details>
     <details id="fixture"><summary>Why did the hand miss the handle?</summary>
       <video controls playsinline muted preload="none" class="playback" poster="films/tasks/bag-fixture.jpg" src="films/tasks/bag-fixture.mp4" aria-label="Identical prescribed contact with tall and lowered guides"></video>
       <p>The hand hits the guide before the fingers can close. Lowering the guides by 50 mm lets the same prescribed grasp deliver the bag. Across both test bags, all four variants deliver 25% of the time with the guides lowered. This <a href="tasks/fixture.csv">fixture check</a> is separate from the main comparison.</p>
     </details>
-    </div>
-  </section>
-<section id="films" class="more"><div class="wrap"><h2>Replay library</h2><details><summary>Carry and release</summary><div class="grid"><article id="transfer">
+    </details>
+    <details><summary>Carry and release</summary><div class="grid"><article id="transfer">
       <video controls playsinline muted preload="none" poster="films/transfer.jpg" src="films/transfer.mp4" aria-label="One fruit, two landing points"></video>
       <a href="films/transfer.mp4">One fruit, two landing points ↗</a></article>
     <article id="projection">
@@ -245,8 +352,10 @@
       <video controls playsinline muted preload="none" poster="films/stroke-loss.jpg" src="films/stroke-loss.mp4" aria-label="A missed stroke"></video>
       <a href="films/stroke-loss.mp4">A missed stroke ↗</a></article></div></details></div></section>
 <section class="wrap about" aria-label="Credits"><details><summary>Data and credits</summary>
-  <p>We replay recorded <a href="https://mujoco.org/">MuJoCo</a> trajectories with a <a href="https://github.com/google-deepmind/mujoco_menagerie/tree/main/franka_emika_panda">Franka Panda</a> in a <a href="https://github.com/robocasa/robocasa">RoboCasa</a> kitchen. Produce scans by Matthew Beveridge and Shree K. Nayar from <a href="https://cave.cs.columbia.edu/repository/Squash">Squash</a>. Brush models from <a href="https://robotwin-platform.github.io/doc/objects/">RoboTwin-OD</a>.</p>
-  <p>Bag models by <a href="https://sketchfab.com/3d-models/gucci-purse-1f6ee73edf1b4dbe9ceb40daae3951fc">Ziaraallman_3D</a> and <a href="https://sketchfab.com/3d-models/atom-shopping-handbag-4bedaea868b84e33a8b6b7ddecfbb51d">ATOM</a>, adapted for simulated contact and internal support under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="tasks/credits.csv">Asset records</a>.</p>
+  <p>The main studies replay recorded <a href="https://mujoco.org/">MuJoCo</a> trajectories with a <a href="https://github.com/google-deepmind/mujoco_menagerie/tree/main/franka_emika_panda">Franka Panda</a> in a <a href="https://github.com/robocasa/robocasa">RoboCasa</a> kitchen. Produce scans by Matthew Beveridge and Shree K. Nayar from <a href="https://cave.cs.columbia.edu/repository/Squash">Squash</a>. Brush models from <a href="https://robotwin-platform.github.io/doc/objects/">RoboTwin-OD</a>.</p>
+  <p>The paired handle recordings use <a href="https://sketchfab.com/3d-models/bolsa-c0ab7ce091ca4f43be9dcd83eeba69da">Bolsa</a> by egoprint, adapted for simulated contact and internal support under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="studies/handles-sources.csv">All 20 model credits</a> · <a href="https://github.com/jinzaoxx/Field2Contact/tree/main/studies">Study protocols</a>.</p>
+  <p>Other bag models by <a href="https://sketchfab.com/3d-models/gucci-purse-1f6ee73edf1b4dbe9ceb40daae3951fc">Ziaraallman_3D</a> and <a href="https://sketchfab.com/3d-models/atom-shopping-handbag-4bedaea868b84e33a8b6b7ddecfbb51d">ATOM</a>, adapted for simulated contact and internal support under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="tasks/credits.csv">Asset records</a>.</p>
+  <p>Our method draws on <a href="https://pa3ff.github.io/">PA3FF</a> for part-aware surface features and <a href="https://research.nvidia.com/labs/toronto-ai/simplicits/">Simplicits</a> for elastic deformation fields.</p>
   <p>Set in <a href="figures/OFL.txt">Inter</a>. Page design inspired by <a href="https://horwitz.ai/probex/">ProbeX</a> and <a href="https://video2robo.github.io/">Video2Robo</a>. <a href="tasks/films.csv">Trial records</a> · <a href="films/manifest.csv">Archive</a></p>
 </details></section>
 </main>

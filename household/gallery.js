@@ -149,7 +149,7 @@
   function openLink() {
     const c = cases.find(c => location.hash === "#case-" + c.id);
     if (c) { select(c,false); root.scrollIntoView({behavior:"instant"}); }
-    else if (!current) select(cases[0],false);
+    else if (!current) select(cases.find(c => c.id === "marker3") ?? cases[0],false);
   }
   openLink(); window.addEventListener("hashchange",openLink);
 })();

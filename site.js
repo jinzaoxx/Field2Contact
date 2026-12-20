@@ -83,14 +83,37 @@ replay.addEventListener("close", () => {
 allVideos.forEach(video => video.addEventListener("play", () => {
   allVideos.forEach(v => { if (v !== video) v.pause(); });
 }));
-controls.forEach(button => {
-  const video = button.querySelector("video");
-  button.addEventListener("pointerenter", event => {
-    if (event.pointerType !== "mouse" || reduced.matches || navigator.connection?.saveData) return;
+for (const link of document.querySelectorAll(".choices button, .triptych a")) {
+  const video = link.querySelector("video");
+  function preview() {
+    if (reduced.matches || navigator.connection?.saveData) return;
     if (allVideos.every(v => v.paused)) video.play().catch(() => {});
-  });
-  button.addEventListener("pointerleave", () => video.pause());
-});
+  }
+  link.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") preview(); });
+  link.addEventListener("focus", () => { if (link.matches(":focus-visible")) preview(); });
+  for (const event of ["pointerleave", "blur", "click"]) link.addEventListener(event, () => video.pause());
+}
+
+// Each recording already contains the two synchronised views. Keep the same
+// instant when switching the support, even if the user has paused to compare.
+for (const study of document.querySelectorAll(".comparison")) {
+  const buttons = study.querySelectorAll("button");
+  buttons.forEach(button => button.addEventListener("click", () => {
+    const before = study.querySelector("figure:not([hidden])");
+    const after = document.getElementById(button.getAttribute("aria-controls"));
+    if (before === after) return;
+    const previous = before.querySelector("video"), next = after.querySelector("video");
+    const resume = !previous.paused;
+    const instant = study.closest("#point") && !previous.ended ? previous.currentTime : 0;
+    previous.pause();
+    before.hidden = true;
+    after.hidden = false;
+    pressOne(buttons, button);
+    if (instant || next.currentTime) next.currentTime = instant;
+    if (instant && !next.readyState) next.preload = "auto";
+    if (resume) next.play().catch(() => {});
+  }));
+}
 
 function loadFilm(id, play) {
   const clip = library.find(f => f.id === id);
@@ -124,17 +147,24 @@ for (const details of document.querySelectorAll("details")) {
 }
 function deepLink() {
   const id = location.hash.slice(1);
+  const aliases = {"main-demos":"household", appendix:"films"};
+  let target = document.getElementById(id);
   if (id.startsWith("trial-") && library.some(f => f.id === id.slice(6))) {
     loadFilm(id.slice(6), false);
-    document.getElementById("trials").scrollIntoView({behavior:"instant"});
+    target = document.getElementById("trials");
+  } else if (Object.hasOwn(aliases, id)) {
+    target = document.getElementById(aliases[id]);
+  } else if (!target?.closest("details") && !target?.closest(".comparison")) {
     return;
   }
-  const target = document.getElementById(id);
-  const section = target?.closest("details");
-  if (section) {
-    section.open = true;
-    target.scrollIntoView({behavior:"instant"});
+  if (target.matches(".comparison figure")) {
+    document.querySelector('button[aria-controls="' + target.id + '"]').click();
+    target = target.closest(".comparison");
   }
+  for (let parent = target; parent; parent = parent.parentElement) {
+    if (parent.matches("details")) parent.open = true;
+  }
+  target.scrollIntoView({behavior:"instant"});
 }
 loadFilm(library[0].id, false);
 deepLink();

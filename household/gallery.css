@@ -35,7 +35,7 @@
 .record {margin:13px auto 0;max-width:810px;color:var(--soft);font-size:14px;line-height:1.45}
 .record a {flex:none}
 #household:fullscreen {background:#fff;max-width:none;width:100%;overflow:auto;padding:2vw;display:flex;flex-flow:column;justify-content:center}
-#household:fullscreen :is(.objects,.episode-text,.record) {display:none}
+#household:fullscreen :is(.gallery-intro,.objects,.episode-text,.record) {display:none}
 #household:fullscreen .cut {border:0}
 #household:fullscreen #screen video {max-height:calc(100vh - 190px)}
 #household:fullscreen .single {max-width:1200px}

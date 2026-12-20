@@ -5,10 +5,10 @@
   font-display: swap;
 }
 :root {
-  --ink:#1e293b;
+  --ink:#152439;
   --text:#344359;
   --soft:#53637a;
-  --blue:#255bcb;
+  --blue:#2155bc;
   --grey:#91a4be;
   --paper:#f6f8fc;
   --line:#dce4ef;
@@ -26,7 +26,7 @@ button {font:inherit;border:0;padding:0;background:none}
 [hidden] {display:none!important}
 .sr,.skip:not(:focus) {position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}
 .skip:focus {position:absolute;left:1em;top:1em}
-.wrap {width:min(100% - 64px,960px);margin-inline:auto}
+.wrap {width:min(100% - 64px,1056px);margin-inline:auto}
 main>section {padding-block:clamp(46px,5vw,72px)}
 .band {background:var(--paper);border-block:1px solid #ebeff6}
 h1,h2,h3,p,figure {margin:0}
@@ -36,15 +36,126 @@ h3 {font-weight:650;font-size:20px;letter-spacing:-.018em}
 p,figcaption {color:var(--text);max-width:var(--reading);margin-inline:auto;text-wrap:pretty}
 figcaption {margin-top:24px}
 strong {font-weight:670;color:var(--ink)}
-header {text-align:center;padding-top:clamp(50px,4.8vw,76px)}
-h1 {font-weight:740;font-size:clamp(34px,4.1vw,43px);letter-spacing:-.035em;line-height:1.16}
-h1 span {color:var(--blue)}
-nav,.links,.timeline,.choices {display:flex;align-items:center;justify-content:center}
-nav {margin-top:32px;gap:12px}
-nav a {display:flex;align-items:center;gap:7px;border-radius:11px;background:var(--ink);color:white;font-size:16px;
-  font-weight:570;line-height:1;padding:12px 16px;box-shadow:0 3px 5px #10265021;transition:transform .18s,background .18s}
-nav a:hover {text-decoration:none;background:var(--blue);transform:translateY(-2px)}
-nav svg,.flow {width:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* The three recordings introduce the questions, in reading order. */
+header,nav,.brand,.links,.timeline,.choices {display:flex;align-items:center}
+header {justify-content:space-between;padding-block:24px;border-bottom:1px solid var(--line)}
+nav {gap:clamp(16px,2.6vw,32px);font-size:15px;font-weight:510}
+nav a,.brand {color:var(--ink)}
+nav a:hover,.brand:hover,.triptych a:hover {color:var(--blue);text-decoration:none}
+.brand {gap:7px;letter-spacing:-.04em;font-weight:690;font-size:20px;line-height:1.2}
+.brand svg {width:30px;fill:none;stroke:var(--blue);stroke-width:2.6;stroke-linecap:round}
+.brand circle {fill:var(--blue);stroke:none}
+.hero {padding:clamp(44px,5.4vw,84px) 0 clamp(42px,5vw,76px)}
+h1,.chapter h2,.intro h2,.gallery-intro,.more>div>h2,.stages b,.hero p {
+  font-family:Georgia,"Times New Roman",serif;font-weight:400
+}
+h1 {font-size:clamp(52px,7.6vw,94px);line-height:1.04;letter-spacing:-.043em}
+h1 em {color:var(--blue);white-space:nowrap}
+h1 span {display:block;margin:16px auto 0;max-width:95%;font:510 clamp(19px,2.12vw,27px)/1.29 Inter,system-ui,sans-serif;letter-spacing:-.037em}
+.triptych {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:clamp(36px,4vw,56px) 0 0}
+.triptych a {color:var(--ink);font-size:18px;font-weight:590;letter-spacing:-.025em}
+.triptych span {display:flex;align-items:center;justify-content:space-between;gap:4px;padding:10px 2px}
+.triptych i {color:var(--blue);font-style:normal;font-size:20px}
+.triptych video {aspect-ratio:1.6;object-fit:cover;border-radius:6px}
+.hero p {max-width:800px;text-align:center;font-size:clamp(22px,2.15vw,30px);line-height:1.35;letter-spacing:-.018em;text-wrap:balance;margin-top:clamp(24px,3.25vw,48px)}
+.intro,.chapter {border-top:1px solid var(--line)}
+.intro {display:grid;grid-template-columns:1fr 1.95fr;gap:38px}
+.intro h2,.chapter h2,.gallery-intro,.more>div>h2 {font-size:clamp(36px,4.3vw,56px);letter-spacing:-.046em;line-height:1.06}
+.intro h2 {text-align:left}
+.intro p+p {margin-top:15px}
+.chapter {max-width:932px}
+.chapter>p:first-of-type {text-align:center;text-wrap:balance}
+.comparison {margin:27px auto 30px}
+.switch {display:flex;width:max-content;border:1px solid #cdd6e4;margin:0 auto 22px;border-radius:30px;padding:3px}
+.switch button {border-radius:24px;font-weight:560;line-height:1.25;font-size:15px;padding:8px 19px;color:var(--soft)}
+.switch button:hover {color:var(--blue)}
+.switch [aria-pressed=true],.switch [aria-pressed=true]:hover {background:var(--blue);color:white}
+.sides {display:grid;grid-template-columns:1fr 1fr;gap:6px;text-align:center;font-weight:580;letter-spacing:-.02em;margin-bottom:8px}
+.sides b {font-variant-numeric:tabular-nums;color:var(--blue);margin-left:8px;font-weight:650}
+.comparison video {height:auto;border-radius:6px}
+.comparison figcaption {font-size:16px;line-height:1.55;color:var(--soft);text-align:center;margin-top:14px;text-wrap:balance}
+.stages {display:grid;grid-template-columns:repeat(4,1fr);margin:0 auto 28px;max-width:var(--reading);text-align:center;font-size:15px;color:var(--text);line-height:1.4}
+.stages div+div {border-left:1px solid var(--line)}
+.stages b {display:block;font-size:48px;line-height:1.2;letter-spacing:-.04em;color:var(--blue)}
+.notes {margin-top:22px}
+.notes summary {font-size:16px;color:var(--blue);padding-bottom:0}
+.notes[open] summary {padding-bottom:14px}
+.notes p:last-child {margin-bottom:0}
+.short-name {display:none}
+#results .scroll {max-width:none;margin:30px auto}
+#results tbody td {font-weight:450;color:var(--ink)}
+#results tbody td:nth-child(even):not(:nth-child(2)) {font-weight:630;color:var(--blue)}
+#results td:nth-child(2) {color:var(--soft)}
+#results tbody a {color:inherit;text-decoration:underline;text-decoration-color:#ccd5e1}
+#results tbody a:hover {color:var(--blue)}
+#results thead tr:first-child {background:var(--paper)}
+#results tr>*:nth-last-child(2),#results tr>*:nth-last-child(4):not(:first-child) {border-left:1px solid var(--line)}
+#results thead tr:first-child th:nth-child(n+3) {border-left:1px solid var(--line)}
+#results tbody tr:hover {background:var(--paper)}
+#films>div>details {max-width:900px}
+#films details .wrap {width:100%;padding-block:32px}
+#films .teaser {margin-block:0}
+#films .band {padding-inline:18px}
+#films .band h2,#films #score-ablation h2 {font-size:26px}
+#films #trials .choices video {margin-bottom:10px}
+.links,.timeline,.choices {justify-content:center}
+.flow {fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:780px) {
+  .intro {display:block}
+  .intro h2 {text-align:center}
+  .intro br {display:none}
+  .triptych {gap:9px}
+  .triptych a {font-size:16px}
+  .triptych video {aspect-ratio:1.2}
+  #results thead tr:nth-child(2) th {font-size:13px}
+  #results td,#results th {font-size:14px;padding:10px 4px}
+}
+@media(max-width:600px) {
+  header {padding-block:16px}
+  .brand {font-size:16px;gap:4px}
+  .brand svg {width:22px}
+  nav {font-size:13px;gap:11px}
+  h1 {font-size:clamp(48px,13vw,68px);line-height:1}
+  h1 em {display:block}
+  h1 span {font-size:clamp(16px,4.6vw,20px);line-height:1.35;margin-top:16px}
+  .triptych {margin-top:30px;gap:6px}
+  .triptych a {font-size:14px;line-height:1.25;text-align:center}
+  .triptych span {padding:9px 0;justify-content:center;text-wrap:balance}
+  .triptych i {display:none}
+  .triptych video {aspect-ratio:.8}
+  .hero p {font-size:21px}
+  .comparison {margin:21px auto 24px}
+  .switch {margin-bottom:16px}
+  .switch button {font-size:14px;padding:8px 13px}
+  .sides {font-size:14px;line-height:1.3}
+  .sides b {margin-left:3px}
+  .comparison figcaption {font-size:14px}
+  .stages {font-size:13px;margin-bottom:22px}
+  .stages div {padding:0 6px;text-wrap:balance}
+  .stages b {font-size:36px}
+  .notes summary {font-size:15px}
+  .full-name {display:none}
+  .short-name {display:inline;color:var(--soft);font-weight:480}
+  caption.short-name {display:table-caption;font-size:12px;padding-bottom:10px}
+  #results .scroll {margin-block:20px}
+  #results .scroll thead tr:nth-child(2) th,#results .scroll td,#results .scroll th {font-size:12px;padding:9px 3px;line-height:1.25}
+  #results tr>*:nth-child(2):is(td,[rowspan]) {display:none}
+  #results .scroll thead tr:nth-child(2) th {max-width:70px;overflow-wrap:anywhere}
+  #films .band {padding-inline:6px}
+}
+@media(max-width:400px) {
+  .brand svg {display:none}
+  nav {gap:9px;font-size:12px}
+  .triptych a {font-size:13px}
+  #results .scroll thead tr:nth-child(2) th,#results .scroll td,#results .scroll th {font-size:11.5px;padding-inline:2px}
+}
+@media(max-width:349px) {
+  header {flex-wrap:wrap;justify-content:center;gap:12px}
+  nav {width:100%;justify-content:space-evenly;font-size:13px}
+  .switch button {font-size:13px}
+  .sides {font-size:13px}
+  .triptych a {font-size:12px}
+}
 
 /* Compare recorded frames on the same compression scale. */
 .teaser {max-width:912px;margin-block:60px 62px}
@@ -141,7 +252,8 @@ details video {margin-bottom:12px}
 .grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 18px;padding-bottom:22px}
 article video,dialog video {aspect-ratio:16/9;object-fit:contain}
 article a {font-size:15px;font-weight:540}
-.about {padding:0}
+.about {padding:0;max-width:900px}
+.about details {max-width:none}
 footer {display:flex;align-items:center;justify-content:space-between;font-size:15px;color:var(--soft);padding:34px 0;max-width:var(--reading)}
 dialog {width:min(1080px,95vw);border:0;border-radius:14px;padding:12px 16px 16px;color:var(--ink)}
 dialog::backdrop {background:#0b1427ba}
@@ -161,11 +273,6 @@ body:has(dialog[open]) {overflow:hidden}
 @media (max-width:560px) {
   body {font-size:16px;line-height:1.62}
   .wrap {width:calc(100% - 32px)}
-  header {padding-top:38px}
-  h1 {font-size:clamp(26px,7.25vw,36px);line-height:1.14}
-  nav {gap:6px;margin-top:24px}
-  nav a {font-size:14px;gap:5px;padding:11px 10px;border-radius:8px}
-  nav svg {width:15px}
   .pair {gap:10px}
   .sample h3 {flex-direction:column;align-items:center;font-size:16px;gap:4px;margin-bottom:8px}
   .sample h3 span {font-size:14px}
@@ -191,13 +298,10 @@ body:has(dialog[open]) {overflow:hidden}
   dialog {padding:8px}
 }
 @media (max-width:385px) {
-  nav a {font-size:13px;padding:11px 8px}
-  nav svg {display:none}
   .timeline {gap:12px}
   th,td,thead tr:nth-child(2) th {font-size:12px}
   .links {flex-direction:column;gap:8px}
 }
 @media (prefers-reduced-motion:reduce) {
   html {scroll-behavior:auto}
-  nav a {transition:none}
 }
